@@ -27,7 +27,7 @@ Point/sample budgets retain their units. Query and arithmetic bounds do not impl
 
 Source locators refer to the actual reviewed PDF. `data/version-audit.json` preserves prior catalog fingerprints when a current record changes. A code audit can legitimately refer to an older paper snapshot: its hash/page is preserved, not silently relabeled as latest. / 页码绑定实际读取版本；更新指纹时保留旧记录，代码审计的旧快照不改称新版。
 
-`code/source-audit.json` records all 55 papers, 27 upstream repositories, commit pins, provenance, license evidence and documented entrypoints. Gitlinks point to upstream authors' history, without bundling their source, datasets or models. Unknown licenses remain references; this index grants no redistribution rights. Reading lists and placeholders do not count as attack implementations. / gitlink保留原作者来源，不将源码/数据/权重写入主库；无明确许可证保留引用，阅读清单与占位仓库不冒充实现。
+`code/source-audit.json` records all 58 papers, 27 upstream repositories, commit pins, provenance, license evidence and documented entrypoints. Gitlinks point to upstream authors' history, without bundling their source, datasets or models. Unknown licenses remain references; this index grants no redistribution rights. Reading lists and placeholders do not count as attack implementations. / gitlink保留原作者来源，不将源码/数据/权重写入主库；无明确许可证保留引用，阅读清单与占位仓库不冒充实现。
 
 From the repository root:
 
