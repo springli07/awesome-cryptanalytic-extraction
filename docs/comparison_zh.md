@@ -227,7 +227,7 @@ Assumptions / 假设: 双点可见性、均匀性、非退化；近死/持久神
 | Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
 |---|---|---|---|
 | dimensions: 32-32-32-32-10; precision: NR; hardware: 32-core machine; target: ReLU MLP签名、符号、输出与结构 | 3.97×10^7 [oracle_calls]<br>[§8 Tables 4–5](https://eprint.iacr.org/2024/1580.pdf) | 74 seconds [wall_time]<br>[§8 Tables 4–5](https://eprint.iacr.org/2024/1580.pdf) | 96/96 signatures and signs; max layer relative error 4×10^-14<br>Dual acquisition Q=2.02×10^7; 6,880 duals; 100,000随机及边界两侧输入验证。 |
-| dimensions: 3072-256×3-64-10; precision: NR; hardware: 256 cores / GPU support; target: 辅助符号梯度的概念验证 | NR [oracle_calls]<br>已检查 §7；未单列该项实验指标。<br>[§7](https://eprint.iacr.org/2024/1580.pdf) | signature ≈16 h; sign ≈8.5 h [wall_time]<br>[§7](https://eprint.iacr.org/2024/1580.pdf) | <br>省略大规模聚类计时，不是全黑盒端到端。 |
+| dimensions: 3072-256×3-64-10; precision: NR; hardware: 256 cores / GPU support; target: 辅助符号梯度的概念验证 | NR [oracle_calls]<br>已检查 §7；未单列该项实验指标。<br>[§7](https://eprint.iacr.org/2024/1580.pdf) | signature ≈16 h; sign ≈8.5 h [wall_time]<br>[§7](https://eprint.iacr.org/2024/1580.pdf) | None<br>省略大规模聚类计时，不是全黑盒端到端。 |
 
 ### eprint-2025-1118: [Extracting Some Layers of Deep Neural Networks in the Hard-Label Setting](https://eprint.iacr.org/2025/1118)
 
@@ -247,8 +247,8 @@ Assumptions / 假设: 第一层满行秩或深层局部前缀秩≥dᵢ，扰动
 | Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
 |---|---|---|---|
 | dimensions: 3072-256×3-64-10; precision: NR; hardware: NR; target: 已恢复隐层后的输出层 | NR [oracle_calls]<br>已检查 §5 Table 1；未单列该项实验指标。<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | equation acquisition 6.5 h; solve <1 s [wall_time]<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | 5,000 U(-1,1) label agreement 100%<br> |
-| dimensions: 3072-256×3-64-10; precision: NR; hardware: NR; target: 第一层sign | NR [oracle_calls]<br>已检查 §5 Table 1；未单列该项实验指标。<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | freeze 33.41 s; SOE reconstruct normals 358.27 s; reuse m <1 s [wall_time]<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | <br> |
-| dimensions: 3072-1000-350-100-30-10; precision: NR; hardware: NR; target: sign与输出分阶段；非完整攻击 | NR [oracle_calls]<br>已检查 §5 Table 1；未单列该项实验指标。<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | SOE with m: 0.50/0.30/0.23/0.22 s; output equations ≈13 h [wall_time]<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | <br> |
+| dimensions: 3072-256×3-64-10; precision: NR; hardware: NR; target: 第一层sign | NR [oracle_calls]<br>已检查 §5 Table 1；未单列该项实验指标。<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | freeze 33.41 s; SOE reconstruct normals 358.27 s; reuse m <1 s [wall_time]<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | None<br> |
+| dimensions: 3072-1000-350-100-30-10; precision: NR; hardware: NR; target: sign与输出分阶段；非完整攻击 | NR [oracle_calls]<br>已检查 §5 Table 1；未单列该项实验指标。<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | SOE with m: 0.50/0.30/0.23/0.22 s; output equations ≈13 h [wall_time]<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | None<br> |
 
 ### eprint-2025-1868: [Is the Hard-Label Cryptanalytic Model Extraction Really Polynomial?](https://eprint.iacr.org/2025/1868)
 
@@ -284,9 +284,9 @@ Assumptions / 假设: n=已采双点数；d=目标维度；平均界要求均匀
 
 | Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
 |---|---|---|---|
-| dimensions: 64-64×4-10; F1; precision: NR; hardware: RTX5080 16GB; target: F1 signature | 2^24.30 [oracle_calls]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | 0.05 h [wall_time]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | <br>基线0.92h。 |
-| dimensions: 64-64×4-10; F2; precision: NR; hardware: RTX5080 16GB; target: F2 signature | 2^30.76 [oracle_calls]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | 4.22 h [wall_time]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | <br>基线1478.55h是外推；F3仅26/64。 |
-| dimensions: max-pool LeNet-5 convolution block; precision: NR; hardware: RTX5080 16GB; target: 卷积签名 | 2^30.96 [oracle_calls]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | 12.65 h [wall_time]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | <br> |
+| dimensions: 64-64×4-10; F1; precision: NR; hardware: RTX5080 16GB; target: F1 signature | 2^24.30 [oracle_calls]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | 0.05 h [wall_time]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | None<br>基线0.92h。 |
+| dimensions: 64-64×4-10; F2; precision: NR; hardware: RTX5080 16GB; target: F2 signature | 2^30.76 [oracle_calls]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | 4.22 h [wall_time]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | None<br>基线1478.55h是外推；F3仅26/64。 |
+| dimensions: max-pool LeNet-5 convolution block; precision: NR; hardware: RTX5080 16GB; target: 卷积签名 | 2^30.96 [oracle_calls]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | 12.65 h [wall_time]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | None<br> |
 
 ### arxiv-2609.18751: [Normal Alignment: Improved Cryptanalytic Sign Recovery on Hard-Label Networks](https://arxiv.org/abs/2609.18751)
 
@@ -376,7 +376,7 @@ Assumptions / 假设: RPCP与PSP分开；PSP不泄漏共享bias，每核至少�
 |---|---|---|---|
 | dimensions: LeNet convolution block 2572 parameters; precision: NR; hardware: most experiments RTX5080 16GB; target: convolution block | 2^27.29 [oracle_calls]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | 2^17.21 seconds [wall_time]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | max parameter error 2^-27.31<br>Full LeNet行不能称全部参数恢复。 |
 | dimensions: Reduced LeNet 400-20-10;10772 parameters; precision: NR; hardware: most experiments RTX5080 16GB; target: complete reduced network | 2^27.65 [oracle_calls]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | 2^17.38 seconds [wall_time]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | max parameter error 2^-27.14<br>Full LeNet行不能称全部参数恢复。 |
-| dimensions: Full LeNet 61706 parameters; precision: NR; hardware: most experiments RTX5080 16GB; target: complete conv block + FC1 93.33% weights | 2^27.31 [oracle_calls]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | 2^18.46 seconds [wall_time]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | <br>Full LeNet行不能称全部参数恢复。 |
+| dimensions: Full LeNet 61706 parameters; precision: NR; hardware: most experiments RTX5080 16GB; target: complete conv block + FC1 93.33% weights | 2^27.31 [oracle_calls]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | 2^18.46 seconds [wall_time]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | None<br>Full LeNet行不能称全部参数恢复。 |
 
 ### eprint-2026-464: [Model Extraction of Convolutional Neural Networks with Max-Pooling](https://eprint.iacr.org/2026/464)
 
@@ -431,9 +431,9 @@ Assumptions / 假设: 继承上游满秩、可观察点和签名；不解决任�
 
 | Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
 |---|---|---|---|
-| dimensions: two-conv (2+1), raw-output; precision: NR; hardware: dual Xeon Gold5318Y@2.10GHz;503GB; target: total parameter recovery | 2^20.48 [oracle_calls]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | 27.31 seconds [wall_time]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | <br> |
-| dimensions: same two-conv (2+1), raw-output; precision: NR; hardware: dual Xeon Gold5318Y@2.10GHz;503GB; target: architecture subset | 2^17.71 [oracle_calls]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | 24.08 seconds [wall_time]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | <br>与total不可相加重复计费。 |
-| dimensions: three conv NoPool/AvgPool/MaxPool kernels3/5/3 strides1/1/2; precision: NR; hardware: NR; target: layerwise raw-output geometry | NR [oracle_calls]<br>已检查 §9；未单列该项实验指标。<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | NR [wall_time]<br>已检查 §9；未单列该项实验指标。<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | <br>每层700CP；非全黑盒hard-label端到端。 |
+| dimensions: two-conv (2+1), raw-output; precision: NR; hardware: dual Xeon Gold5318Y@2.10GHz;503GB; target: total parameter recovery | 2^20.48 [oracle_calls]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | 27.31 seconds [wall_time]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | None<br> |
+| dimensions: same two-conv (2+1), raw-output; precision: NR; hardware: dual Xeon Gold5318Y@2.10GHz;503GB; target: architecture subset | 2^17.71 [oracle_calls]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | 24.08 seconds [wall_time]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | None<br>与total不可相加重复计费。 |
+| dimensions: three conv NoPool/AvgPool/MaxPool kernels3/5/3 strides1/1/2; precision: NR; hardware: NR; target: layerwise raw-output geometry | NR [oracle_calls]<br>已检查 §9；未单列该项实验指标。<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | NR [wall_time]<br>已检查 §9；未单列该项实验指标。<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | None<br>每层700CP；非全黑盒hard-label端到端。 |
 
 ## 激活函数扩展 (4)
 

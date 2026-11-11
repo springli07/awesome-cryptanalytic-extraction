@@ -12,13 +12,26 @@ from catalog_common import validate_identities
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def validate_pdf_corpus(papers, reference):
+    """Verify every artifact or fail; pending records are never silently skipped."""
+    pending = [p["id"] for p in papers if p["pdf"].get("verification") == "pending"]
+    assert not pending, "Local PDF corpus is incomplete; pending PDFs: " + ", ".join(pending)
+    for paper in papers:
+        path = reference / paper["pdf"]["filename"]
+        content = path.read_bytes()
+        assert content.startswith(b"%PDF-"), path
+        assert len(content) == paper["pdf"]["bytes"], path
+        assert hashlib.sha256(content).hexdigest() == paper["pdf"]["sha256"], path
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--ref", type=Path, help="Optional local reference directory")
+    parser.add_argument("--ref", type=Path, help="Verify every local PDF; fail if any fingerprint is pending")
     args = parser.parse_args()
     subprocess.run([sys.executable, str(ROOT / "scripts/render_catalog.py"), "--check"], check=True)
     data = json.loads((ROOT / "data/papers.json").read_text(encoding="utf-8"))
     papers = data["papers"]
+    pending = [p["id"] for p in papers if p["pdf"].get("verification") == "pending"]
     validate_identities(papers)
     identities = [u for p in papers for u in [p["url"], *p["aliases"]]]
     assert len(identities) == len(set(identities)), "Alias duplicates another work"
@@ -42,15 +55,10 @@ def main():
     assert len(re.findall(r"^@misc\{", bib, re.M)) == len(papers)
     assert bib.count("{") == bib.count("}")
     if args.ref:
-        for p in papers:
-            if p["pdf"].get("verification") == "pending":
-                continue
-            path = args.ref / p["pdf"]["filename"]
-            content = path.read_bytes()
-            assert content.startswith(b"%PDF-")
-            assert len(content) == p["pdf"]["bytes"]
-            assert hashlib.sha256(content).hexdigest() == p["pdf"]["sha256"], path
+        validate_pdf_corpus(papers, args.ref)
     print(f"PASS: {len(papers)} unique papers, aliases, bilingual rows, local links, BibTeX" + (", and local PDF hashes." if args.ref else "."))
+    if pending:
+        print(f"PDF fingerprints pending ({len(pending)}; not byte-verified): " + ", ".join(pending))
 
 
 if __name__ == "__main__":

@@ -36,12 +36,20 @@ Affiliations verified from the manuscript: Haojie Wu, Tianshuo Cong and Guoyan Z
 
 ## PDF provenance and schema change / PDF 来源与 schema 变更
 
-Raw PDF bytes for these three new records could not be obtained by the execution environment. No page count, byte count or SHA-256 was fabricated. The catalog renderer/validator is adjusted backwards-compatibly: existing verified records retain the old required fingerprint fields; a record with `pdf.verification="pending"` must keep filename/pages/bytes/SHA-256 null and carry an explanatory note. Optional full-corpus hash validation skips pending records.
+Raw PDF bytes for these three new records could not be obtained by the execution environment. No page count, byte count or SHA-256 was fabricated. The catalog renderer/validator is adjusted backwards-compatibly: existing verified records retain the old required fingerprint fields; a record with `pdf.verification="pending"` must keep filename/pages/bytes/SHA-256 null and carry an explanatory note. The later verification follow-up makes optional full-corpus hash validation fail explicitly while any PDF is pending; it no longer silently skips these records or implies complete byte verification.
 
 The SimBreak PDF parser exposed a 17-page rendering for manuscript review, but because the raw bytes were not independently obtained, that observed page count is deliberately **not** promoted into the catalog fingerprint.
 
 ## Execution limits / 执行边界
 
-The container cannot resolve `github.com`, so a local clone and direct execution of the Python render/validation commands is not possible in this run. GitHub's connected Git Data API is used instead for non-destructive blob/tree/commit/ref updates. Generated catalog/comparison/code-index files are produced from the repository's current renderer logic, and structural checks are performed before publishing. This audit does **not** claim that the local Python commands ran.
+At initial publication, the execution container could not resolve `github.com`, so that environment did not run the local Python render/validation commands. GitHub's connected Git Data API is used instead for non-destructive blob/tree/commit/ref updates. Generated catalog/comparison/code-index files are produced from the repository's current renderer logic, and structural checks are performed before publishing. The initial publication did **not** run those local Python commands; the independently materialized follow-up below did.
 
 No upstream research code was executed.
+
+## Post-publication validation follow-up / 发布后验证跟进
+
+The exact published snapshot at `8f50cb5c4739a0d30ebe96508eac36b22c373e14` was materialized and its Git tree verified as `4067a48e195e1636fdea6ec050dc5da0cbc4aaf9`. Actual Python checks found stale generated BibTeX and comparison documents. Both repository renderers were run; the correction changes generated output only, without changing paper data, identities, comparison evidence, or pinned sources.
+
+The PDF corpus validator was also made fail-closed: normal catalog checks explicitly report the three pending IDs, while `--ref` rejects an incomplete corpus instead of silently skipping pending records. Three offline regression tests cover pending rejection, successful byte/hash verification and rejection of an incorrect hash.
+
+Follow-up checks passed: catalog render/check and validation; comparison render/check and strict validation; six offline tests; an existing-source collector dry run; and whitespace diff checks. All 58 catalog/comparison/manifest records, 27 source repositories and 22 pinned gitlinks remain covered. The real-catalog `--ref` invocation was tested to fail with all three pending IDs, as required. These results do not claim that the missing archive PDFs were verified or that upstream experiments were reproduced.

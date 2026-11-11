@@ -1,11 +1,44 @@
 """Offline guardrail checks: no upstream code/network is used."""
 import unittest
+import hashlib
+import tempfile
+from pathlib import Path
 from fetch_code import selected_path
 from comparison_common import validate_metric
 from catalog_common import normalized_identity, normalized_title, validate_identities
+from validate_catalog import validate_pdf_corpus
 
 
 class CollectionChecks(unittest.TestCase):
+    def test_pdf_corpus_rejects_pending_before_reading_any_files(self):
+        papers = [
+            {'id': 'verified', 'pdf': {'filename': 'absent.pdf'}},
+            {'id': 'unverified', 'pdf': {'verification': 'pending', 'filename': None,
+                                       'pages': None, 'bytes': None, 'sha256': None}},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(AssertionError, 'pending PDFs: unverified'):
+                validate_pdf_corpus(papers, Path(directory))
+
+    def test_pdf_corpus_checks_actual_verified_bytes(self):
+        content = b'%PDF-1.4\nminimal test fixture\n'
+        paper = {'id': 'verified', 'pdf': {'filename': 'test.pdf', 'bytes': len(content),
+                 'sha256': hashlib.sha256(content).hexdigest()}}
+        with tempfile.TemporaryDirectory() as directory:
+            reference = Path(directory)
+            (reference / 'test.pdf').write_bytes(content)
+            validate_pdf_corpus([paper], reference)
+
+    def test_pdf_corpus_rejects_incorrect_hash(self):
+        content = b'%PDF-1.4\nminimal test fixture\n'
+        paper = {'id': 'verified', 'pdf': {'filename': 'test.pdf', 'bytes': len(content),
+                 'sha256': '0' * 64}}
+        with tempfile.TemporaryDirectory() as directory:
+            reference = Path(directory)
+            (reference / 'test.pdf').write_bytes(content)
+            with self.assertRaises(AssertionError):
+                validate_pdf_corpus([paper], reference)
+
     def test_work_identity_normalization(self):
         self.assertEqual(normalized_title('ReLU: Sign-Recovery'), normalized_title('relu sign recovery'))
         for value in ('http://arxiv.org/abs/2609.35487v1', 'https://arxiv.org/pdf/2609.35487v2.pdf',
