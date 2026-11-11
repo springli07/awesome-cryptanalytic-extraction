@@ -159,3 +159,12 @@
 4. **模型名称不是等价实验设置**：LeNet可能是average/max pooling、两卷积块/完整CNN、训练/受控目标、raw/top1。必须同时保留网络尺寸、恢复层范围、point budget、oracle和dead/persistent处理。
 5. **Fidelity不同口径分别保存**：测试集标签一致、标准高斯标签一致、逐层参数误差、最大输出误差界、signature L2误差和span主夹角不能互相替代。采样100%不等于全输入认证等价。
 6. **当前证据的实质进步**：已有小型MLP全黑盒端到端（1580扩展版、21941）、受控平均池化CNN端到端（902），以及raw-output max-pool reduced CNN端到端（241）；不能再笼统说“都只有局部实验”。也不能把这些结果扩大到任意深层CNN或任意hard-label max-pooling全网。
+
+
+## eprint-2026-2723 — Distill and Conquer: Cryptanalytic Extraction of Local Rules in the Hard-Label Setting
+
+- **oracle/目标：** 受害模型只返回 top-1 标签；学生模型通过受害标签训练，随后使用**学生模型自身梯度**提出局部方向。最终恢复对象是经过受害标签验证的局部 class-pair rule，不是受害权重、完整架构或全局等价网络。
+- **在线预算：** 学生准备完成后，digits MLP 的单次尝试中位数为 **118 victim-label queries**，Direct 基线为 **246**；该数字不包含此前学生训练成本。
+- **完整会话：** Fashion-MNIST 在 **320,000 victim calls** 上限下，计入准备与失败后，已接受局部规则数量为 Direct 的 **2.03–2.23×**。这是规则产出率，不是参数恢复率。
+- **边界：** 论文还报告学生模型上的水印/触发实验；这些属于学生行为验证，不能改写成受害模型参数恢复。
+- **PDF：** 本轮核对官方 ePrint 元数据/摘要，但执行环境未取得原始 PDF 字节；目录显式记录 verification=pending，不补造页数、bytes 或 SHA-256。

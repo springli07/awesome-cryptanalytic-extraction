@@ -43,6 +43,8 @@ def main():
     assert bib.count("{") == bib.count("}")
     if args.ref:
         for p in papers:
+            if p["pdf"].get("verification") == "pending":
+                continue
             path = args.ref / p["pdf"]["filename"]
             content = path.read_bytes()
             assert content.startswith(b"%PDF-")

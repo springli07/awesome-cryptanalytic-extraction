@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-28",
+  "updated": "2026-11-11",
   "scope": "Core cryptanalytic extraction plus explicitly separated related work, surveys and one course report",
   "categories": [
     {
@@ -2170,6 +2170,128 @@
         "locator": "PDF p.1 author affiliation superscripts",
         "pdf_sha256": "8ee0b4ae84a3e960bdd4d6208d6d01dc4e4d18c0a7b2925869e64b302dcfd6d2"
       }
+    },
+    {
+      "id": "eprint-2026-2722",
+      "title": "Normal-Jet Masking: A Retraining-Free Defense Against Cryptanalytic Extraction of Neural Networks",
+      "authors": [
+        "Chun Li",
+        "Liping Zhuang",
+        "Di Li",
+        "Yufeng Tang",
+        "Ming Duan",
+        "Zheng Gong"
+      ],
+      "year": 2026,
+      "category": "defense",
+      "venue_status": "Preprint",
+      "oracle": "Defense against raw-output and hard-label cryptanalytic extraction",
+      "architecture": "Piecewise-linear MLP/CNN; post-training wrapper",
+      "summary_en": "Retraining-free normal-direction masking targets the shared evidence-acquisition stage. Across seven MLPs it reduces raw-logit evidence F1 by 53.8–93.1%, raises query cost 1.4–9.3× and removes pure hard-label duals; CNN agreement stays at least 0.9993. These are attack-evidence results under the evaluated budgets, not a proof that every full parameter-recovery pipeline fails.",
+      "summary_zh": "无需重训练的法向掩码针对原始输出与硬标签攻击共享的证据获取阶段。七个 MLP 上 raw-logit 证据 F1 降低 53.8–93.1%，查询成本提高 1.4–9.3×，纯 hard-label dual 被消除；CNN 一致率至少 0.9993。上述是给定预算下的证据阶段结果，不等于证明所有完整参数恢复流程均失败。",
+      "url": "https://eprint.iacr.org/2026/2722",
+      "pdf_url": "https://eprint.iacr.org/2026/2722.pdf",
+      "aliases": [],
+      "code": {
+        "status": "not_found",
+        "checked": "2026-11-11",
+        "evidence": "https://eprint.iacr.org/2026/2722",
+        "note": "No independently verified author-linked implementation located; not proof that none exists."
+      },
+      "checked": "2026-11-11",
+      "archive_date": null,
+      "version_history": "2026-11-02: published and last updated on IACR ePrint; metadata and abstract verified 2026-11-11. Raw PDF bytes were not obtainable in this run.",
+      "pdf": {
+        "filename": null,
+        "pages": null,
+        "bytes": null,
+        "sha256": null,
+        "verification": "pending",
+        "note": "Metadata-only entry. The official ePrint record and abstract were reviewed, but raw PDF bytes, byte count and SHA-256 were not independently obtainable; binary fingerprint remains pending."
+      }
+    },
+    {
+      "id": "eprint-2026-2723",
+      "title": "Distill and Conquer: Cryptanalytic Extraction of Local Rules in the Hard-Label Setting",
+      "authors": [
+        "Chun Li",
+        "Di Li",
+        "Liping Zhuang",
+        "Siqi Zhu",
+        "Yufeng Tang",
+        "Xingfu Yan",
+        "Zheng Gong"
+      ],
+      "year": 2026,
+      "category": "hard",
+      "venue_status": "Preprint",
+      "oracle": "Top-1 label only; student-assisted local-rule extraction",
+      "architecture": "Victim architecture need not be identified; evaluated on a digits MLP and pooling CNNs",
+      "summary_en": "Distill–Probe–Extract uses verified boundary events and student gradients to propose and validate local class-pair rules. After student preparation, the digits-MLP median online cost drops from 246 to 118 victim queries per attempt; full Fashion-MNIST sessions yield 2.03–2.23× Direct's accepted-rule count at 320,000-call caps. The recovered object is a validated local decision rule, not the victim weights, architecture or a globally equivalent network.",
+      "summary_zh": "Distill–Probe–Extract 用已验证边界事件训练学生模型，并以学生梯度提出、受害模型硬标签查询验证局部类别对规则。学生准备完成后，digits MLP 单次尝试的在线查询中位数由 246 降至 118；计入准备与失败的 Fashion-MNIST 完整会话在 320,000 次调用上限下得到 Direct 的 2.03–2.23 倍已接受规则。恢复对象是经验证的局部决策规则，不是受害模型权重、结构或全局等价网络。",
+      "url": "https://eprint.iacr.org/2026/2723",
+      "pdf_url": "https://eprint.iacr.org/2026/2723.pdf",
+      "aliases": [],
+      "code": {
+        "status": "not_found",
+        "checked": "2026-11-11",
+        "evidence": "https://eprint.iacr.org/2026/2723",
+        "note": "No independently verified author-linked implementation located; not proof that none exists."
+      },
+      "checked": "2026-11-11",
+      "archive_date": null,
+      "version_history": "2026-11-02: published and last updated on IACR ePrint; metadata and abstract verified 2026-11-11. Raw PDF bytes were not obtainable in this run.",
+      "pdf": {
+        "filename": null,
+        "pages": null,
+        "bytes": null,
+        "sha256": null,
+        "verification": "pending",
+        "note": "Metadata-only entry. The official ePrint record and abstract were reviewed, but raw PDF bytes, byte count and SHA-256 were not independently obtainable; binary fingerprint remains pending."
+      }
+    },
+    {
+      "id": "eprint-2026-2778",
+      "title": "Breaking TraintoDefend via Adaptive Neuron Clustering in Cryptanalytic Model Extraction",
+      "authors": [
+        "Haojie Wu",
+        "Haolin Liu",
+        "Tianshuo Cong",
+        "Guoyan Zhang"
+      ],
+      "year": 2026,
+      "category": "defense",
+      "venue_status": "Preprint",
+      "oracle": "Raw numerical outputs; known architecture; adaptive attack on TraintoDefend",
+      "architecture": "Fully connected ReLU networks; protected first-layer signature recovery",
+      "summary_en": "SimBreak replaces the original signature-clustering rule with a common-scale direction-and-bias consistency test. Across six TraintoDefend-protected MNIST FCNs it raises first-layer signature recovery from 0% to 100%, with relative errors from 2^-24.04 to 2^-22.27. This bypasses the protected-layer signature-recovery barrier; it does not itself demonstrate complete end-to-end extraction of every defended network.",
+      "summary_zh": "SimBreak 用统一相对尺度下的方向与偏置一致性检验替换原有签名聚类规则。六个受 TraintoDefend 保护的 MNIST 全连接网络上，第一层签名恢复率由 0% 提升至 100%，相对误差为 2^-24.04 至 2^-22.27。该结果绕过的是受保护层的签名恢复障碍，本身并未展示对所有防御网络的完整端到端提取。",
+      "url": "https://eprint.iacr.org/2026/2778",
+      "pdf_url": "https://arxiv.org/pdf/2611.07370v1",
+      "aliases": [
+        "https://arxiv.org/abs/2611.07370"
+      ],
+      "code": {
+        "status": "not_found",
+        "checked": "2026-11-11",
+        "evidence": "https://arxiv.org/pdf/2611.07370v1",
+        "note": "No independently verified author-linked implementation located; paper evaluation reuses the public TraintoDefend implementation and models."
+      },
+      "checked": "2026-11-11",
+      "archive_date": "2026/11/05",
+      "version_history": "ePrint 2026/2778 published/last updated 2026-11-05; arXiv:2611.07370v1 submitted 2026-11-05. Full arXiv manuscript text and 17-page rendering were reviewed 2026-11-11; raw PDF bytes were not obtainable for a repository fingerprint.",
+      "pdf": {
+        "filename": null,
+        "pages": null,
+        "bytes": null,
+        "sha256": null,
+        "verification": "pending",
+        "note": "Metadata-only entry. The arXiv manuscript was text-reviewed, but raw PDF bytes, byte count and SHA-256 were not independently obtainable in this environment; binary fingerprint remains pending."
+      },
+      "affiliations": [
+        "School of Cryptologic Science and Engineering, Shandong University",
+        "School of Computer Science, Shanghai Jiao Tong University"
+      ]
     }
   ]
 }

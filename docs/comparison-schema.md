@@ -46,3 +46,13 @@ The final command previews the selected fixed source without network calls or wr
 The October 28 reconciliation adds two reviewed records without changing schema version 1. Existing alias identities and withdrawn dates live in the bibliography. Comparison rendering reads each withdrawn date instead of assuming one date for all works. Code manifests and original-source pins cover all 54 records; previous paper/code snapshots retain their original dates and fingerprints. / 10 月 28 日核对新增两条，不改变 schema v1；撤回日期按论文读取，代码清单逐条覆盖，历史证据不改称新版。
 
 The [later October 28 monitoring pass](search-audit-2026-10-28-followup.md) backfills one smooth-FFN work, bringing coverage to 55 records, 27 sources and 22 pinned gitlinks. Its direct v2 review is appended to the architecture group; the 12 earlier architecture reviews retain their original supplied-report provenance. A journal DOI updates an existing hard-label record. `former_titles` now participates in normalized identity validation; title corrections do not create new works. / 后续补查新增一篇光滑 FFN，旧记录的发表与改题在原条目更新；旧证据版本保持不变。
+
+
+## Pending PDF verification / 待核验 PDF
+
+Catalog records normally keep the verified PDF filename, page count, byte count and SHA-256. When primary metadata/manuscript content is verified but the execution environment cannot obtain the raw PDF bytes, a record may instead use `pdf.verification="pending"` with `filename`, `pages`, `bytes` and `sha256` all set to null plus a non-empty provenance note. This state is explicit metadata-only evidence, not a placeholder fingerprint. / 常规条目保存已核验 PDF 的文件名、页数、字节数与 SHA-256；若已核对一手元数据/正文但当前环境无法取得原始 PDF 字节，可显式使用 `pdf.verification="pending"`，四个二进制指纹字段均为 null，并说明原因，禁止伪造占位值。
+
+`render_catalog.py` and `validate_catalog.py` preserve the old strict requirements for verified records. Optional `validate_catalog.py --ref` corpus checks skip pending records because no local binary is asserted for them. A later maintenance pass should replace pending metadata with a real fingerprint only after downloading and validating the exact raw PDF bytes. / 已有已核验记录仍执行原严格规则；后续只有实际下载并验证原始字节后，才能把 pending 替换为真实指纹。
+
+
+The November 11 monitoring pass adds three metadata-reviewed records, bringing catalog/comparison/source-audit coverage to **58 papers** while keeping the same 13 categories and 27 recorded GitHub sources. Three new manifests are added with `not_found` code status; no upstream repository is guessed. Their PDF binary verification is pending under the rule above, while comparison evidence is still source-reviewed and contains no pending metric. / 11 月 11 日新增三条元数据/正文已核记录，总覆盖 58 篇；三条代码状态均为未检索到，不猜测仓库地址。PDF 二进制指纹待核验，但比较项已完成来源核查，不以 pending 指标发布。

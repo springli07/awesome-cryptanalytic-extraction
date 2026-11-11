@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked": "2026-10-28",
+  "checked": "2026-11-11",
   "scope": "Stage costs; no independent reproduction",
   "metric_types": [
     "theoretical_queries",
@@ -13634,6 +13634,312 @@
           "notes": "Fresh finite-difference step trials cost new queries. Single-target results do not prove a universal failure of rounding/noise defenses."
         }
       ]
+    },
+    {
+      "paper_id": "eprint-2026-2723",
+      "source_url": "https://eprint.iacr.org/2026/2723",
+      "version": "2026-11-02 ePrint",
+      "oracle": "Top-1 victim labels; student gradients are computed on a distilled student, not read from the victim",
+      "assumptions": "Boundary anchors must be verified by victim labels; student model is trained from victim-label queries; extracted object is a local class-pair rule, not victim parameters.",
+      "scope": "Distill–Probe–Extract recovers validated local decision rules. It does not recover the victim architecture, full weight tensors, or a globally equivalent network.",
+      "details_document": "docs/comparisons/hard-cnn.zh.md",
+      "stages": [
+        {
+          "name": "student-assisted online local-rule attempt",
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": "victim_label_queries",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2723",
+                  "locator": "Official abstract and manuscript results"
+                }
+              ],
+              "NR_reason": "No closed-form theorem for this stage was verified."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": "arithmetic_operations",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2723",
+                  "locator": "Official abstract and manuscript results"
+                }
+              ],
+              "NR_reason": "Reviewed cited primary-source content; no independent value for this metric was reported."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "118 median; Direct baseline 246",
+              "unit": "victim_label_queries_per_attempt",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2723",
+                  "locator": "Digits-MLP online evaluation after student preparation"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "NR",
+              "value": null,
+              "unit": "wall_time",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2723",
+                  "locator": "Digits-MLP online evaluation after student preparation"
+                }
+              ],
+              "NR_reason": "Reviewed cited primary-source content; no independent value for this metric was reported."
+            }
+          },
+          "notes": "118 vs 246 excludes the earlier student-preparation cost; do not treat it as full-session cost."
+        },
+        {
+          "name": "full Fashion-MNIST session",
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": "victim_label_queries",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2723",
+                  "locator": "Official abstract and full-session evaluation"
+                }
+              ],
+              "NR_reason": "Reviewed cited primary-source content; no independent value for this metric was reported."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": "arithmetic_operations",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2723",
+                  "locator": "Official abstract and full-session evaluation"
+                }
+              ],
+              "NR_reason": "Reviewed cited primary-source content; no independent value for this metric was reported."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "320,000 cap",
+              "unit": "victim_label_queries",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2723",
+                  "locator": "Fashion-MNIST full-session evaluation"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "NR",
+              "value": null,
+              "unit": "wall_time",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2723",
+                  "locator": "Fashion-MNIST full-session evaluation"
+                }
+              ],
+              "NR_reason": "Reviewed cited primary-source content; no independent value for this metric was reported."
+            }
+          },
+          "notes": "At the same cap, accepted-rule count is reported as 2.03–2.23× Direct; this is rule yield, not parameter fidelity."
+        }
+      ],
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false
+    },
+    {
+      "paper_id": "eprint-2026-2722",
+      "source_url": "https://eprint.iacr.org/2026/2722",
+      "version": "2026-11-02 ePrint",
+      "oracle": "Defense wrapper evaluated against raw-output and hard-label cryptanalytic extraction",
+      "assumptions": "Post-training wrapper around piecewise-linear source models; guarantees/effects are local to the protected region and evaluated attack pipelines/budgets.",
+      "scope": "Defense of evidence acquisition: suppresses critical/dual evidence while preserving source behavior in the protected region. It is not an extraction algorithm.",
+      "details_document": "docs/comparisons/context.zh.md",
+      "stages": [
+        {
+          "name": "raw-logit evidence suppression",
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": "oracle_calls",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2722",
+                  "locator": "Official abstract and reported evaluation"
+                }
+              ],
+              "NR_reason": "No single absolute theoretical query formula was verified."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": "arithmetic_operations",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2722",
+                  "locator": "Official abstract and reported evaluation"
+                }
+              ],
+              "NR_reason": "Reviewed cited primary-source content; no independent value for this metric was reported."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "1.4–9.3× cost per matched source event",
+              "unit": "query_cost_multiplier",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2722",
+                  "locator": "Official abstract; seven-MLP evaluation"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "NR",
+              "value": null,
+              "unit": "wall_time",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2722",
+                  "locator": "Official abstract and reported evaluation"
+                }
+              ],
+              "NR_reason": "Reviewed cited primary-source content; no independent value for this metric was reported."
+            }
+          },
+          "notes": "Raw-logit evidence F1 decreases 53.8–93.1%; multiplier is relative, not an absolute query count."
+        },
+        {
+          "name": "hard-label dual evidence",
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": "oracle_calls",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2722",
+                  "locator": "Official abstract and reported evaluation"
+                }
+              ],
+              "NR_reason": "Reviewed cited primary-source content; no independent value for this metric was reported."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": "arithmetic_operations",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2722",
+                  "locator": "Official abstract and reported evaluation"
+                }
+              ],
+              "NR_reason": "Reviewed cited primary-source content; no independent value for this metric was reported."
+            },
+            "experimental_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": "oracle_calls",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2722",
+                  "locator": "Official abstract and reported evaluation"
+                }
+              ],
+              "NR_reason": "Pure-dual rate is reported as eliminated, but no independent absolute query count for this substage was verified."
+            },
+            "runtime": {
+              "status": "NR",
+              "value": null,
+              "unit": "wall_time",
+              "evidence": [
+                {
+                  "url": "https://eprint.iacr.org/2026/2722",
+                  "locator": "Official abstract and reported evaluation"
+                }
+              ],
+              "NR_reason": "Reviewed cited primary-source content; no independent value for this metric was reported."
+            }
+          },
+          "notes": "Pure hard-label duals are reported eliminated under the evaluated setup; CNN source agreement remains at least 0.9993."
+        }
+      ],
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false
+    },
+    {
+      "paper_id": "eprint-2026-2778",
+      "source_url": "https://arxiv.org/pdf/2611.07370v1",
+      "version": "arXiv v1 / ePrint 2026/2778, 2026-11-05",
+      "oracle": "Raw numerical outputs; known architecture/activations; adaptive knowledge of TraintoDefend",
+      "assumptions": "Same raw-output attack interface as the defended setting; adaptive clustering uses common-scale direction and bias consistency. Evaluation focuses on protected first-layer signatures.",
+      "scope": "Adaptive bypass of TraintoDefend's signature-clustering barrier. Demonstrates first-layer signature recovery, not a complete end-to-end extraction of every defended model.",
+      "details_document": "docs/comparisons/context.zh.md",
+      "stages": [
+        {
+          "name": "adaptive neuron clustering / first-layer signatures",
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": "oracle_calls",
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2611.07370v1",
+                  "locator": "Method and Tables 1–3"
+                }
+              ],
+              "NR_reason": "No independent closed-form total-query theorem was verified for SimBreak."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": "arithmetic_operations",
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2611.07370v1",
+                  "locator": "Method and Tables 1–3"
+                }
+              ],
+              "NR_reason": "Reviewed cited primary-source content; no independent value for this metric was reported."
+            },
+            "experimental_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": "oracle_calls",
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2611.07370v1",
+                  "locator": "Tables 1–3"
+                }
+              ],
+              "NR_reason": "The reported headline is signature-recovery success/error rather than a single comparable total query count."
+            },
+            "runtime": {
+              "status": "NR",
+              "value": null,
+              "unit": "wall_time",
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2611.07370v1",
+                  "locator": "Tables 1–3"
+                }
+              ],
+              "NR_reason": "Reviewed cited primary-source content; no independent value for this metric was reported."
+            }
+          },
+          "notes": "Six protected MNIST FCNs: first-layer signature recovery 0% with original clustering and 100% with SimBreak; relative errors 2^-24.04 to 2^-22.27. This is not full-network recovery."
+        }
+      ],
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false
     }
   ]
 }

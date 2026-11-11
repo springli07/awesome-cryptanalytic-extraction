@@ -199,3 +199,20 @@
 训练与最终评价协议须分别解读：合成数据 40 次种子运行的末次留出评价的一致率范围为 0.9890–0.9992；两组 CIFAR 一致率为 56.40%、58.29%，不能把前者泛化到后者。生成完整分类器不等于识别原参数。§8 仍要求替换真实前缀及真值验收，并指出高采样一致率不能解决符号恢复。
 
 作者所链仓库 [biprakode/Hard_Label_Work](https://github.com/biprakode/Hard_Label_Work/tree/35fe98e3185dba7b346baad98438d537e3c06fca)仅按固定提交引用；未发现项目许可证，未运行代码。旧 reviewer 文档的黑盒说法不替代当前论文的额外访问披露。
+
+
+## eprint-2026-2722 — Normal-Jet Masking
+
+- **性质：** 无需重训练的部署后防御，面向 raw-output 与 hard-label cryptanalytic extraction 共享的 evidence-acquisition 阶段；不是攻击算法。
+- **实验：** 七个 MLP 上 raw-logit evidence F1 降低 **53.8–93.1%**，每个匹配源事件的查询成本提高 **1.4–9.3×**；纯 hard-label dual 被消除。CNN 与源模型预测一致率至少 **0.9993**。
+- **限制：** 上述是特定预算/攻击流程下的证据抑制结果，不等于证明所有完整参数恢复路线均失败；相对查询倍数也不能当绝对 query count。
+- **PDF：** 本轮未取得原始 PDF 字节，目录显式 pending，不伪造指纹。
+
+## eprint-2026-2778 / arXiv:2611.07370 — Breaking TraintoDefend via Adaptive Neuron Clustering
+
+- **oracle/假设：** raw numerical outputs、已知架构与激活，攻击者针对 TraintoDefend 的聚类机制进行适应性修改。
+- **方法：** SimBreak 用统一相对尺度下的方向与 bias consistency 替代原聚类判据。
+- **实验：** 六个受保护 MNIST FCN（784-8x2-1、784-16x2-1、784-16x3-1、784-16x8-1、784-32x2-1、784-64x2-1）上，原聚类第一层签名恢复为 **0%**，SimBreak 为 **100%**；相对误差 **2^-24.04 至 2^-22.27**。
+- **限制：** 这是 protected first-layer signature recovery 的适应性绕过，不是完整网络端到端参数恢复。论文没有因此证明所有 TraintoDefend 模型的完整提取。
+- **单位：** Haojie Wu、Tianshuo Cong、Guoyan Zhang — 山东大学密码科学与技术学院；Haolin Liu — 上海交通大学计算机学院。
+- **PDF：** 全文文字已核对；原始 PDF 字节未取得，因此目录二进制指纹保持 pending。

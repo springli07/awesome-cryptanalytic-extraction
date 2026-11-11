@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "checked": "2026-10-28",
-  "scope": "All 55 distinct catalog papers. Prior September 30 and earlier October 28 source snapshots retain their original provenance; one FFN source added in the October 28 follow-up. Metadata/documentation only; no upstream code executed or results reproduced.",
+  "checked": "2026-11-11",
+  "scope": "All 58 distinct catalog papers; prior source audits retained, three November additions reviewed 2026-11-11. Primary text/metadata and repository documentation only; no upstream code executed or results reproduced.",
   "summary": {
-    "papers": 55,
+    "papers": 58,
     "unique_github_repositories": 27,
     "accessible_github_repositories": 24,
     "status_counts": {
       "author_linked_implementation": 17,
-      "not_found": 18,
+      "not_found": 21,
       "publisher_supplement_access_unverified": 1,
       "verification_artifact": 1,
       "supplementary_implementation": 2,
@@ -1222,6 +1222,57 @@
               "page": 1
             }
           ]
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-2722",
+      "title": "Normal-Jet Masking: A Retraining-Free Defense Against Cryptanalytic Extraction of Neural Networks",
+      "paper_url": "https://eprint.iacr.org/2026/2722",
+      "status": "not_found",
+      "repository_id": null,
+      "prior_status": "not_found",
+      "source_url": null,
+      "provenance": [
+        {
+          "kind": "reviewed_primary_metadata_and_abstract",
+          "url": "https://eprint.iacr.org/2026/2722",
+          "checked": "2026-11-11",
+          "note": "Raw PDF binary unavailable in this run; no code URL independently verified."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-2723",
+      "title": "Distill and Conquer: Cryptanalytic Extraction of Local Rules in the Hard-Label Setting",
+      "paper_url": "https://eprint.iacr.org/2026/2723",
+      "status": "not_found",
+      "repository_id": null,
+      "prior_status": "not_found",
+      "source_url": null,
+      "provenance": [
+        {
+          "kind": "reviewed_primary_metadata_and_abstract",
+          "url": "https://eprint.iacr.org/2026/2723",
+          "checked": "2026-11-11",
+          "note": "Raw PDF binary unavailable in this run; no code URL independently verified."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-2778",
+      "title": "Breaking TraintoDefend via Adaptive Neuron Clustering in Cryptanalytic Model Extraction",
+      "paper_url": "https://eprint.iacr.org/2026/2778",
+      "status": "not_found",
+      "repository_id": null,
+      "prior_status": "not_found",
+      "source_url": null,
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://arxiv.org/pdf/2611.07370v1",
+          "checked": "2026-11-11",
+          "note": "Full manuscript text reviewed; raw PDF bytes unavailable for fingerprint. No new author implementation was independently verified."
         }
       ]
     }

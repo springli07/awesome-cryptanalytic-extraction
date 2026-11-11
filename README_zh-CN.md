@@ -6,13 +6,15 @@
 
 **神经网络密码分析提取**专题目录：结构与参数恢复、源码、可行性边界及防御。
 
-[English](README.md) · [九月进展](docs/progress-2026-09.md) · [十月进展](docs/progress-2026-10.md) · [检索审计](docs/search-audit-2026-10-28-followup.md) · [BibTeX](bib/cryptanalytic_extraction.bib) · [结构化目录](data/papers.json) · [阶段对比](docs/comparison_zh.md) · [原代码统一入口](code/README_zh-CN.md)
+[English](README.md) · [九月进展](docs/progress-2026-09.md) · [十月进展](docs/progress-2026-10.md) · [十一月进展](docs/progress-2026-11.md) · [检索审计](docs/search-audit-2026-11-11.md) · [BibTeX](bib/cryptanalytic_extraction.bib) · [结构化目录](data/papers.json) · [阶段对比](docs/comparison_zh.md) · [原代码统一入口](code/README_zh-CN.md)
 
-**更新于 2026-10-28 · 55 篇独立文献 · 13 类。** 包含预印本、明确单列的相关理论、两篇综述及一篇课程报告。已广泛检索并核对来源，但不宣称覆盖所有模型窃取论文。
+**更新于 2026-11-11 · 58 篇独立文献 · 13 类。** 包含预印本、明确单列的相关理论、两篇综述及一篇课程报告。已广泛检索并核对来源，但不宣称覆盖所有模型窃取论文。
 
 ## 近期进展
 
-**来源状态：** ePrint 2026/1025 已于 9 月 19 日撤回，2026/2127 已于 10 月 1 日撤回；均作为历史记录保留。对比覆盖 55 条记录，分别记录阶段成本、预言机假设及实验范围。
+**来源状态：** ePrint 2026/1025 已于 9 月 19 日撤回，2026/2127 已于 10 月 1 日撤回；均作为历史记录保留。对比覆盖 58 条记录，分别记录阶段成本、预言机假设及实验范围。
+
+- **11 月 11 日监测：** 新增 [Normal-Jet Masking](https://eprint.iacr.org/2026/2722)（无需重训练、针对共享证据获取阶段的防御）、[Distill and Conquer](https://eprint.iacr.org/2026/2723)（恢复经验证的硬标签局部规则，而非受害模型参数）以及 [SimBreak](https://eprint.iacr.org/2026/2778)（对 TraintoDefend 的适应性评估，在六个受保护 MNIST FCN 上恢复第一层签名）。三者都不是新的无条件完整网络提取结果。由于本轮无法取得三篇论文的原始 PDF 字节，其二进制指纹均明确标为 pending。[检索审计](docs/search-audit-2026-11-11.md)。
 
 - **10 月 28 日监测补查：** 补入八月提交、九月修订的 [Curvature Cryptanalysis](https://arxiv.org/abs/2608.28843) 预印本：直接查询 GELU/SiLU FFN 模块，估计首层方向，再拟合替换该模块；分类器实验保留其余原模型参数，不是完整 Transformer 提取。已有 [ePrint 2024/1580](https://eprint.iacr.org/2024/1580) 补记 [Journal of Cryptology 正式发表](https://doi.org/10.1007/s00145-026-09586-5)，不新增计数。已有 RNN 条目更正为官方现题 *Beyond Feedforward Networks: Cryptanalytic Extraction of RNNs*。[检索覆盖、去重与限制](docs/search-audit-2026-10-28-followup.md)。
 
@@ -75,10 +77,11 @@ PDF 指纹仅指明实际核验的副本，包括保留的历史 PDF；核验别
 | 2023 | [Polynomial Time Cryptanalytic Extraction of Neural Network Models](https://eprint.iacr.org/2023/1526) · [PDF](https://eprint.iacr.org/2023/1526.pdf) · [别名 1](https://arxiv.org/abs/2310.08708) | EUROCRYPT 2024 | Raw outputs<br>ReLU MLP | 多项式时间符号恢复，改进原始密码分析提取流程。 | [官方](https://github.com/Crypto-TII/deti) |
 | 2020 | [Cryptanalytic Extraction of Neural Network Models](https://arxiv.org/abs/2003.04884) · [PDF](https://arxiv.org/pdf/2003.04884) · [别名 1](https://eprint.iacr.org/2020/107) | CRYPTO 2020 | Raw outputs<br>ReLU MLP | 差分临界点提取，依次恢复签名、符号与参数。 | [官方](https://github.com/google-research/cryptanalytic-model-extraction) |
 
-### 仅标签提取 (7)
+### 仅标签提取 (8)
 
 | 年份¹ | 论文与 PDF | 发表状态 | 预言机 / 架构 | 恢复目标与边界 | 代码² |
 |---|---|---|---|---|---|
+| 2026 | [Distill and Conquer: Cryptanalytic Extraction of Local Rules in the Hard-Label Setting](https://eprint.iacr.org/2026/2723) · [PDF](https://eprint.iacr.org/2026/2723.pdf) | Preprint | Top-1 label only; student-assisted local-rule extraction<br>Victim architecture need not be identified; evaluated on a digits MLP and pooling CNNs | Distill–Probe–Extract 用已验证边界事件训练学生模型，并以学生梯度提出、受害模型硬标签查询验证局部类别对规则。学生准备完成后，digits MLP 单次尝试的在线查询中位数由 246 降至 118；计入准备与失败的 Fashion-MNIST 完整会话在 320,000 次调用上限下得到 Direct 的 2.03–2.23 倍已接受规则。恢复对象是经验证的局部决策规则，不是受害模型权重、结构或全局等价网络。 | 未检索到 |
 | 2026 | [Algebraic Cryptanalytic Extraction on Hard-Label Neural Networks](https://eprint.iacr.org/2026/1164) · [PDF](https://eprint.iacr.org/2026/1164.pdf) · [别名 1](https://arxiv.org/abs/2608.05736) | Preprint | Top-1 label only<br>FCNN / max-pooling CNN | NRC/ASV加速离线聚类，平均与最坏复杂度条件分别记录；实验含CNN核签名，非全部符号、偏置和输出层恢复。 | 已宣告；URL 为占位符 |
 | 2026 | [End-to-End Hard-Label Cryptanalytic Model Extraction Using Efficient Sign Recovery](https://arxiv.org/abs/2609.21941) · [PDF](https://arxiv.org/pdf/2609.21941v1) · [别名 1](https://eprint.iacr.org/2026/2097) | Preprint | Top-1 label only; known architecture<br>Trained ReLU MLP; width 16, four/six hidden layers | 余弦/投影符号恢复复用交空间；无需专门查询仅指该阶段。端到端采样标签一致率不涵盖死亡/近死亡神经元，也不认证严格等价。 | 未检索到 |
 | 2026 | [Normal Alignment: Improved Cryptanalytic Sign Recovery on Hard-Label Networks](https://arxiv.org/abs/2609.18751) · [PDF](https://arxiv.org/pdf/2609.18751v1) · [别名 1](https://eprint.iacr.org/2026/2061) | Preprint | Top-1 label only; sign-recovery stage<br>Deep ReLU MLP | 法向量与签名对齐结合 eSOE，在报告模型中恢复 512/512、320/320 个符号；属于符号恢复，非已展示的完整端到端攻击。 | 已宣告；URL 为占位符 |
@@ -147,11 +150,13 @@ PDF 指纹仅指明实际核验的副本，包括保留的历史 PDF；核验别
 |---|---|---|---|---|---|
 | 2026 | [Finite-Precision Error Analysis of Cryptanalytic Model Extraction](https://eprint.iacr.org/2026/1943) · [PDF](https://eprint.iacr.org/2026/1943.pdf) | Preprint; ASIACRYPT 2026 acceptance author-listed | Finite-precision raw outputs<br>Cryptanalytic signature recovery | 量化提取原语的数值误差，不是普遍不可能性或通用防御证明。 | [论文所链；404](https://github.com/CryptAnalystDesigner/Finite-Precision-Feasibility-of-Cryptanalytic-Model-Extraction) |
 
-### 防御与适应性评价 (2)
+### 防御与适应性评价 (4)
 
 | 年份¹ | 论文与 PDF | 发表状态 | 预言机 / 架构 | 恢复目标与边界 | 代码² |
 |---|---|---|---|---|---|
 | 2026 | [Output Rounding Is Not a Free Defense Against Cryptanalytic Neural Network Extraction](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) · [PDF](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) | MIT 6.5610 Spring 2026 course report | Rounded raw outputs<br>Small ReLU MLP | 步间距攻击适应输出舍入；是小模型实验证据，不是通用安全阈值。 | 提及补充代码；未找到 URL |
+| 2026 | [Breaking TraintoDefend via Adaptive Neuron Clustering in Cryptanalytic Model Extraction](https://eprint.iacr.org/2026/2778) · [PDF](https://arxiv.org/pdf/2611.07370v1) · [别名 1](https://arxiv.org/abs/2611.07370) | Preprint | Raw numerical outputs; known architecture; adaptive attack on TraintoDefend<br>Fully connected ReLU networks; protected first-layer signature recovery | SimBreak 用统一相对尺度下的方向与偏置一致性检验替换原有签名聚类规则。六个受 TraintoDefend 保护的 MNIST 全连接网络上，第一层签名恢复率由 0% 提升至 100%，相对误差为 2^-24.04 至 2^-22.27。该结果绕过的是受保护层的签名恢复障碍，本身并未展示对所有防御网络的完整端到端提取。 | 未检索到 |
+| 2026 | [Normal-Jet Masking: A Retraining-Free Defense Against Cryptanalytic Extraction of Neural Networks](https://eprint.iacr.org/2026/2722) · [PDF](https://eprint.iacr.org/2026/2722.pdf) | Preprint | Defense against raw-output and hard-label cryptanalytic extraction<br>Piecewise-linear MLP/CNN; post-training wrapper | 无需重训练的法向掩码针对原始输出与硬标签攻击共享的证据获取阶段。七个 MLP 上 raw-logit 证据 F1 降低 53.8–93.1%，查询成本提高 1.4–9.3×，纯 hard-label dual 被消除；CNN 一致率至少 0.9993。上述是给定预算下的证据阶段结果，不等于证明所有完整参数恢复流程均失败。 | 未检索到 |
 | 2025 | [Train to Defend: First Defense Against Cryptanalytic Neural Network Parameter Extraction Attacks](https://arxiv.org/abs/2509.16546) · [PDF](https://arxiv.org/pdf/2509.16546) | NeurIPS 2025 | Defense against parameter extraction<br>ReLU MLP | 训练时神经元相似性正则化，需针对适应性攻击评价。 | [官方](https://github.com/anonymous-123-code/anonymouscode) |
 
 ### 相关可辨识性与学习理论 (8)

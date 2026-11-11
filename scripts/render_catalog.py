@@ -66,8 +66,15 @@ def main():
     categories = {c["id"] for c in data["categories"]}
     for p in papers:
         assert p["category"] in categories and p["code"]["status"] in LABELS
-        assert p["authors"] and p["pdf"]["pages"] > 0
-        assert len(p["pdf"]["sha256"]) == 64
+        assert p["authors"]
+        pdf = p["pdf"]
+        if pdf.get("verification") == "pending":
+            assert pdf.get("filename") is None and pdf.get("pages") is None
+            assert pdf.get("bytes") is None and pdf.get("sha256") is None
+            assert pdf.get("note"), p["id"]
+        else:
+            assert pdf["filename"] and pdf["pages"] > 0 and pdf["bytes"] > 0
+            assert len(pdf["sha256"]) == 64
     outputs = {}
     for zh, name in [(False, "README.md"), (True, "README_zh-CN.md")]:
         template = (ROOT / "docs" / ("readme_zh.template.md" if zh else "readme_en.template.md")).read_text(encoding="utf-8")

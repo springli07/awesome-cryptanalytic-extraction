@@ -2,7 +2,7 @@
 
 [English](comparison_en.md) · [中文](comparison_zh.md) · [Catalog](../README.md) · [原代码 / Original code](../code/README.md)
 
-**55 papers / 篇 · 13 categories / 类 · checked 2026-10-28.**
+**58 papers / 篇 · 13 categories / 类 · checked 2026-11-11.**
 
 NR = reviewed but not reported / 已核查未报告；NA = not applicable / 不适用；Derived = explicit inference / 明示推导。
 
@@ -190,7 +190,7 @@ Assumptions / 假设: Adjacent affine cells with one nonzero visible neuron tran
 |---|---|---|---|---|
 | J-vector-fixed 签名与归一化偏置估计<br>dimensions: 784 input; one hidden layer of width 8 or 32; raw vector output<br>precision: simulated float64/float32/float16 in forward pass and finite differences<br>target: signature direction and normalized hyperplane offset, not physical bias or oriented weights<br>notes: Full-vector oracle calls after a supplied estimated critical point; median across widths 8/32 in Table 1. Does not include critical-point search or complete extraction. SVD row pooling leaves global sign/scale ambiguity. Float16 usable-transition rate is only 2.4% random / 1.1% trained; conditional accepted-trial medians are not whole-attack success rates. | NR [oracle_calls]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§4, pp.15–22; §5.1–5.2, Tables 1–2, pp.22–26](https://arxiv.org/pdf/2609.35487v1) | NR [arithmetic_operations]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§4, pp.15–22; §5.1–5.2, Tables 1–2, pp.22–26](https://arxiv.org/pdf/2609.35487v1) | 1,570 [oracle_calls]<br>[§4, pp.15–22; §5.1–5.2, Tables 1–2, pp.22–26](https://arxiv.org/pdf/2609.35487v1) | NR [wall_clock]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§4, pp.15–22; §5.1–5.2, Tables 1–2, pp.22–26](https://arxiv.org/pdf/2609.35487v1) |
 
-## 仅标签提取 (7)
+## 仅标签提取 (8)
 
 ### eprint-2024-1403: [Hard-Label Cryptanalytic Extraction of Neural Network Models](https://eprint.iacr.org/2024/1403)
 
@@ -227,7 +227,7 @@ Assumptions / 假设: 双点可见性、均匀性、非退化；近死/持久神
 | Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
 |---|---|---|---|
 | dimensions: 32-32-32-32-10; precision: NR; hardware: 32-core machine; target: ReLU MLP签名、符号、输出与结构 | 3.97×10^7 [oracle_calls]<br>[§8 Tables 4–5](https://eprint.iacr.org/2024/1580.pdf) | 74 seconds [wall_time]<br>[§8 Tables 4–5](https://eprint.iacr.org/2024/1580.pdf) | 96/96 signatures and signs; max layer relative error 4×10^-14<br>Dual acquisition Q=2.02×10^7; 6,880 duals; 100,000随机及边界两侧输入验证。 |
-| dimensions: 3072-256×3-64-10; precision: NR; hardware: 256 cores / GPU support; target: 辅助符号梯度的概念验证 | NR [oracle_calls]<br>已检查 §7；未单列该项实验指标。<br>[§7](https://eprint.iacr.org/2024/1580.pdf) | signature ≈16 h; sign ≈8.5 h [wall_time]<br>[§7](https://eprint.iacr.org/2024/1580.pdf) | None<br>省略大规模聚类计时，不是全黑盒端到端。 |
+| dimensions: 3072-256×3-64-10; precision: NR; hardware: 256 cores / GPU support; target: 辅助符号梯度的概念验证 | NR [oracle_calls]<br>已检查 §7；未单列该项实验指标。<br>[§7](https://eprint.iacr.org/2024/1580.pdf) | signature ≈16 h; sign ≈8.5 h [wall_time]<br>[§7](https://eprint.iacr.org/2024/1580.pdf) | <br>省略大规模聚类计时，不是全黑盒端到端。 |
 
 ### eprint-2025-1118: [Extracting Some Layers of Deep Neural Networks in the Hard-Label Setting](https://eprint.iacr.org/2025/1118)
 
@@ -247,8 +247,8 @@ Assumptions / 假设: 第一层满行秩或深层局部前缀秩≥dᵢ，扰动
 | Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
 |---|---|---|---|
 | dimensions: 3072-256×3-64-10; precision: NR; hardware: NR; target: 已恢复隐层后的输出层 | NR [oracle_calls]<br>已检查 §5 Table 1；未单列该项实验指标。<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | equation acquisition 6.5 h; solve <1 s [wall_time]<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | 5,000 U(-1,1) label agreement 100%<br> |
-| dimensions: 3072-256×3-64-10; precision: NR; hardware: NR; target: 第一层sign | NR [oracle_calls]<br>已检查 §5 Table 1；未单列该项实验指标。<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | freeze 33.41 s; SOE reconstruct normals 358.27 s; reuse m <1 s [wall_time]<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | None<br> |
-| dimensions: 3072-1000-350-100-30-10; precision: NR; hardware: NR; target: sign与输出分阶段；非完整攻击 | NR [oracle_calls]<br>已检查 §5 Table 1；未单列该项实验指标。<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | SOE with m: 0.50/0.30/0.23/0.22 s; output equations ≈13 h [wall_time]<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | None<br> |
+| dimensions: 3072-256×3-64-10; precision: NR; hardware: NR; target: 第一层sign | NR [oracle_calls]<br>已检查 §5 Table 1；未单列该项实验指标。<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | freeze 33.41 s; SOE reconstruct normals 358.27 s; reuse m <1 s [wall_time]<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | <br> |
+| dimensions: 3072-1000-350-100-30-10; precision: NR; hardware: NR; target: sign与输出分阶段；非完整攻击 | NR [oracle_calls]<br>已检查 §5 Table 1；未单列该项实验指标。<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | SOE with m: 0.50/0.30/0.23/0.22 s; output equations ≈13 h [wall_time]<br>[§5 Table 1](https://eprint.iacr.org/2025/1118.pdf) | <br> |
 
 ### eprint-2025-1868: [Is the Hard-Label Cryptanalytic Model Extraction Really Polynomial?](https://eprint.iacr.org/2025/1868)
 
@@ -284,9 +284,9 @@ Assumptions / 假设: n=已采双点数；d=目标维度；平均界要求均匀
 
 | Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
 |---|---|---|---|
-| dimensions: 64-64×4-10; F1; precision: NR; hardware: RTX5080 16GB; target: F1 signature | 2^24.30 [oracle_calls]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | 0.05 h [wall_time]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | None<br>基线0.92h。 |
-| dimensions: 64-64×4-10; F2; precision: NR; hardware: RTX5080 16GB; target: F2 signature | 2^30.76 [oracle_calls]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | 4.22 h [wall_time]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | None<br>基线1478.55h是外推；F3仅26/64。 |
-| dimensions: max-pool LeNet-5 convolution block; precision: NR; hardware: RTX5080 16GB; target: 卷积签名 | 2^30.96 [oracle_calls]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | 12.65 h [wall_time]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | None<br> |
+| dimensions: 64-64×4-10; F1; precision: NR; hardware: RTX5080 16GB; target: F1 signature | 2^24.30 [oracle_calls]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | 0.05 h [wall_time]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | <br>基线0.92h。 |
+| dimensions: 64-64×4-10; F2; precision: NR; hardware: RTX5080 16GB; target: F2 signature | 2^30.76 [oracle_calls]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | 4.22 h [wall_time]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | <br>基线1478.55h是外推；F3仅26/64。 |
+| dimensions: max-pool LeNet-5 convolution block; precision: NR; hardware: RTX5080 16GB; target: 卷积签名 | 2^30.96 [oracle_calls]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | 12.65 h [wall_time]<br>[§6 Tables1–3](https://eprint.iacr.org/2026/1164.pdf) | <br> |
 
 ### arxiv-2609.18751: [Normal Alignment: Improved Cryptanalytic Sign Recovery on Hard-Label Networks](https://arxiv.org/abs/2609.18751)
 
@@ -326,6 +326,19 @@ Assumptions / 假设: Proposition1需包含全部活跃竞争者、竞争span秩
 | dimensions: FMNIST 784-16×4-10; precision: NR; hardware: NR; target: 小型已知架构ReLU MLP端到端 | 2^32.30 [oracle_calls]<br>[§4 Table3](https://arxiv.org/pdf/2609.21941v1v1) | NR [wall_time]<br>已检查 §4 Table3；未单列该项实验指标。<br>[§4 Table3](https://arxiv.org/pdf/2609.21941v1v1) | 100,000 standard Gaussian label agreement 100.000%<br>预收集墙钟NR；不能把signature/sign相加当完整总时间。max signature L2 error 9.34×10^-6；未测试persistent恢复。 |
 | dimensions: FMNIST 784-16×6-10; precision: NR; hardware: NR; target: 小型已知架构ReLU MLP端到端 | 2^36.62 [oracle_calls]<br>[§4 Table3](https://arxiv.org/pdf/2609.21941v1v1) | signature 47m04s; sign 30m16s [wall_time]<br>[§4 Table3](https://arxiv.org/pdf/2609.21941v1v1) | 100,000 standard Gaussian label agreement 99.744%<br>预收集墙钟NR；不能把signature/sign相加当完整总时间。max signature L2 error 9.34×10^-6；未测试persistent恢复。 |
 
+### eprint-2026-2723: [Distill and Conquer: Cryptanalytic Extraction of Local Rules in the Hard-Label Setting](https://eprint.iacr.org/2026/2723)
+
+Oracle / 预言机: Top-1 victim labels; student gradients are computed on a distilled student, not read from the victim.
+
+Scope / 范围: Distill–Probe–Extract recovers validated local decision rules. It does not recover the victim architecture, full weight tensors, or a globally equivalent network.
+
+Assumptions / 假设: Boundary anchors must be verified by victim labels; student model is trained from victim-label queries; extracted object is a local class-pair rule, not victim parameters.
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| student-assisted online local-rule attempt<br>notes: 118 vs 246 excludes the earlier student-preparation cost; do not treat it as full-session cost. | NR [victim_label_queries]<br>No closed-form theorem for this stage was verified.<br>[Official abstract and manuscript results](https://eprint.iacr.org/2026/2723) | NR [arithmetic_operations]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Official abstract and manuscript results](https://eprint.iacr.org/2026/2723) | 118 median; Direct baseline 246 [victim_label_queries_per_attempt]<br>[Digits-MLP online evaluation after student preparation](https://eprint.iacr.org/2026/2723) | NR [wall_time]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Digits-MLP online evaluation after student preparation](https://eprint.iacr.org/2026/2723) |
+| full Fashion-MNIST session<br>notes: At the same cap, accepted-rule count is reported as 2.03–2.23× Direct; this is rule yield, not parameter fidelity. | NR [victim_label_queries]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Official abstract and full-session evaluation](https://eprint.iacr.org/2026/2723) | NR [arithmetic_operations]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Official abstract and full-session evaluation](https://eprint.iacr.org/2026/2723) | 320,000 cap [victim_label_queries]<br>[Fashion-MNIST full-session evaluation](https://eprint.iacr.org/2026/2723) | NR [wall_time]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Fashion-MNIST full-session evaluation](https://eprint.iacr.org/2026/2723) |
+
 ## CNN 与池化 (5)
 
 ### eprint-2026-139: [Cryptanalytic Extraction of Convolutional Neural Networks](https://eprint.iacr.org/2026/139)
@@ -363,7 +376,7 @@ Assumptions / 假设: RPCP与PSP分开；PSP不泄漏共享bias，每核至少�
 |---|---|---|---|
 | dimensions: LeNet convolution block 2572 parameters; precision: NR; hardware: most experiments RTX5080 16GB; target: convolution block | 2^27.29 [oracle_calls]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | 2^17.21 seconds [wall_time]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | max parameter error 2^-27.31<br>Full LeNet行不能称全部参数恢复。 |
 | dimensions: Reduced LeNet 400-20-10;10772 parameters; precision: NR; hardware: most experiments RTX5080 16GB; target: complete reduced network | 2^27.65 [oracle_calls]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | 2^17.38 seconds [wall_time]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | max parameter error 2^-27.14<br>Full LeNet行不能称全部参数恢复。 |
-| dimensions: Full LeNet 61706 parameters; precision: NR; hardware: most experiments RTX5080 16GB; target: complete conv block + FC1 93.33% weights | 2^27.31 [oracle_calls]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | 2^18.46 seconds [wall_time]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | None<br>Full LeNet行不能称全部参数恢复。 |
+| dimensions: Full LeNet 61706 parameters; precision: NR; hardware: most experiments RTX5080 16GB; target: complete conv block + FC1 93.33% weights | 2^27.31 [oracle_calls]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | 2^18.46 seconds [wall_time]<br>[§6 Table2; Supplement C.1 Table3](https://eprint.iacr.org/2026/241.pdf) | <br>Full LeNet行不能称全部参数恢复。 |
 
 ### eprint-2026-464: [Model Extraction of Convolutional Neural Networks with Max-Pooling](https://eprint.iacr.org/2026/464)
 
@@ -418,9 +431,9 @@ Assumptions / 假设: 继承上游满秩、可观察点和签名；不解决任�
 
 | Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
 |---|---|---|---|
-| dimensions: two-conv (2+1), raw-output; precision: NR; hardware: dual Xeon Gold5318Y@2.10GHz;503GB; target: total parameter recovery | 2^20.48 [oracle_calls]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | 27.31 seconds [wall_time]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | None<br> |
-| dimensions: same two-conv (2+1), raw-output; precision: NR; hardware: dual Xeon Gold5318Y@2.10GHz;503GB; target: architecture subset | 2^17.71 [oracle_calls]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | 24.08 seconds [wall_time]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | None<br>与total不可相加重复计费。 |
-| dimensions: three conv NoPool/AvgPool/MaxPool kernels3/5/3 strides1/1/2; precision: NR; hardware: NR; target: layerwise raw-output geometry | NR [oracle_calls]<br>已检查 §9；未单列该项实验指标。<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | NR [wall_time]<br>已检查 §9；未单列该项实验指标。<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | None<br>每层700CP；非全黑盒hard-label端到端。 |
+| dimensions: two-conv (2+1), raw-output; precision: NR; hardware: dual Xeon Gold5318Y@2.10GHz;503GB; target: total parameter recovery | 2^20.48 [oracle_calls]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | 27.31 seconds [wall_time]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | <br> |
+| dimensions: same two-conv (2+1), raw-output; precision: NR; hardware: dual Xeon Gold5318Y@2.10GHz;503GB; target: architecture subset | 2^17.71 [oracle_calls]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | 24.08 seconds [wall_time]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | <br>与total不可相加重复计费。 |
+| dimensions: three conv NoPool/AvgPool/MaxPool kernels3/5/3 strides1/1/2; precision: NR; hardware: NR; target: layerwise raw-output geometry | NR [oracle_calls]<br>已检查 §9；未单列该项实验指标。<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | NR [wall_time]<br>已检查 §9；未单列该项实验指标。<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | <br>每层700CP；非全黑盒hard-label端到端。 |
 
 ## 激活函数扩展 (4)
 
@@ -748,7 +761,7 @@ Assumptions / 假设: single switch; accurate prefix/recovery matrices; conditio
 | finite precision evaluation<br>precision: float32/float64<br>target: local error analysis; not new end-to-end extraction<br>notes: κ₂=√((1+&#124;cosθ&#124;)/(1−&#124;cosθ&#124;)); no universal bit threshold; larger h trades rounding vs multiple crossings. | NR<br>Reviewed §4 pp.20–24; §5.1 Proposition3 p.26; no independent bound/value reported for this stage.<br>[§4 pp.20–24; §5.1 Proposition3 p.26](https://eprint.iacr.org/2026/1943.pdf) | NR<br>Reviewed §4 pp.20–24; §5.1 Proposition3 p.26; no independent bound/value reported for this stage.<br>[§4 pp.20–24; §5.1 Proposition3 p.26](https://eprint.iacr.org/2026/1943.pdf) | NR<br>Reviewed §4 pp.20–24; §5.1 Proposition3 p.26; no independent bound/value reported for this stage.<br>[§4 pp.20–24; §5.1 Proposition3 p.26](https://eprint.iacr.org/2026/1943.pdf) | NR<br>Reviewed §4 pp.20–24; §5.1 Proposition3 p.26; no independent bound/value reported for this stage.<br>[§4 pp.20–24; §5.1 Proposition3 p.26](https://eprint.iacr.org/2026/1943.pdf) |
 | new sign/output-layer extraction<br>target: local error analysis; not new end-to-end extraction | NA<br>This work does not introduce this extraction stage.<br>[Theorem1; §4–5](https://eprint.iacr.org/2026/1943.pdf) | NA<br>This work does not introduce this extraction stage.<br>[Theorem1; §4–5](https://eprint.iacr.org/2026/1943.pdf) | NA<br>This work does not introduce this extraction stage.<br>[Theorem1; §4–5](https://eprint.iacr.org/2026/1943.pdf) | NA<br>This work does not introduce this extraction stage.<br>[Theorem1; §4–5](https://eprint.iacr.org/2026/1943.pdf) |
 
-## 防御与适应性评价 (2)
+## 防御与适应性评价 (4)
 
 ### arxiv-2509.16546: [Train to Defend: First Defense Against Cryptanalytic Neural Network Parameter Extraction Attacks](https://arxiv.org/abs/2509.16546)
 
@@ -782,6 +795,31 @@ Assumptions / 假设: course report; relative loss<0.5 on20000 held-out Gaussian
 | single-seed rounded model N=16<br>dimensions: 80-40-1<br>precision: rounding N=16<br>target: useful approximate extraction of small ReLU models<br>notes: Relative output error 0.68; query growth does not imply improvement. | NR<br>Reviewed Table2 p.9; no independent bound/value reported for this stage.<br>[Table2 p.9](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) | NR<br>Reviewed Table2 p.9; no independent bound/value reported for this stage.<br>[Table2 p.9](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) | 31.5M [rounded numeric oracle calls]<br>[Table2 p.9](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) | NR<br>Reviewed Table2 p.9; no independent bound/value reported for this stage.<br>[Table2 p.9](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) |
 | single-seed rounded model N=8<br>dimensions: 80-40-1<br>precision: rounding N=8<br>target: useful approximate extraction of small ReLU models<br>notes: Relative output error 0.74; query growth does not imply improvement. | NR<br>Reviewed Table2 p.9; no independent bound/value reported for this stage.<br>[Table2 p.9](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) | NR<br>Reviewed Table2 p.9; no independent bound/value reported for this stage.<br>[Table2 p.9](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) | 47.8M [rounded numeric oracle calls]<br>[Table2 p.9](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) | NR<br>Reviewed Table2 p.9; no independent bound/value reported for this stage.<br>[Table2 p.9](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) |
 | single-seed rounded model N=4<br>dimensions: 80-40-1<br>precision: rounding N=4<br>target: useful approximate extraction of small ReLU models<br>notes: Relative output error FAIL; query growth does not imply improvement. | NR<br>Reviewed Table2 p.9; no independent bound/value reported for this stage.<br>[Table2 p.9](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) | NR<br>Reviewed Table2 p.9; no independent bound/value reported for this stage.<br>[Table2 p.9](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) | 46.1M [rounded numeric oracle calls]<br>[Table2 p.9](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) | NR<br>Reviewed Table2 p.9; no independent bound/value reported for this stage.<br>[Table2 p.9](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) |
+
+### eprint-2026-2722: [Normal-Jet Masking: A Retraining-Free Defense Against Cryptanalytic Extraction of Neural Networks](https://eprint.iacr.org/2026/2722)
+
+Oracle / 预言机: Defense wrapper evaluated against raw-output and hard-label cryptanalytic extraction.
+
+Scope / 范围: Defense of evidence acquisition: suppresses critical/dual evidence while preserving source behavior in the protected region. It is not an extraction algorithm.
+
+Assumptions / 假设: Post-training wrapper around piecewise-linear source models; guarantees/effects are local to the protected region and evaluated attack pipelines/budgets.
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| raw-logit evidence suppression<br>notes: Raw-logit evidence F1 decreases 53.8–93.1%; multiplier is relative, not an absolute query count. | NR [oracle_calls]<br>No single absolute theoretical query formula was verified.<br>[Official abstract and reported evaluation](https://eprint.iacr.org/2026/2722) | NR [arithmetic_operations]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Official abstract and reported evaluation](https://eprint.iacr.org/2026/2722) | 1.4–9.3× cost per matched source event [query_cost_multiplier]<br>[Official abstract; seven-MLP evaluation](https://eprint.iacr.org/2026/2722) | NR [wall_time]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Official abstract and reported evaluation](https://eprint.iacr.org/2026/2722) |
+| hard-label dual evidence<br>notes: Pure hard-label duals are reported eliminated under the evaluated setup; CNN source agreement remains at least 0.9993. | NR [oracle_calls]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Official abstract and reported evaluation](https://eprint.iacr.org/2026/2722) | NR [arithmetic_operations]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Official abstract and reported evaluation](https://eprint.iacr.org/2026/2722) | NR [oracle_calls]<br>Pure-dual rate is reported as eliminated, but no independent absolute query count for this substage was verified.<br>[Official abstract and reported evaluation](https://eprint.iacr.org/2026/2722) | NR [wall_time]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Official abstract and reported evaluation](https://eprint.iacr.org/2026/2722) |
+
+### eprint-2026-2778: [Breaking TraintoDefend via Adaptive Neuron Clustering in Cryptanalytic Model Extraction](https://eprint.iacr.org/2026/2778)
+
+Oracle / 预言机: Raw numerical outputs; known architecture/activations; adaptive knowledge of TraintoDefend.
+
+Scope / 范围: Adaptive bypass of TraintoDefend's signature-clustering barrier. Demonstrates first-layer signature recovery, not a complete end-to-end extraction of every defended model.
+
+Assumptions / 假设: Same raw-output attack interface as the defended setting; adaptive clustering uses common-scale direction and bias consistency. Evaluation focuses on protected first-layer signatures.
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| adaptive neuron clustering / first-layer signatures<br>notes: Six protected MNIST FCNs: first-layer signature recovery 0% with original clustering and 100% with SimBreak; relative errors 2^-24.04 to 2^-22.27. This is not full-network recovery. | NR [oracle_calls]<br>No independent closed-form total-query theorem was verified for SimBreak.<br>[Method and Tables 1–3](https://arxiv.org/pdf/2611.07370v1) | NR [arithmetic_operations]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Method and Tables 1–3](https://arxiv.org/pdf/2611.07370v1) | NR [oracle_calls]<br>The reported headline is signature-recovery success/error rather than a single comparable total query count.<br>[Tables 1–3](https://arxiv.org/pdf/2611.07370v1) | NR [wall_time]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Tables 1–3](https://arxiv.org/pdf/2611.07370v1) |
 
 ## 相关可辨识性与学习理论 (8)
 
