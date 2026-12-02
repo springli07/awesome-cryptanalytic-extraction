@@ -8,11 +8,13 @@
 
 [English](README.md) · [九月进展](docs/progress-2026-09.md) · [十月进展](docs/progress-2026-10.md) · [十一月进展](docs/progress-2026-11.md) · [检索审计](docs/search-audit-2026-11-11.md) · [BibTeX](bib/cryptanalytic_extraction.bib) · [结构化目录](data/papers.json) · [阶段对比](docs/comparison_zh.md) · [原代码统一入口](code/README_zh-CN.md)
 
-**更新于 2026-11-11 · 58 篇独立文献 · 13 类。** 包含预印本、明确单列的相关理论、两篇综述及一篇课程报告。已广泛检索并核对来源，但不宣称覆盖所有模型窃取论文。
+**更新于 2026-12-02 · 60 篇独立文献 · 13 类。** 包含预印本、明确单列的相关理论、两篇综述及一篇课程报告。已广泛检索并核对来源，但不宣称覆盖所有模型窃取论文。
 
 ## 近期进展
 
-**来源状态：** ePrint 2026/1025 已于 9 月 19 日撤回，2026/2127 已于 10 月 1 日撤回；均作为历史记录保留。对比覆盖 58 条记录，分别记录阶段成本、预言机假设及实验范围。
+**来源状态：** ePrint 2026/1025 已于 9 月 19 日撤回，2026/2127 已于 10 月 1 日撤回；均作为历史记录保留。对比覆盖 60 条记录，分别记录阶段成本、预言机假设及实验范围。
+
+- **12 月 2 日更新**新增两篇 Transformer 预印本。[多层 Transformer 提取](https://eprint.iacr.org/2026/3082)通过高精度最终残差向量研究小型合成解码器的等价恢复。[完整单个 Transformer 块提取](https://eprint.iacr.org/2026/3107)覆盖四种原生浮点精度。[arXiv:2611.39341](https://arxiv.org/abs/2611.39341)是单块论文的另一发布入口。[实验结果、假设和 PDF 版本](docs/comparisons/architecture.zh.md#14-eprint-2026-3082)。
 
 - **11 月 11 日监测：** 新增 [Normal-Jet Masking](https://eprint.iacr.org/2026/2722)（无需重训练、针对共享证据获取阶段的防御）、[Distill and Conquer](https://eprint.iacr.org/2026/2723)（恢复经验证的硬标签局部规则，而非受害模型参数）以及 [SimBreak](https://eprint.iacr.org/2026/2778)（对 TraintoDefend 的适应性评估，在六个受保护 MNIST FCN 上恢复第一层签名）。三者都不是新的无条件完整网络提取结果。由于本轮无法取得三篇论文的原始 PDF 字节，其二进制指纹均明确标为 pending。[检索审计](docs/search-audit-2026-11-11.md)。
 
@@ -116,10 +118,12 @@ PDF 指纹仅指明实际核验的副本，包括保留的历史 PDF；核验别
 | 2026 | [Polynomial-Time Cryptanalytic Extraction of Graph Neural Networks in the Hard-Label Setting](https://eprint.iacr.org/2026/719) · [PDF](https://eprint.iacr.org/2026/719.pdf) | Preprint | Top-1 label only<br>Message-passing GNN | 在文中模型下利用图与消息传递结构开展提取。 | [官方](https://github.com/springli07/GNN_MP_CEA) |
 | 2026 | [Beyond Feedforward Networks: Cryptanalytic Extraction of RNNs](https://eprint.iacr.org/2026/168) · [PDF](https://eprint.iacr.org/2026/168.pdf) | Preprint | Raw outputs / top-1 labels<br>RNN | 利用循环结构；长展开序列共享权重，不能等同于独立深层。 | 未检索到 |
 
-### 注意力与 GLU 模块 (5)
+### 注意力与 GLU 模块 (7)
 
 | 年份¹ | 论文与 PDF | 发表状态 | 预言机 / 架构 | 恢复目标与边界 | 代码² |
 |---|---|---|---|---|---|
+| 2026 | [Cryptanalytic Extraction on a Single Full Transformer Block with Arbitrary Precision](https://eprint.iacr.org/2026/3107) · [PDF](https://arxiv.org/pdf/2611.39341v1) · [别名 1](https://arxiv.org/abs/2611.39341) | Preprint | Chosen continuous token sequences; last-token complete-block output vector<br>Known single dual pre-RMSNorm residual block with multi-head attention and either biased ReLU or bias-free SwiGLU FFN | 在一个完整的合成 Transformer 块内恢复有效注意力参数和 FFN 参数。实验使用直接块接口，模型不含位置编码，涵盖 FP64、FP32、FP16 与 BF16。 | 未检索到 |
+| 2026 | [Cryptanalytic Extraction of Multilayer Transformers](https://eprint.iacr.org/2026/3082) · [PDF](https://opencryptology.org/2026/3082.pdf) | Preprint | Chosen continuous post-embedding inputs; high-precision final residual vectors at all positions<br>Known bias-free multilayer pre-RMSNorm decoder, causal multi-head attention with known RoPE, and SwiGLU | 在维度和秩条件下，由精确响应系数重建等价网络。作者在二至六层的小型随机权重合成解码器上报告了对齐后的投影权重恢复。 | 未检索到 |
 | 2026 | [Cryptanalytic Extraction of Multi-Head Softmax Attention Models](https://eprint.iacr.org/2026/1678) · [PDF](https://eprint.iacr.org/2026/1678.pdf) | Preprint | Raw outputs / chosen continuous inputs<br>Multi-head softmax attention | 恢复规范等价表示；Q/K/V 分解存在规范自由度。 | 未检索到 |
 | 2026 | [Curvature Cryptanalysis of Smooth Transformer Feed-Forward Networks](https://arxiv.org/abs/2608.28843) · [PDF](https://arxiv.org/pdf/2608.28843v2) | Preprint | Chosen representation-space inputs; raw vector outputs of a post-LayerNorm FFN branch<br>Known two-layer GELU/SiLU FFN; evaluated in CIFAR-10 vision transformers | 复用有限差分Hessian估计首层方向，保留符号及排列歧义；后续拟合近似FFN。分类器实验保留其余原模型参数，不是完整Transformer或精确参数提取。 | [官方](https://github.com/mhasan08/curvature-cryptanalysis) |
 | 2026 | [Cryptanalytic Extraction of Isolated Bias-Free GLU Feed-Forward Blocks by Antipodal Separation](https://arxiv.org/abs/2608.06631) · [PDF](https://arxiv.org/pdf/2608.06631) | Preprint | Direct queries to an isolated block<br>Bias-free GLU FFN | 对孤立无偏置模块做对踵分离，不是经 token API 提取完整 LLM。 | 未检索到 |

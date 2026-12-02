@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-11",
+  "updated": "2026-12-02",
   "scope": "Core cryptanalytic extraction plus explicitly separated related work, surveys and one course report",
   "categories": [
     {
@@ -2292,6 +2292,82 @@
         "School of Cryptologic Science and Engineering, Shandong University",
         "School of Computer Science, Shanghai Jiao Tong University"
       ]
+    },
+    {
+      "id": "eprint-2026-3082",
+      "title": "Cryptanalytic Extraction of Multilayer Transformers",
+      "authors": [
+        "Xiaoen Lin",
+        "Ruijie Ma",
+        "Yi Chen",
+        "Hongbo Yu",
+        "Anyu Wang",
+        "Xiaoyun Wang"
+      ],
+      "year": 2026,
+      "category": "attention",
+      "venue_status": "Preprint",
+      "oracle": "Chosen continuous post-embedding inputs; high-precision final residual vectors at all positions",
+      "architecture": "Known bias-free multilayer pre-RMSNorm decoder, causal multi-head attention with known RoPE, and SwiGLU",
+      "summary_en": "Reconstructs an equivalent network from exact response coefficients under dimension and rank conditions. Reports aligned projection-weight recovery for small random-weight synthetic decoders with two to six layers.",
+      "summary_zh": "在维度和秩条件下，由精确响应系数重建等价网络。作者在二至六层的小型随机权重合成解码器上报告了对齐后的投影权重恢复。",
+      "url": "https://eprint.iacr.org/2026/3082",
+      "pdf_url": "https://opencryptology.org/2026/3082.pdf",
+      "aliases": [],
+      "eprint_id": "2026/3082",
+      "code": {
+        "status": "not_found",
+        "checked": "2026-12-02",
+        "evidence": "https://opencryptology.org/2026/3082.pdf",
+        "note": "No verified author-linked implementation located for this paper."
+      },
+      "checked": "2026-12-02",
+      "archive_date": "2026/11/29",
+      "version_history": "ePrint received 2026-11-27 and approved 2026-11-29. The binary fingerprint identifies the 2026-11-29 snapshot mirrored by Open Cryptology. The direct IACR PDF request returned HTTP 403.",
+      "pdf": {
+        "filename": "2026-eprint-3082-2026-11-29.pdf",
+        "pages": 38,
+        "bytes": 449042,
+        "sha256": "5af41f6f110f3694233f3e6d6cfc8ad2b938e84c4e16f53ae9e8b1feecdc31e7"
+      }
+    },
+    {
+      "id": "eprint-2026-3107",
+      "title": "Cryptanalytic Extraction on a Single Full Transformer Block with Arbitrary Precision",
+      "authors": [
+        "Jiaqi Zheng",
+        "Zirui Chen",
+        "Xiaoyang Dong"
+      ],
+      "year": 2026,
+      "category": "attention",
+      "venue_status": "Preprint",
+      "oracle": "Chosen continuous token sequences; last-token complete-block output vector",
+      "architecture": "Known single dual pre-RMSNorm residual block with multi-head attention and either biased ReLU or bias-free SwiGLU FFN",
+      "summary_en": "Numerical recovery of effective attention and FFN parameters in one complete synthetic block. Evaluated in FP64, FP32, FP16 and BF16 using a direct block interface and a model without positional encoding.",
+      "summary_zh": "在一个完整的合成 Transformer 块内恢复有效注意力参数和 FFN 参数。实验使用直接块接口，模型不含位置编码，涵盖 FP64、FP32、FP16 与 BF16。",
+      "url": "https://eprint.iacr.org/2026/3107",
+      "pdf_url": "https://arxiv.org/pdf/2611.39341v1",
+      "aliases": [
+        "https://arxiv.org/abs/2611.39341"
+      ],
+      "eprint_id": "2026/3107",
+      "arxiv_id": "2611.39341",
+      "code": {
+        "status": "not_found",
+        "checked": "2026-12-02",
+        "evidence": "https://arxiv.org/pdf/2611.39341v1",
+        "note": "No verified author-linked implementation located for this paper."
+      },
+      "checked": "2026-12-02",
+      "archive_date": "2026/12/01",
+      "version_history": "arXiv v1 submitted 2026-11-29. ePrint received 2026-11-29 and approved 2026-12-01. The binary fingerprint identifies arXiv v1.",
+      "pdf": {
+        "filename": "2026-arxiv-2611.39341v1.pdf",
+        "pages": 47,
+        "bytes": 651607,
+        "sha256": "8b6ab721d7ec943c7f6349b16db7148471854b6fa362722e59fc5c748d91c4ea"
+      }
     }
   ]
 }

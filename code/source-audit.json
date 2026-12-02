@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "checked": "2026-11-11",
-  "scope": "All 58 distinct catalog papers; prior source audits retained, three November additions reviewed 2026-11-11. Primary text/metadata and repository documentation only; no upstream code executed or results reproduced.",
+  "checked": "2026-12-02",
+  "scope": "All 60 distinct catalog papers. Prior checks are retained. The two Transformer additions were checked on 2026-12-02 against primary manuscripts and source searches.",
   "summary": {
-    "papers": 58,
+    "papers": 60,
     "unique_github_repositories": 27,
     "accessible_github_repositories": 24,
     "status_counts": {
       "author_linked_implementation": 17,
-      "not_found": 21,
+      "not_found": 23,
       "publisher_supplement_access_unverified": 1,
       "verification_artifact": 1,
       "supplementary_implementation": 2,
@@ -1273,6 +1273,44 @@
           "url": "https://arxiv.org/pdf/2611.07370v1",
           "checked": "2026-11-11",
           "note": "Full manuscript text reviewed; raw PDF bytes unavailable for fingerprint. No new author implementation was independently verified."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3082",
+      "title": "Cryptanalytic Extraction of Multilayer Transformers",
+      "paper_url": "https://eprint.iacr.org/2026/3082",
+      "status": "not_found",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-02",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://opencryptology.org/2026/3082.pdf",
+          "pdf_sha256": "5af41f6f110f3694233f3e6d6cfc8ad2b938e84c4e16f53ae9e8b1feecdc31e7",
+          "locator": "Manuscript links and bibliography. The Baichuan-7B reference is a model repository.",
+          "code_link_locations": [],
+          "note": "No verified author-linked implementation located for this paper."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3107",
+      "title": "Cryptanalytic Extraction on a Single Full Transformer Block with Arbitrary Precision",
+      "paper_url": "https://eprint.iacr.org/2026/3107",
+      "status": "not_found",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-02",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://arxiv.org/pdf/2611.39341v1",
+          "pdf_sha256": "8b6ab721d7ec943c7f6349b16db7148471854b6fa362722e59fc5c748d91c4ea",
+          "locator": "Manuscript links and bibliography.",
+          "code_link_locations": [],
+          "note": "No verified author-linked implementation located for this paper."
         }
       ]
     }
