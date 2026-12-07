@@ -14,6 +14,10 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 
 **Source status:** ePrint 2026/1025 was withdrawn on September 19 and ePrint 2026/2127 on October 1. Both are retained as historical records. The comparison covers all {{COUNT}} records and separates stage costs, oracle assumptions and experimental scope.
 
+- **New preprints (official record and abstract verified; full text not reviewed):**
+  - [IACR ePrint 2026/3167](https://eprint.iacr.org/2026/3167), *End-to-End Hard-Label Cryptanalytic Extraction of GeLU Networks and Others* — Zirui Chen, Patrick Derbez, Xiaoyang Dong, Pierre-Alain Fouque. The abstract reports end-to-end recovery for a deep fully connected GELU network using labels only.
+  - [IACR ePrint 2026/3171](https://eprint.iacr.org/2026/3171), *Separating Target from Deeper Critical Points in Signature Recovery of ReLU Networks* — Shi Tang, Zhengchao Gao, Chen Wu, Zhao Zheng, Yanzhao Shen, Xiaoyang Dong. The abstract describes ReLU signature recovery, not a result establishing full parameter extraction.
+
 - **December 7 monitoring:** added work on [quantized FC ReLU](https://arxiv.org/abs/2612.07540v1), [Gemma-style partial readout recovery](https://arxiv.org/abs/2612.04026v1) and [SPEAR](https://eprint.iacr.org/2026/3110); reconciled a revised title without counting the same Transformer-block paper twice. [Coverage and evidence](docs/search-audit-2026-12-07.md).
 
 - **December 2 update:** added two Transformer preprints. [Multilayer Transformers](https://eprint.iacr.org/2026/3082) studies equivalent recovery of small synthetic decoders from high-precision final residual vectors. [Single Full Transformer Block](https://eprint.iacr.org/2026/3107) studies one complete synthetic block across four native precisions. [arXiv:2611.39341](https://arxiv.org/abs/2611.39341) is an alias of the single-block paper. [Results, assumptions and PDF snapshots](docs/comparisons/architecture.zh.md#14-eprint-2026-3082).

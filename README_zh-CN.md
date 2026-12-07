@@ -14,6 +14,10 @@
 
 **来源状态：** ePrint 2026/1025 已于 9 月 19 日撤回，2026/2127 已于 10 月 1 日撤回；均作为历史记录保留。对比覆盖 63 条记录，分别记录阶段成本、预言机假设及实验范围。
 
+- **新论文链接（已核官方题录及摘要，未核全文）**：
+  - [IACR ePrint 2026/3167](https://eprint.iacr.org/2026/3167)，*End-to-End Hard-Label Cryptanalytic Extraction of GeLU Networks and Others*。Zirui Chen、Patrick Derbez、Xiaoyang Dong、Pierre-Alain Fouque。摘要报告仅凭预测标签对深层 GELU 全连接网络做端到端提取。
+  - [IACR ePrint 2026/3171](https://eprint.iacr.org/2026/3171)，*Separating Target from Deeper Critical Points in Signature Recovery of ReLU Networks*。Shi Tang、Zhengchao Gao、Chen Wu、Zhao Zheng、Yanzhao Shen、Xiaoyang Dong。摘要讨论 ReLU 的签名恢复，不等同于全网参数恢复。
+
 - **12 月 7 日检索**：新增[低精度全连接 ReLU](https://arxiv.org/abs/2612.07540v1)、[Gemma 读出子空间](https://arxiv.org/abs/2612.04026v1)及 [SPEAR](https://eprint.iacr.org/2026/3110)；单个完整 Transformer 块论文改题，在原条目更新。见[检索范围与证据](docs/search-audit-2026-12-07.md)。
 
 - **12 月 2 日更新**新增两篇 Transformer 预印本。[多层 Transformer 提取](https://eprint.iacr.org/2026/3082)通过高精度最终残差向量研究小型合成解码器的等价恢复。[完整单个 Transformer 块提取](https://eprint.iacr.org/2026/3107)覆盖四种原生浮点精度。[arXiv:2611.39341](https://arxiv.org/abs/2611.39341)是单块论文的另一发布入口。[实验结果、假设和 PDF 版本](docs/comparisons/architecture.zh.md#14-eprint-2026-3082)。
