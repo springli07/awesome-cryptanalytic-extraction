@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-07",
   "scope": "Core cryptanalytic extraction plus explicitly separated related work, surveys and one course report",
   "categories": [
     {
@@ -2333,7 +2333,7 @@
     },
     {
       "id": "eprint-2026-3107",
-      "title": "Cryptanalytic Extraction on a Single Full Transformer Block with Arbitrary Precision",
+      "title": "Cryptanalytic Extraction of a Single Full Transformer Block under Finite Precision",
       "authors": [
         "Jiaqi Zheng",
         "Zirui Chen",
@@ -2347,7 +2347,7 @@
       "summary_en": "Numerical recovery of effective attention and FFN parameters in one complete synthetic block. Evaluated in FP64, FP32, FP16 and BF16 using a direct block interface and a model without positional encoding.",
       "summary_zh": "在一个完整的合成 Transformer 块内恢复有效注意力参数和 FFN 参数。实验使用直接块接口，模型不含位置编码，涵盖 FP64、FP32、FP16 与 BF16。",
       "url": "https://eprint.iacr.org/2026/3107",
-      "pdf_url": "https://arxiv.org/pdf/2611.39341v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.39341v2",
       "aliases": [
         "https://arxiv.org/abs/2611.39341"
       ],
@@ -2357,17 +2357,132 @@
         "status": "not_found",
         "checked": "2026-12-02",
         "evidence": "https://arxiv.org/pdf/2611.39341v1",
-        "note": "No verified author-linked implementation located for this paper."
+        "note": "No verified author-linked implementation. arXiv v2 §7 displays a placeholder GitHub URL, not an accessible code release."
       },
-      "checked": "2026-12-02",
+      "checked": "2026-12-07",
       "archive_date": "2026/12/01",
-      "version_history": "arXiv v1 submitted 2026-11-29. ePrint received 2026-11-29 and approved 2026-12-01. The binary fingerprint identifies arXiv v1.",
+      "version_history": "arXiv v1 2026-11-29; arXiv v2 / IACR revision 2026-12-02; comparison experiments below retain their v1 evidence.",
       "pdf": {
-        "filename": "2026-arxiv-2611.39341v1.pdf",
-        "pages": 47,
-        "bytes": 651607,
-        "sha256": "8b6ab721d7ec943c7f6349b16db7148471854b6fa362722e59fc5c748d91c4ea"
-      }
+        "filename": "2026-arxiv-2611.39341v2_Full_Transformer_Block_under_Finite_Precision.pdf",
+        "pages": 40,
+        "bytes": 844054,
+        "sha256": "3f2198df94e54deec01586400ad859bda33373f16d9852dcf1c2f3a3c94d03a2"
+      },
+      "former_titles": [
+        "Cryptanalytic Extraction on a Single Full Transformer Block with Arbitrary Precision"
+      ]
+    },
+    {
+      "id": "arxiv-2612.07540",
+      "title": "Cryptanalytic Extraction of Deeper Quantized Neural Networks Beyond float64",
+      "authors": [
+        "Ayma, Mathis",
+        "Vizár, Damian",
+        "Masinelli, Giulio"
+      ],
+      "year": 2026,
+      "category": "precision",
+      "venue_status": "Preprint",
+      "oracle": "Scalar numerical outputs (not top-1 labels)",
+      "architecture": "Small fully connected ReLU networks",
+      "summary_en": "End-to-end low-precision experiments use 4/8-bit weights with float32 activations and 4-bit weights with int16 activations. Deeper results explicitly restrict coverage; the eight-hidden-layer result is not full-domain recovery.",
+      "summary_zh": "在小型全连接 ReLU 上验证低精度端到端提取：float32 激活配 4/8 位权重，int16 激活配 4 位权重；八隐层结果限定输入覆盖范围，不是全域精确恢复。",
+      "url": "https://arxiv.org/abs/2612.07540v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.07540v1",
+      "aliases": [],
+      "code": {
+        "status": "not_found",
+        "checked": "2026-12-07",
+        "evidence": "https://arxiv.org/pdf/2612.07540v1",
+        "note": "No paper- or author-linked implementation verified in this pass; upstream code was not executed."
+      },
+      "checked": "2026-12-07",
+      "archive_date": "2026/12/04",
+      "version_history": "arXiv v1, submitted 2026-12-04 14:21:45 UTC",
+      "pdf": {
+        "filename": "2026-arxiv-2612.07540.pdf",
+        "pages": 33,
+        "bytes": 2551196,
+        "sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+      },
+      "arxiv_id": "2612.07540"
+    },
+    {
+      "id": "arxiv-2612.04026",
+      "title": "Partial Parameter Recovery from Gemma-Style Architectures via Black-Box Queries: Identifiability and Limits",
+      "authors": [
+        "Ma, Ruijie",
+        "Chen, Yi",
+        "Yu, Hongbo",
+        "Wang, Anyu",
+        "Wang, Xiaoyun"
+      ],
+      "year": 2026,
+      "category": "language",
+      "venue_status": "Preprint",
+      "oracle": "Discrete text tokens and full-vocabulary scores for the real checkpoint",
+      "architecture": "Nine Gemma-style prototypes and one open-weight pretrained Gemma 3 270M checkpoint",
+      "summary_en": "Recovers a vocabulary-readout subspace on one real checkpoint; deeper findings use prototypes or stronger controlled interfaces. BF16 can defeat blind width estimation despite substantial held-out subspace coverage.",
+      "summary_zh": "实测 Gemma 3 270M 的词表读出子空间；更深层结果来自缩小原型或更强的受控接口。不是整网参数恢复，BF16 下盲宽度推断并不稳定。",
+      "url": "https://arxiv.org/abs/2612.04026v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.04026v1",
+      "aliases": [],
+      "code": {
+        "status": "not_found",
+        "checked": "2026-12-07",
+        "evidence": "https://arxiv.org/pdf/2612.04026v1",
+        "note": "Referenced Gemma and Transformers repositories are dependencies or cited resources, not a verified implementation of this study."
+      },
+      "checked": "2026-12-07",
+      "archive_date": "2026/12/02",
+      "version_history": "arXiv v1, submitted 2026-12-02 15:39 UTC",
+      "pdf": {
+        "filename": "2026-arxiv-2612.04026.pdf",
+        "pages": 51,
+        "bytes": 943409,
+        "sha256": "aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c"
+      },
+      "arxiv_id": "2612.04026"
+    },
+    {
+      "id": "eprint-2026-3110",
+      "title": "SPEAR: End-to-End Exact Extraction of Deep Convolutional Neural Networks Assisted by Distillation",
+      "authors": [
+        "Liu, Yijie",
+        "Wang, Fengwei",
+        "Zhu, Hui",
+        "Zhang, Liu",
+        "Xu, Duo",
+        "Deng, Yi",
+        "Li, Hui"
+      ],
+      "year": 2026,
+      "category": "cnn",
+      "venue_status": "Preprint",
+      "oracle": "Raw target logits, not hard labels",
+      "architecture": "ReLU CNNs with up to eight convolutional layers",
+      "summary_en": "Distillation-assisted end-to-end CNN extraction reports high numerical parameter agreement; six-layer speedup shrinks when distillation queries are counted.",
+      "summary_zh": "用蒸馏辅助原始 logits 下的 CNN 端到端提取，报告高精度参数匹配；6 层模型计入蒸馏后仍为 7.99 倍提速。不是硬标签结果或逐位相等证明。",
+      "url": "https://eprint.iacr.org/2026/3110",
+      "pdf_url": "https://eprint.iacr.org/2026/3110.pdf",
+      "aliases": [],
+      "code": {
+        "status": "not_found",
+        "checked": "2026-12-07",
+        "evidence": "https://opencryptology.org/2026/3110.pdf",
+        "note": "No paper- or author-linked implementation verified in this pass; upstream code was not executed."
+      },
+      "checked": "2026-12-07",
+      "archive_date": "2026/11/29",
+      "version_history": "IACR: 2026-11-29 received; 2026-12-01 approved",
+      "pdf": {
+        "filename": "2026-eprint-2026-3110.pdf",
+        "pages": 15,
+        "bytes": 1647243,
+        "sha256": "524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf",
+        "note": "Binary fingerprint is for the manuscript copy at https://opencryptology.org/2026/3110.pdf; canonical archive served HTTP 403 for its binary. Identity checked against IACR metadata."
+      },
+      "eprint_id": "2026/3110"
     }
   ]
 }

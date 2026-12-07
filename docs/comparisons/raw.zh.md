@@ -185,3 +185,10 @@ arXiv:2609.14379v2 与 [ePrint 2026/2095](https://eprint.iacr.org/2026/2095) 为
 §5 / Tables 1–2：单隐藏层 ReLU，784 输入，宽 8/32，随机及 MNIST 训练权重；模拟 float64/32/16，前向及差分均按指定精度计算。J-vector-fixed 的中位成本为 1,570 次完整向量响应，范围仅为提供估计临界点之后的签名/偏置估计，不包含临界点搜索。float16 可用转折率仅随机 2.4%、训练 1.1%，成功筛选样本的误差不能代表整体成功率。自适应版本在低精度下可能跨越错误区域，改善不是所有精度下均匀成立。未单列估计阶段的实测时间及完整攻击的统一查询/算术界，保留 NR。
 
 §6（p.26）把深层反向提取及完整双向流程列为后续问题。因此应标为**签名原语**，不能计为符号恢复或完整端到端参数攻击。p.1 脚注 6 的匿名代码附件只核验到服务应用外壳，未核验稳定源码、许可证或固定提交。
+
+## arxiv-2612.07540
+
+- **书目信息**：Cryptanalytic Extraction of Deeper Quantized Neural Networks Beyond float64。Mathis Ayma and Damian Vizár and Giulio Masinelli；CSEM, Neuchâtel, Switzerland。arXiv v1, submitted 2026-12-04 14:21:45 UTC。
+- **核对结论**：在小型全连接 ReLU 上验证低精度端到端提取：float32 激活配 4/8 位权重，int16 激活配 4 位权重；八隐层结果限定输入覆盖范围，不是全域精确恢复。
+- **范围与条件**：Chosen inputs and scalar outputs, not hard labels. Quantized known family; reported functional criteria are tolerance-based. Section 6 covers a restricted region, not uniform full-domain equivalence.
+- **全文证据**：[33 页 PDF](https://arxiv.org/pdf/2612.07540v1)；SHA-256 `f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf`。未独立复现。

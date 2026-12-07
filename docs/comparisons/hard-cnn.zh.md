@@ -168,3 +168,10 @@
 - **完整会话：** Fashion-MNIST 在 **320,000 victim calls** 上限下，计入准备与失败后，已接受局部规则数量为 Direct 的 **2.03–2.23×**。这是规则产出率，不是参数恢复率。
 - **边界：** 论文还报告学生模型上的水印/触发实验；这些属于学生行为验证，不能改写成受害模型参数恢复。
 - **PDF：** 本轮核对官方 ePrint 元数据/摘要，但执行环境未取得原始 PDF 字节；目录显式记录 verification=pending，不补造页数、bytes 或 SHA-256。
+
+## eprint-2026-3110
+
+- **书目信息**：SPEAR: End-to-End Exact Extraction of Deep Convolutional Neural Networks Assisted by Distillation。Yijie Liu and Fengwei Wang and Hui Zhu and Liu Zhang and Duo Xu and Yi Deng and Hui Li；IACR lists Xidian University for five authors and leaves Liu Zhang and Yi Deng affiliations blank。IACR: 2026-11-29 received; 2026-12-01 approved。
+- **核对结论**：用蒸馏辅助原始 logits 下的 CNN 端到端提取，报告高精度参数匹配；6 层模型计入蒸馏后仍为 7.99 倍提速。不是硬标签结果或逐位相等证明。
+- **范围与条件**：Raw logit access and disclosed experimental architectures. Distilled proxy is an aid rather than the object reported as recovered. Compare budgets with and without target calls for distillation.
+- **全文证据**：[15 页 PDF](https://opencryptology.org/2026/3110.pdf)；SHA-256 `524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf`。未独立复现。

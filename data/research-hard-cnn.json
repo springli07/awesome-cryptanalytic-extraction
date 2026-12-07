@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked": "2026-11-11",
+  "checked": "2026-12-07",
   "source_scope": "Parent-provided full-text research, not independent reproduction",
   "papers": [
     {
@@ -3154,7 +3154,175 @@
       ],
       "review_status": "source-reviewed",
       "scientifically_reproduced": false
+    },
+    {
+      "paper_id": "eprint-2026-3110",
+      "checked": "2026-12-07",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Raw target logits, not hard labels",
+      "scope": "End-to-end high numerical accuracy on the paper’s CNN instances, subject to alignment and normalization; not a claim of bit-identical parameters.",
+      "assumptions": "Raw logit access and disclosed experimental architectures. Distilled proxy is an aid rather than the object reported as recovered. Compare budgets with and without target calls for distillation.",
+      "source_document": "docs/comparisons/hard-cnn.zh.md",
+      "pdf_sha256": "524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf",
+      "stages": [
+        {
+          "name": {
+            "en": "Extraction with and without distillation budget",
+            "zh": "分别计入与不计入蒸馏预算"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3110.pdf",
+                  "locator": "§5, Table 8, PDF p. 12",
+                  "pdf_sha256": "524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3110.pdf",
+                  "locator": "§5, Table 8, PDF p. 12",
+                  "pdf_sha256": "524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "2^23.14 extraction; 2^25.03 including distillation; comparator 2^28.03",
+              "unit": "target queries",
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3110.pdf",
+                  "locator": "§5, Table 8, PDF p. 12",
+                  "pdf_sha256": "524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3110.pdf",
+                  "locator": "§5, Table 8, PDF p. 12",
+                  "pdf_sha256": "524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            }
+          },
+          "notes": "CNN-C has five hidden convolutions and one affine output. Query speedups, not wall-clock speedups."
+        },
+        {
+          "name": {
+            "en": "Eight-layer CNN evaluation",
+            "zh": "八层 CNN 实验"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3110.pdf",
+                  "locator": "§5, Table 6, PDF p. 9 and abstract",
+                  "pdf_sha256": "524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3110.pdf",
+                  "locator": "§5, Table 6, PDF p. 9 and abstract",
+                  "pdf_sha256": "524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "2^26.31 reported end-to-end",
+              "unit": "target queries",
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3110.pdf",
+                  "locator": "§5, Table 6, PDF p. 9 and abstract",
+                  "pdf_sha256": "524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3110.pdf",
+                  "locator": "§5, Table 6, PDF p. 9 and abstract",
+                  "pdf_sha256": "524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            }
+          },
+          "notes": "CNN-A has eight convolutional layers."
+        }
+      ],
+      "experiments": [
+        {
+          "dimensions": "CNN-C, 5 convolutional layers + 1 FC",
+          "precision": "Numerical logits; precision not included in this comparison row",
+          "hardware": "Intel Core i9-14900K, NVIDIA RTX 5080, 64 GB RAM",
+          "target": "CIFAR-10 CNN-C",
+          "experimental_queries": {
+            "status": "reported",
+            "value": "2^25.03 including distillation",
+            "unit": "target queries",
+            "evidence": [
+              {
+                "url": "https://opencryptology.org/2026/3110.pdf",
+                "locator": "Table 8, PDF p. 12",
+                "pdf_sha256": "524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf"
+              }
+            ]
+          },
+          "runtime": {
+            "status": "NR",
+            "value": null,
+            "unit": null,
+            "evidence": [
+              {
+                "url": "https://opencryptology.org/2026/3110.pdf",
+                "locator": "Table 8, PDF p. 12",
+                "pdf_sha256": "524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf"
+              }
+            ],
+            "reason": "No standalone value reported for this row in the cited material; null is not zero."
+          },
+          "empirical_metric": "Overall weight and bias errors 2^-22.14 and 2^-20.48, respectively, under paper’s reported metric.",
+          "notes": "7.99× lower query count than the compared baseline including distillation; no cross-paper hard-label comparison."
+        }
+      ]
     }
   ],
-  "paper_count": 13
+  "paper_count": 14
 }

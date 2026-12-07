@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-02",
+  "checked": "2026-12-07",
   "group": "architecture",
-  "paper_count": 15,
+  "paper_count": 16,
   "provenance": "Original 12 records retain the supplied 2026-09-30 primary-PDF research report and locators. One additional FFN paper directly reviewed from downloaded arXiv v2 on 2026-10-28; no upstream code executed or scientific reproduction. Two Transformer works were reviewed on 2026-12-02 from the November 29 mirror snapshot (3082) and arXiv v1 (3107).",
   "document": "docs/comparisons/architecture.zh.md",
   "status_definitions": {
@@ -4605,6 +4605,175 @@
           },
           "empirical_metric": "All eight instances completed.",
           "notes": "Two concurrent instances. The timing covers the group."
+        }
+      ]
+    },
+    {
+      "paper_id": "arxiv-2612.04026",
+      "checked": "2026-12-07",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Discrete text tokens and full-vocabulary scores for the real checkpoint",
+      "scope": "Vocabulary-head subspace, not original embedding/readout coordinates or end-to-end model recovery; selected internal results are limited to controlled prototypes.",
+      "assumptions": "Known architecture; discrete prefixes and full-vocabulary access for the real checkpoint. Prototype-only diagnostics use distinct information regimes and do not imply availability in a standard API.",
+      "source_document": "docs/comparisons/architecture.zh.md",
+      "pdf_sha256": "aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c",
+      "stages": [
+        {
+          "name": {
+            "en": "Real checkpoint readout subspace",
+            "zh": "真实检查点读出子空间"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.04026v1",
+                  "locator": "§4, Table 6, PDF p. 28",
+                  "pdf_sha256": "aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.04026v1",
+                  "locator": "§4, Table 6, PDF p. 28",
+                  "pdf_sha256": "aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "768 fitting prefixes and 128 held-out prefixes",
+              "unit": "discrete prefixes with full-vocabulary observations",
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.04026v1",
+                  "locator": "§4, Table 6, PDF p. 28",
+                  "pdf_sha256": "aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.04026v1",
+                  "locator": "§4, Table 6, PDF p. 28",
+                  "pdf_sha256": "aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            }
+          },
+          "notes": "Prefix budget is not a scalar coordinate count; precision ablations reuse scores."
+        },
+        {
+          "name": {
+            "en": "Internal prototype limits",
+            "zh": "内部结构原型的限制"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.04026v1",
+                  "locator": "§4–5, Tables 7–8, PDF pp. 32–39",
+                  "pdf_sha256": "aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.04026v1",
+                  "locator": "§4–5, Tables 7–8, PDF pp. 32–39",
+                  "pdf_sha256": "aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "experimental_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.04026v1",
+                  "locator": "§4–5, Tables 7–8, PDF pp. 32–39",
+                  "pdf_sha256": "aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "runtime": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.04026v1",
+                  "locator": "§4–5, Tables 7–8, PDF pp. 32–39",
+                  "pdf_sha256": "aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            }
+          },
+          "notes": "Controlled internal results do not establish general identifiability under ordinary discrete-token APIs."
+        }
+      ],
+      "experiments": [
+        {
+          "dimensions": "Gemma 3 270M base; L=18, d=640, vocabulary=262144",
+          "precision": "FP64 and selected output-precision ablations",
+          "hardware": "CPU for the archived FP64 work; no timings in this row",
+          "target": "Official open-weight checkpoint evaluated locally",
+          "experimental_queries": {
+            "status": "reported",
+            "value": "768 fitting; 128 held-out",
+            "unit": "discrete full-vocabulary observation prefixes",
+            "evidence": [
+              {
+                "url": "https://arxiv.org/pdf/2612.04026v1",
+                "locator": "Table 6, PDF p. 28",
+                "pdf_sha256": "aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c"
+              }
+            ]
+          },
+          "runtime": {
+            "status": "NR",
+            "value": null,
+            "unit": null,
+            "evidence": [
+              {
+                "url": "https://arxiv.org/pdf/2612.04026v1",
+                "locator": "Table 6, PDF p. 28",
+                "pdf_sha256": "aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c"
+              }
+            ],
+            "reason": "No standalone value reported for this row in the cited material; null is not zero."
+          },
+          "empirical_metric": "FP64 raw-logit subspace alignment residual 2.71e-14; BF16 raw logits fail blind width selection while fixed rank retains 99.83% held-out energy.",
+          "notes": "No real hosted endpoint was evaluated; prototype findings cannot be generalized to this checkpoint."
         }
       ]
     }

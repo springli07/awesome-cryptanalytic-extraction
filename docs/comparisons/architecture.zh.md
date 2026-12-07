@@ -209,3 +209,12 @@ Jiaqi Zheng、Zirui Chen、Xiaoyang Dong。11 月 29 日提交 arXiv v1，12 月
 ## 页面实现建议
 
 每条至少显示：paper_id、oracle、target_scope、model_dimensions、stage、query_formula、arithmetic_formula、reported_runtime、precision、conditioning_assumptions、empirical_metric、source_section、source_page、source_url、NR_reason。缺失值用null+NR_reason而不是0；“0新增query”才用0。把accepted-sample count、API calls、node queries、full-sequence queries、block vector queries定义为枚举单位；不要统一一个无单位“queries”柱图。每个实验row单独绑定尺寸/精度/方法，不把最大模型、最小Q、最佳误差拼成虚构一行。
+
+**版本勘误（2026-12-07）**：ePrint 2026/3107 与 arXiv:2611.39341 v2 同一条，12 月 2 日改题；v2 明确有界、无位置编码及严格末 token 输出。上面第 15 节所引比较数字及页码仍对应 v1，不用 v2 页码冒充旧证据。v2 的 GitHub 地址是占位符。
+
+## arxiv-2612.04026
+
+- **书目信息**：Partial Parameter Recovery from Gemma-Style Architectures via Black-Box Queries: Identifiability and Limits。Ruijie Ma and Yi Chen and Hongbo Yu and Anyu Wang and Xiaoyun Wang；Tsinghua University; State Key Laboratory of Cryptography and Digital Economy Security; Zhongguancun Laboratory; Shandong University; Shandong Institute of Blockchain。arXiv v1, submitted 2026-12-02 15:39 UTC。
+- **核对结论**：实测 Gemma 3 270M 的词表读出子空间；更深层结果来自缩小原型或更强的受控接口。不是整网参数恢复，BF16 下盲宽度推断并不稳定。
+- **范围与条件**：Known architecture; discrete prefixes and full-vocabulary access for the real checkpoint. Prototype-only diagnostics use distinct information regimes and do not imply availability in a standard API.
+- **全文证据**：[51 页 PDF](https://arxiv.org/pdf/2612.04026v1)；SHA-256 `aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c`。未独立复现。

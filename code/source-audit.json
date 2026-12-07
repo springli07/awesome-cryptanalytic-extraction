@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-02",
+  "checked": "2026-12-07",
   "scope": "All 60 distinct catalog papers. Prior checks are retained. The two Transformer additions were checked on 2026-12-02 against primary manuscripts and source searches.",
   "summary": {
-    "papers": 60,
+    "papers": 63,
     "unique_github_repositories": 27,
     "accessible_github_repositories": 24,
     "status_counts": {
       "author_linked_implementation": 17,
-      "not_found": 23,
+      "not_found": 26,
       "publisher_supplement_access_unverified": 1,
       "verification_artifact": 1,
       "supplementary_implementation": 2,
@@ -1297,7 +1297,7 @@
     },
     {
       "paper_id": "eprint-2026-3107",
-      "title": "Cryptanalytic Extraction on a Single Full Transformer Block with Arbitrary Precision",
+      "title": "Cryptanalytic Extraction of a Single Full Transformer Block under Finite Precision",
       "paper_url": "https://eprint.iacr.org/2026/3107",
       "status": "not_found",
       "source_url": null,
@@ -1311,6 +1311,71 @@
           "locator": "Manuscript links and bibliography.",
           "code_link_locations": [],
           "note": "No verified author-linked implementation located for this paper."
+        },
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://arxiv.org/pdf/2611.39341v2",
+          "pdf_sha256": "3f2198df94e54deec01586400ad859bda33373f16d9852dcf1c2f3a3c94d03a2",
+          "locator": "§7, PDF p. 33; code availability statement",
+          "code_link_locations": [],
+          "note": "No verified author-linked implementation. arXiv v2 §7 displays a placeholder GitHub URL, not an accessible code release."
+        }
+      ]
+    },
+    {
+      "paper_id": "arxiv-2612.07540",
+      "title": "Cryptanalytic Extraction of Deeper Quantized Neural Networks Beyond float64",
+      "paper_url": "https://arxiv.org/abs/2612.07540v1",
+      "status": "not_found",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-07",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://arxiv.org/pdf/2612.07540v1",
+          "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf",
+          "locator": "Manuscript front matter and source links",
+          "code_link_locations": [],
+          "note": "No paper- or author-linked implementation verified in this pass; upstream code was not executed."
+        }
+      ]
+    },
+    {
+      "paper_id": "arxiv-2612.04026",
+      "title": "Partial Parameter Recovery from Gemma-Style Architectures via Black-Box Queries: Identifiability and Limits",
+      "paper_url": "https://arxiv.org/abs/2612.04026v1",
+      "status": "not_found",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-07",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://arxiv.org/pdf/2612.04026v1",
+          "pdf_sha256": "aa25b62c8e721def45fd77e73a7255f5d7d61bdc9d0f2dbf6f5bb5dcaa7e840c",
+          "locator": "Manuscript front matter and source links",
+          "code_link_locations": [],
+          "note": "Referenced Gemma and Transformers repositories are dependencies or cited resources, not a verified implementation of this study."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3110",
+      "title": "SPEAR: End-to-End Exact Extraction of Deep Convolutional Neural Networks Assisted by Distillation",
+      "paper_url": "https://eprint.iacr.org/2026/3110",
+      "status": "not_found",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-07",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://opencryptology.org/2026/3110.pdf",
+          "pdf_sha256": "524da59aeb97fa3d2de95699b81584fd9a0ea6be350c85bf4b7db80b6b2a63bf",
+          "locator": "Manuscript front matter and source links",
+          "code_link_locations": [],
+          "note": "No paper- or author-linked implementation verified in this pass; upstream code was not executed."
         }
       ]
     }

@@ -2,7 +2,7 @@
 
 [English](comparison_en.md) · [中文](comparison_zh.md) · [Catalog](../README.md) · [原代码 / Original code](../code/README.md)
 
-**60 papers / 篇 · 13 categories / 类 · checked 2026-12-02.**
+**63 papers / 篇 · 13 categories / 类 · checked 2026-12-07.**
 
 NR = reviewed but not reported / 已核查未报告；NA = not applicable / 不适用；Derived = explicit inference / 明示推导。
 
@@ -339,7 +339,7 @@ Assumptions / 假设: Boundary anchors must be verified by victim labels; studen
 | student-assisted online local-rule attempt<br>notes: 118 vs 246 excludes the earlier student-preparation cost; do not treat it as full-session cost. | NR [victim_label_queries]<br>No closed-form theorem for this stage was verified.<br>[Official abstract and manuscript results](https://eprint.iacr.org/2026/2723) | NR [arithmetic_operations]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Official abstract and manuscript results](https://eprint.iacr.org/2026/2723) | 118 median; Direct baseline 246 [victim_label_queries_per_attempt]<br>[Digits-MLP online evaluation after student preparation](https://eprint.iacr.org/2026/2723) | NR [wall_time]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Digits-MLP online evaluation after student preparation](https://eprint.iacr.org/2026/2723) |
 | full Fashion-MNIST session<br>notes: At the same cap, accepted-rule count is reported as 2.03–2.23× Direct; this is rule yield, not parameter fidelity. | NR [victim_label_queries]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Official abstract and full-session evaluation](https://eprint.iacr.org/2026/2723) | NR [arithmetic_operations]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Official abstract and full-session evaluation](https://eprint.iacr.org/2026/2723) | 320,000 cap [victim_label_queries]<br>[Fashion-MNIST full-session evaluation](https://eprint.iacr.org/2026/2723) | NR [wall_time]<br>Reviewed cited primary-source content; no independent value for this metric was reported.<br>[Fashion-MNIST full-session evaluation](https://eprint.iacr.org/2026/2723) |
 
-## CNN and Pooling (5)
+## CNN and Pooling (6)
 
 ### eprint-2026-139: [Cryptanalytic Extraction of Convolutional Neural Networks](https://eprint.iacr.org/2026/139)
 
@@ -434,6 +434,23 @@ Assumptions / 假设: 继承上游满秩、可观察点和签名；不解决任�
 | dimensions: two-conv (2+1), raw-output; precision: NR; hardware: dual Xeon Gold5318Y@2.10GHz;503GB; target: total parameter recovery | 2^20.48 [oracle_calls]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | 27.31 seconds [wall_time]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | None<br> |
 | dimensions: same two-conv (2+1), raw-output; precision: NR; hardware: dual Xeon Gold5318Y@2.10GHz;503GB; target: architecture subset | 2^17.71 [oracle_calls]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | 24.08 seconds [wall_time]<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | None<br>与total不可相加重复计费。 |
 | dimensions: three conv NoPool/AvgPool/MaxPool kernels3/5/3 strides1/1/2; precision: NR; hardware: NR; target: layerwise raw-output geometry | NR [oracle_calls]<br>已检查 §9；未单列该项实验指标。<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | NR [wall_time]<br>已检查 §9；未单列该项实验指标。<br>[§9](https://arxiv.org/pdf/2609.27427v1v1) | None<br>每层700CP；非全黑盒hard-label端到端。 |
+
+### eprint-2026-3110: [SPEAR: End-to-End Exact Extraction of Deep Convolutional Neural Networks Assisted by Distillation](https://eprint.iacr.org/2026/3110)
+
+Oracle / 预言机: Raw target logits, not hard labels.
+
+Scope / 范围: End-to-end high numerical accuracy on the paper’s CNN instances, subject to alignment and normalization; not a claim of bit-identical parameters.
+
+Assumptions / 假设: Raw logit access and disclosed experimental architectures. Distilled proxy is an aid rather than the object reported as recovered. Compare budgets with and without target calls for distillation.
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| Extraction with and without distillation budget<br>notes: CNN-C has five hidden convolutions and one affine output. Query speedups, not wall-clock speedups. | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§5, Table 8, PDF p. 12](https://opencryptology.org/2026/3110.pdf) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§5, Table 8, PDF p. 12](https://opencryptology.org/2026/3110.pdf) | 2^23.14 extraction; 2^25.03 including distillation; comparator 2^28.03 [target queries]<br>[§5, Table 8, PDF p. 12](https://opencryptology.org/2026/3110.pdf) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§5, Table 8, PDF p. 12](https://opencryptology.org/2026/3110.pdf) |
+| Eight-layer CNN evaluation<br>notes: CNN-A has eight convolutional layers. | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§5, Table 6, PDF p. 9 and abstract](https://opencryptology.org/2026/3110.pdf) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§5, Table 6, PDF p. 9 and abstract](https://opencryptology.org/2026/3110.pdf) | 2^26.31 reported end-to-end [target queries]<br>[§5, Table 6, PDF p. 9 and abstract](https://opencryptology.org/2026/3110.pdf) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§5, Table 6, PDF p. 9 and abstract](https://opencryptology.org/2026/3110.pdf) |
+
+| Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
+|---|---|---|---|
+| dimensions: CNN-C, 5 convolutional layers + 1 FC; precision: Numerical logits; precision not included in this comparison row; hardware: Intel Core i9-14900K, NVIDIA RTX 5080, 64 GB RAM; target: CIFAR-10 CNN-C | 2^25.03 including distillation [target queries]<br>[Table 8, PDF p. 12](https://opencryptology.org/2026/3110.pdf) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[Table 8, PDF p. 12](https://opencryptology.org/2026/3110.pdf) | Overall weight and bias errors 2^-22.14 and 2^-20.48, respectively, under paper’s reported metric.<br>7.99× lower query count than the compared baseline including distillation; no cross-paper hard-label comparison. |
 
 ## Activation Extensions (4)
 
@@ -642,7 +659,7 @@ Assumptions / 假设: Known architecture, RMSNorm offset and RoPE rotations. Bia
 |---|---|---|---|
 | dimensions: 6 layers, d=20, 2 heads per layer, head width=10, FFN width=40; precision: binary128 forward evaluations and finite differences, binary64 interpolation and decompositions; hardware: AMD Ryzen 5 5600H; target: Full projection weights up to function-preserving equivalences | 4994322 [full-sequence network evaluations]<br>[§8, Table 5 (PDF pp. 30–31)](https://opencryptology.org/2026/3082.pdf) | 1510.812 s [wall time]<br>[§8, Table 5 (PDF pp. 30–31)](https://opencryptology.org/2026/3082.pdf) | Maximum absolute output error 2.392e-5, maximum absolute aligned projection-weight error 2.164e-4.<br>Recovery queries exclude validation. Output evaluation uses 1,220 sequences. |
 
-### eprint-2026-3107: [Cryptanalytic Extraction on a Single Full Transformer Block with Arbitrary Precision](https://eprint.iacr.org/2026/3107)
+### eprint-2026-3107: [Cryptanalytic Extraction of a Single Full Transformer Block under Finite Precision](https://eprint.iacr.org/2026/3107)
 
 Oracle / 预言机: Chosen continuous token sequences; last-token complete-block output vector.
 
@@ -663,7 +680,7 @@ Assumptions / 假设: Known shape, FFN branch and normalization constants. The b
 | dimensions: d=256, 8 heads, head rank 32, FFN width 1024, 1,049,088 SwiGLU parameters; precision: Native FP64, FP32, FP16 and BF16; hardware: 2 × NVIDIA RTX 5080, 2 × Intel Xeon Gold 6548N; target: One synthetic bias-free SwiGLU block per format | 268,088 (FP64/FP32/BF16), 333,624 (FP16) [complete-block sequence queries per instance]<br>[§6.1–6.2, Table 2 (PDF pp. 41–43)](https://arxiv.org/pdf/2611.39341v1) | NR<br>This row has no separately reported wall time.<br>[§6.1–6.2, Table 2 (PDF pp. 41–43)](https://arxiv.org/pdf/2611.39341v1) | Holdout relative L2: 2.20e-15 / 5.49e-7 / 1.07e-3 / 8.16e-3 in FP64 / FP32 / FP16 / BF16 order.<br>One random seed at this scale. Block error evaluated on 256 independent length-5 sequences. |
 | dimensions: d=256, 8 heads, head rank 32, FFN width 1024; precision: Native FP64, FP32, FP16 and BF16; hardware: 2 × NVIDIA RTX 5080, 2 × Intel Xeon Gold 6548N; target: Combined timing for all eight largest-scale runs | NR<br>The paper gives per-instance query counts in Table 2, shown in the preceding rows.<br>[§6.2 (PDF p. 42)](https://arxiv.org/pdf/2611.39341v1) | 12 h 00 min 30 s for eight runs [wall time]<br>[§6.2 (PDF p. 42)](https://arxiv.org/pdf/2611.39341v1) | All eight instances completed.<br>Two concurrent instances. The timing covers the group. |
 
-## Partial LLM and Output-Space Extraction (2)
+## Partial LLM and Output-Space Extraction (3)
 
 ### arxiv-2403.06634: [Stealing Part of a Production Language Model](https://arxiv.org/abs/2403.06634)
 
@@ -696,6 +713,23 @@ Assumptions / 假设: oracle/目标：logprob+logit_bias API，softmax bottlenec
 | image与dimension预处理<br>notes: d independent outputs；不是隐层权重恢复。 | image O(vd) ignoring k; O(vd/k) with caching; dimension-only O(d²/k) [api_calls]<br>[§4, p.6; Algorithm 2, p.7](https://arxiv.org/pdf/2403.09539) | NR [arithmetic_operations]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[§4, p.6; Algorithm 2, p.7](https://arxiv.org/pdf/2403.09539) | NR [api_calls]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[§4, p.6; Algorithm 2, p.7](https://arxiv.org/pdf/2403.09539) | NR [seconds]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[§4, p.6; Algorithm 2, p.7](https://arxiv.org/pdf/2403.09539) |
 | precomputed image后边际输出<br>notes: 另本地线性重构；不是首次image成本。 | O(d) with k treated constant [api_calls]<br>[§4, p.6; Algorithm 2, p.7](https://arxiv.org/pdf/2403.09539) | NR [arithmetic_operations]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[§4, p.6; Algorithm 2, p.7](https://arxiv.org/pdf/2403.09539) | NR [api_calls]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[§4, p.6; Algorithm 2, p.7](https://arxiv.org/pdf/2403.09539) | NR [seconds]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[§4, p.6; Algorithm 2, p.7](https://arxiv.org/pdf/2403.09539) |
 | 说明性成本示例<br>notes: v100000,d4096,k5,n4,ε1e−6,βmax100：20k/25k/133k，image费用$410/$512/$2724、缓存后800calls均back-of-envelope非实付。GPT3.5维数4096≤d≤4650非exact4096。 | NR [api_calls]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Table 1, p.5; §4/Fig.2, p.7](https://arxiv.org/pdf/2403.09539) | NR [arithmetic_operations]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Table 1, p.5; §4/Fig.2, p.7](https://arxiv.org/pdf/2403.09539) | NR [api_calls]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Table 1, p.5; §4/Fig.2, p.7](https://arxiv.org/pdf/2403.09539) | NR [seconds]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Table 1, p.5; §4/Fig.2, p.7](https://arxiv.org/pdf/2403.09539) |
+
+### arxiv-2612.04026: [Partial Parameter Recovery from Gemma-Style Architectures via Black-Box Queries: Identifiability and Limits](https://arxiv.org/abs/2612.04026v1)
+
+Oracle / 预言机: Discrete text tokens and full-vocabulary scores for the real checkpoint.
+
+Scope / 范围: Vocabulary-head subspace, not original embedding/readout coordinates or end-to-end model recovery; selected internal results are limited to controlled prototypes.
+
+Assumptions / 假设: Known architecture; discrete prefixes and full-vocabulary access for the real checkpoint. Prototype-only diagnostics use distinct information regimes and do not imply availability in a standard API.
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| Real checkpoint readout subspace<br>notes: Prefix budget is not a scalar coordinate count; precision ablations reuse scores. | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§4, Table 6, PDF p. 28](https://arxiv.org/pdf/2612.04026v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§4, Table 6, PDF p. 28](https://arxiv.org/pdf/2612.04026v1) | 768 fitting prefixes and 128 held-out prefixes [discrete prefixes with full-vocabulary observations]<br>[§4, Table 6, PDF p. 28](https://arxiv.org/pdf/2612.04026v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§4, Table 6, PDF p. 28](https://arxiv.org/pdf/2612.04026v1) |
+| Internal prototype limits<br>notes: Controlled internal results do not establish general identifiability under ordinary discrete-token APIs. | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§4–5, Tables 7–8, PDF pp. 32–39](https://arxiv.org/pdf/2612.04026v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§4–5, Tables 7–8, PDF pp. 32–39](https://arxiv.org/pdf/2612.04026v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§4–5, Tables 7–8, PDF pp. 32–39](https://arxiv.org/pdf/2612.04026v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§4–5, Tables 7–8, PDF pp. 32–39](https://arxiv.org/pdf/2612.04026v1) |
+
+| Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
+|---|---|---|---|
+| dimensions: Gemma 3 270M base; L=18, d=640, vocabulary=262144; precision: FP64 and selected output-precision ablations; hardware: CPU for the archived FP64 work; no timings in this row; target: Official open-weight checkpoint evaluated locally | 768 fitting; 128 held-out [discrete full-vocabulary observation prefixes]<br>[Table 6, PDF p. 28](https://arxiv.org/pdf/2612.04026v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[Table 6, PDF p. 28](https://arxiv.org/pdf/2612.04026v1) | FP64 raw-logit subspace alignment residual 2.71e-14; BF16 raw logits fail blind width selection while fixed rank retains 99.83% held-out energy.<br>No real hosted endpoint was evaluated; prototype findings cannot be generalized to this checkpoint. |
 
 ## PPML and Stronger Side-Channel Oracles (6)
 
@@ -784,7 +818,7 @@ Assumptions / 假设: Known architecture and activation; evaluated pipeline reta
 | Assisted direction acquisition (phase 1)<br>notes: Range over 48 seeded synthetic-victim runs; privileged margins, gradients, activations and scalar parameter reads are additional, heterogeneous channels. Never a total hard-label-only attack budget. | NR [oracle_calls]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§3.4 Table 1, pp.13–14; §7.8, pp.35–36](https://arxiv.org/pdf/2610.33671v1) | NR [arithmetic_operations]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§3.4 Table 1, pp.13–14; §7.8, pp.35–36](https://arxiv.org/pdf/2610.33671v1) | 704,964–12,027,750 labels per seeded run [oracle_calls]<br>[§3.4 Table 1, pp.13–14; §7.8, pp.35–36](https://arxiv.org/pdf/2610.33671v1) | NR [wall_clock]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§3.4 Table 1, pp.13–14; §7.8, pp.35–36](https://arxiv.org/pdf/2610.33671v1) |
 | Label-based reconstruction (phase 3)<br>notes: Phase-3 repeated per-input requests over the six synthetic victims; 15 batch calls is not 15 queries. Uses assisted extraction artifacts; agreement is not parameter identity. The §7 six-victim batch duration of 14 min 19 s includes both search arms and reporting, not full extraction runtime or a controlled speedup. | NR [oracle_calls]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§7 pp.24–26; §7.7–7.8 pp.32–36](https://arxiv.org/pdf/2610.33671v1) | NR [arithmetic_operations]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§7 pp.24–26; §7.7–7.8 pp.32–36](https://arxiv.org/pdf/2610.33671v1) | 57,000–211,024 joint-fit; 29,024–96,024 split-fit label requests [oracle_calls]<br>[§7 pp.24–26; §7.7–7.8 pp.32–36](https://arxiv.org/pdf/2610.33671v1) | NR [wall_clock]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§7 pp.24–26; §7.7–7.8 pp.32–36](https://arxiv.org/pdf/2610.33671v1) |
 
-## Finite Precision and Feasibility (1)
+## Finite Precision and Feasibility (2)
 
 ### eprint-2026-1943: [Finite-Precision Error Analysis of Cryptanalytic Model Extraction](https://eprint.iacr.org/2026/1943)
 
@@ -799,6 +833,25 @@ Assumptions / 假设: single switch; accurate prefix/recovery matrices; conditio
 | local four-evaluation directional difference<br>target: local error analysis; not new end-to-end extraction<br>notes: Reuse separate; not critical point search/full attack. Relative error ≤ S_Q μ_R κ₂(M̃) u_O/h; μ_R=1/&#124;cᵣη&#124;. | 4 evaluations/direction; 4m evaluation terms for m directions [oracle evaluations]<br>[Theorem1 pp.14–15](https://eprint.iacr.org/2026/1943.pdf) | NR<br>Reviewed Theorem1 pp.14–15; no independent bound/value reported for this stage.<br>[Theorem1 pp.14–15](https://eprint.iacr.org/2026/1943.pdf) | NR<br>Reviewed Theorem1 pp.14–15; no independent bound/value reported for this stage.<br>[Theorem1 pp.14–15](https://eprint.iacr.org/2026/1943.pdf) | NR<br>Reviewed Theorem1 pp.14–15; no independent bound/value reported for this stage.<br>[Theorem1 pp.14–15](https://eprint.iacr.org/2026/1943.pdf) |
 | finite precision evaluation<br>precision: float32/float64<br>target: local error analysis; not new end-to-end extraction<br>notes: κ₂=√((1+&#124;cosθ&#124;)/(1−&#124;cosθ&#124;)); no universal bit threshold; larger h trades rounding vs multiple crossings. | NR<br>Reviewed §4 pp.20–24; §5.1 Proposition3 p.26; no independent bound/value reported for this stage.<br>[§4 pp.20–24; §5.1 Proposition3 p.26](https://eprint.iacr.org/2026/1943.pdf) | NR<br>Reviewed §4 pp.20–24; §5.1 Proposition3 p.26; no independent bound/value reported for this stage.<br>[§4 pp.20–24; §5.1 Proposition3 p.26](https://eprint.iacr.org/2026/1943.pdf) | NR<br>Reviewed §4 pp.20–24; §5.1 Proposition3 p.26; no independent bound/value reported for this stage.<br>[§4 pp.20–24; §5.1 Proposition3 p.26](https://eprint.iacr.org/2026/1943.pdf) | NR<br>Reviewed §4 pp.20–24; §5.1 Proposition3 p.26; no independent bound/value reported for this stage.<br>[§4 pp.20–24; §5.1 Proposition3 p.26](https://eprint.iacr.org/2026/1943.pdf) |
 | new sign/output-layer extraction<br>target: local error analysis; not new end-to-end extraction | NA<br>This work does not introduce this extraction stage.<br>[Theorem1; §4–5](https://eprint.iacr.org/2026/1943.pdf) | NA<br>This work does not introduce this extraction stage.<br>[Theorem1; §4–5](https://eprint.iacr.org/2026/1943.pdf) | NA<br>This work does not introduce this extraction stage.<br>[Theorem1; §4–5](https://eprint.iacr.org/2026/1943.pdf) | NA<br>This work does not introduce this extraction stage.<br>[Theorem1; §4–5](https://eprint.iacr.org/2026/1943.pdf) |
+
+### arxiv-2612.07540: [Cryptanalytic Extraction of Deeper Quantized Neural Networks Beyond float64](https://arxiv.org/abs/2612.07540v1)
+
+Oracle / 预言机: Scalar numerical outputs (not top-1 labels).
+
+Scope / 范围: End-to-end extraction of small quantized FC ReLU instances under the paper’s functional tests; a separate deeper result trades coverage for depth.
+
+Assumptions / 假设: Chosen inputs and scalar outputs, not hard labels. Quantized known family; reported functional criteria are tolerance-based. Section 6 covers a restricted region, not uniform full-domain equivalence.
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| End-to-end float32 evaluation<br>notes: Selected 8-bit-weight experiments. The paper projects device time at 100 queries/s, rather than measuring end-to-end wall time. | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§5, Table 5, PDF p. 20](https://arxiv.org/pdf/2612.07540v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§5, Table 5, PDF p. 20](https://arxiv.org/pdf/2612.07540v1) | 2^21.7 to 2^23.7 [target queries per instance]<br>[§5, Table 5, PDF p. 20](https://arxiv.org/pdf/2612.07540v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§5, Table 5, PDF p. 20](https://arxiv.org/pdf/2612.07540v1) |
+| End-to-end int16 evaluation<br>notes: 4-bit weights. Projected time at 100 queries/s is about 35 h; not measured wall time. | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§5, Table 5, PDF p. 20](https://arxiv.org/pdf/2612.07540v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§5, Table 5, PDF p. 20](https://arxiv.org/pdf/2612.07540v1) | 2^23.6 [target queries per instance]<br>[§5, Table 5, PDF p. 20](https://arxiv.org/pdf/2612.07540v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§5, Table 5, PDF p. 20](https://arxiv.org/pdf/2612.07540v1) |
+| Restricted-domain depth evaluation<br>notes: Do not conflate conditional coverage with full-domain extraction. | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§6, PDF pp. 21–25](https://arxiv.org/pdf/2612.07540v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§6, PDF pp. 21–25](https://arxiv.org/pdf/2612.07540v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§6, PDF pp. 21–25](https://arxiv.org/pdf/2612.07540v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[§6, PDF pp. 21–25](https://arxiv.org/pdf/2612.07540v1) |
+
+| Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
+|---|---|---|---|
+| dimensions: 256–64–64–64–1; precision: 8-bit weights, float32 activations; hardware: Not attached to this row; target: Quantized FC ReLU instance | 2^22.9 [target queries]<br>[Table 5, PDF p. 20](https://arxiv.org/pdf/2612.07540v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[Table 5, PDF p. 20](https://arxiv.org/pdf/2612.07540v1) | FuncEq 0.983 at tolerance 10^-2.<br>Projected device query time 21.5 h at 100 queries/s, not measured runtime. |
+| dimensions: 128–64–64–16–1; precision: 4-bit weights, int16 activations; hardware: Not attached to this row; target: Quantized FC ReLU instance | 2^23.6 [target queries]<br>[Table 5, PDF p. 20](https://arxiv.org/pdf/2612.07540v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[Table 5, PDF p. 20](https://arxiv.org/pdf/2612.07540v1) | FuncEq 1 on the reported evaluation at tolerance 10^-2.<br>Not a proof of unique original parameters. |
 
 ## Defenses and Adaptive Evaluations (4)
 

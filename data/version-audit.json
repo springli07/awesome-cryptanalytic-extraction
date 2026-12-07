@@ -1,5 +1,5 @@
 {
-  "checked": "2026-10-28",
+  "checked": "2026-12-07",
   "policy": "Prior fingerprints retain their original evidence locators; code audit snapshots are not rewritten as latest.",
   "changes": [
     {
@@ -52,6 +52,26 @@
         "sha256": "9100e366c0ce8f6b0d5b2ec114e39aa16046d4d5b55c506b9d7cc7537837c7a3"
       },
       "source_url": "https://arxiv.org/pdf/2609.14379v2"
+    },
+    {
+      "paper_id": "eprint-2026-3107",
+      "prior_pdf": {
+        "filename": "2026-arxiv-2611.39341v1.pdf",
+        "pages": 47,
+        "bytes": 651607,
+        "sha256": "8b6ab721d7ec943c7f6349b16db7148471854b6fa362722e59fc5c748d91c4ea"
+      },
+      "prior_title": "Cryptanalytic Extraction on a Single Full Transformer Block with Arbitrary Precision",
+      "checked": "2026-12-07",
+      "current_pdf": {
+        "filename": "2026-arxiv-2611.39341v2_Full_Transformer_Block_under_Finite_Precision.pdf",
+        "pages": 40,
+        "bytes": 844054,
+        "sha256": "3f2198df94e54deec01586400ad859bda33373f16d9852dcf1c2f3a3c94d03a2"
+      },
+      "current_title": "Cryptanalytic Extraction of a Single Full Transformer Block under Finite Precision",
+      "source_url": "https://arxiv.org/pdf/2611.39341v2",
+      "note": "Same work; revised title and explicit bounded, positional-encoding-free, strict last-token scope. Headline largest-instance query and error values remain consistent. Prior comparison evidence remains attributed to v1."
     }
   ],
   "metadata_changes": [

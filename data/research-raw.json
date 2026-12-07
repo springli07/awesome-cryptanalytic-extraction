@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked": "2026-10-28",
+  "checked": "2026-12-07",
   "scope": "Foundations3+Raw8; primary-text review, including two withdrawn historical records; no code execution",
   "metric_policy": "NR≠0; point counts≠oracle calls; arithmetic≠bit complexity; runtime scope and hardware retained",
   "papers": [
@@ -2625,6 +2625,268 @@
       ],
       "review_status": "source-reviewed",
       "scientifically_reproduced": false
+    },
+    {
+      "paper_id": "arxiv-2612.07540",
+      "checked": "2026-12-07",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Scalar numerical outputs (not top-1 labels)",
+      "scope": "End-to-end extraction of small quantized FC ReLU instances under the paper’s functional tests; a separate deeper result trades coverage for depth.",
+      "assumptions": "Chosen inputs and scalar outputs, not hard labels. Quantized known family; reported functional criteria are tolerance-based. Section 6 covers a restricted region, not uniform full-domain equivalence.",
+      "source_document": "docs/comparisons/raw.zh.md",
+      "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf",
+      "stages": [
+        {
+          "name": {
+            "en": "End-to-end float32 evaluation",
+            "zh": "float32 端到端实验"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.07540v1",
+                  "locator": "§5, Table 5, PDF p. 20",
+                  "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.07540v1",
+                  "locator": "§5, Table 5, PDF p. 20",
+                  "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "2^21.7 to 2^23.7",
+              "unit": "target queries per instance",
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.07540v1",
+                  "locator": "§5, Table 5, PDF p. 20",
+                  "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.07540v1",
+                  "locator": "§5, Table 5, PDF p. 20",
+                  "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            }
+          },
+          "notes": "Selected 8-bit-weight experiments. The paper projects device time at 100 queries/s, rather than measuring end-to-end wall time."
+        },
+        {
+          "name": {
+            "en": "End-to-end int16 evaluation",
+            "zh": "int16 端到端实验"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.07540v1",
+                  "locator": "§5, Table 5, PDF p. 20",
+                  "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.07540v1",
+                  "locator": "§5, Table 5, PDF p. 20",
+                  "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "2^23.6",
+              "unit": "target queries per instance",
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.07540v1",
+                  "locator": "§5, Table 5, PDF p. 20",
+                  "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.07540v1",
+                  "locator": "§5, Table 5, PDF p. 20",
+                  "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            }
+          },
+          "notes": "4-bit weights. Projected time at 100 queries/s is about 35 h; not measured wall time."
+        },
+        {
+          "name": {
+            "en": "Restricted-domain depth evaluation",
+            "zh": "限定输入域的深度实验"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.07540v1",
+                  "locator": "§6, PDF pp. 21–25",
+                  "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.07540v1",
+                  "locator": "§6, PDF pp. 21–25",
+                  "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "experimental_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.07540v1",
+                  "locator": "§6, PDF pp. 21–25",
+                  "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            },
+            "runtime": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.07540v1",
+                  "locator": "§6, PDF pp. 21–25",
+                  "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+                }
+              ],
+              "reason": "No standalone value reported for this row in the cited material; null is not zero."
+            }
+          },
+          "notes": "Do not conflate conditional coverage with full-domain extraction."
+        }
+      ],
+      "experiments": [
+        {
+          "dimensions": "256–64–64–64–1",
+          "precision": "8-bit weights, float32 activations",
+          "hardware": "Not attached to this row",
+          "target": "Quantized FC ReLU instance",
+          "experimental_queries": {
+            "status": "reported",
+            "value": "2^22.9",
+            "unit": "target queries",
+            "evidence": [
+              {
+                "url": "https://arxiv.org/pdf/2612.07540v1",
+                "locator": "Table 5, PDF p. 20",
+                "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+              }
+            ]
+          },
+          "runtime": {
+            "status": "NR",
+            "value": null,
+            "unit": null,
+            "evidence": [
+              {
+                "url": "https://arxiv.org/pdf/2612.07540v1",
+                "locator": "Table 5, PDF p. 20",
+                "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+              }
+            ],
+            "reason": "No standalone value reported for this row in the cited material; null is not zero."
+          },
+          "empirical_metric": "FuncEq 0.983 at tolerance 10^-2.",
+          "notes": "Projected device query time 21.5 h at 100 queries/s, not measured runtime."
+        },
+        {
+          "dimensions": "128–64–64–16–1",
+          "precision": "4-bit weights, int16 activations",
+          "hardware": "Not attached to this row",
+          "target": "Quantized FC ReLU instance",
+          "experimental_queries": {
+            "status": "reported",
+            "value": "2^23.6",
+            "unit": "target queries",
+            "evidence": [
+              {
+                "url": "https://arxiv.org/pdf/2612.07540v1",
+                "locator": "Table 5, PDF p. 20",
+                "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+              }
+            ]
+          },
+          "runtime": {
+            "status": "NR",
+            "value": null,
+            "unit": null,
+            "evidence": [
+              {
+                "url": "https://arxiv.org/pdf/2612.07540v1",
+                "locator": "Table 5, PDF p. 20",
+                "pdf_sha256": "f26dd3735912d86aafb8b599d87053a68243a431d921c1b5b05c04241fe74ddf"
+              }
+            ],
+            "reason": "No standalone value reported for this row in the cited material; null is not zero."
+          },
+          "empirical_metric": "FuncEq 1 on the reported evaluation at tolerance 10^-2.",
+          "notes": "Not a proof of unique original parameters."
+        }
+      ]
     }
   ]
 }
