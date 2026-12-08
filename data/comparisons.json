@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "scope": "Stage costs; no independent reproduction",
   "metric_types": [
     "theoretical_queries",
@@ -15118,6 +15118,218 @@
           },
           "empirical_metric": "Overall weight and bias errors 2^-22.14 and 2^-20.48, respectively, under paper’s reported metric.",
           "notes": "7.99× lower query count than the compared baseline including distillation; no cross-paper hard-label comparison."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3167",
+      "checked": "2026-12-08",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Hard labels only",
+      "scope": "Authors report end-to-end recovery on one small GELU classifier; 5,000/5,000 sampled labels agree. Output-layer equivalence and numerical error remain.",
+      "assumptions": "The experiment uses empirically recovered prefixes rather than true prefix weights. Numerical recovery is reported up to the output-layer equivalence in §6; no Transformer or language-model experiment.",
+      "source_document": "docs/search-audit-2026-12-08.md",
+      "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe",
+      "stages": [
+        {
+          "name": {
+            "en": "Full-network experimental evaluation",
+            "zh": "全网络实验评估"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3167.pdf",
+                  "locator": "§7, Table 1, PDF pp. 6 and 28–29",
+                  "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe"
+                }
+              ],
+              "reason": "No standalone asymptotic value reported in the cited evaluation; null is not zero."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3167.pdf",
+                  "locator": "§7, Table 1, PDF pp. 6 and 28–29",
+                  "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe"
+                }
+              ],
+              "reason": "No standalone asymptotic value reported in the cited evaluation; null is not zero."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "2^31.07",
+              "unit": "target label queries, total",
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3167.pdf",
+                  "locator": "§7, Table 1, PDF pp. 6 and 28–29",
+                  "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "reported",
+              "value": "1 h 33 min 49 s",
+              "unit": "reported total time",
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3167.pdf",
+                  "locator": "§7, Table 1, PDF pp. 6 and 28–29",
+                  "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe"
+                }
+              ]
+            }
+          },
+          "notes": "The experiment uses empirically recovered prefixes rather than true prefix weights. Numerical recovery is reported up to the output-layer equivalence in §6; no Transformer or language-model experiment."
+        }
+      ],
+      "experiments": [
+        {
+          "dimensions": "64–16×4–10",
+          "precision": "Numerical parameter agreement; target exposes labels only",
+          "hardware": "64-core server",
+          "target": "MNIST-trained classifier",
+          "experimental_queries": {
+            "status": "reported",
+            "value": "2^31.07",
+            "unit": "target label queries, total",
+            "evidence": [
+              {
+                "url": "https://opencryptology.org/2026/3167.pdf",
+                "locator": "§7, Table 1, PDF pp. 6 and 28–29",
+                "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe"
+              }
+            ]
+          },
+          "runtime": {
+            "status": "reported",
+            "value": "1 h 33 min 49 s",
+            "unit": "reported total time",
+            "evidence": [
+              {
+                "url": "https://opencryptology.org/2026/3167.pdf",
+                "locator": "§7, Table 1, PDF pp. 6 and 28–29",
+                "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe"
+              }
+            ]
+          },
+          "empirical_metric": "2,026/2,026 parameters reported recovered; maximum error 1.49×10^-6 after alignment; 5,000/5,000 labels match on test inputs.",
+          "notes": "Authors’ results, not independently reproduced."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3171",
+      "checked": "2026-12-08",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Complete raw numerical outputs",
+      "scope": "Reports improved layer-wise signature recovery assuming all earlier layers were already recovered exactly. It does not establish full-network extraction.",
+      "assumptions": "Raw numerical outputs, not hard labels. Each layer is evaluated with an exactly recovered prefix. Recovery is assessed on effective weights after alignment, not original signs, all weights, or output-layer parameters.",
+      "source_document": "docs/search-audit-2026-12-08.md",
+      "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248",
+      "stages": [
+        {
+          "name": {
+            "en": "Conditional layer-wise signature evaluation",
+            "zh": "有前缀条件的逐层签名评估"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3171.pdf",
+                  "locator": "§6, Table 2, PDF pp. 18–20",
+                  "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248"
+                }
+              ],
+              "reason": "No standalone asymptotic value reported in the cited evaluation; null is not zero."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3171.pdf",
+                  "locator": "§6, Table 2, PDF pp. 18–20",
+                  "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248"
+                }
+              ],
+              "reason": "No standalone asymptotic value reported in the cited evaluation; null is not zero."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "16.0%–23.2% of the EUROCRYPT 2026 comparator",
+              "unit": "target queries, aggregate per network",
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3171.pdf",
+                  "locator": "§6, Table 2, PDF pp. 18–20",
+                  "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "reported",
+              "value": "1.10×–2.17×",
+              "unit": "reported overall speedup vs. comparator",
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3171.pdf",
+                  "locator": "§6, Table 2, PDF pp. 18–20",
+                  "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248"
+                }
+              ]
+            }
+          },
+          "notes": "Raw numerical outputs, not hard labels. Each layer is evaluated with an exactly recovered prefix. Recovery is assessed on effective weights after alignment, not original signs, all weights, or output-layer parameters."
+        }
+      ],
+      "experiments": [
+        {
+          "dimensions": "784-input; widths 8, 16, 32, 64; six or eight hidden layers",
+          "precision": "Recovery tolerance 10^-4 after row/bias alignment",
+          "hardware": "Apple M5",
+          "target": "Six MNIST-trained ReLU FCNs",
+          "experimental_queries": {
+            "status": "reported",
+            "value": "16.0%–23.2% of the EUROCRYPT 2026 comparator",
+            "unit": "target queries, aggregate per network",
+            "evidence": [
+              {
+                "url": "https://opencryptology.org/2026/3171.pdf",
+                "locator": "§6, Table 2, PDF pp. 18–20",
+                "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248"
+              }
+            ]
+          },
+          "runtime": {
+            "status": "reported",
+            "value": "1.10×–2.17×",
+            "unit": "reported overall speedup vs. comparator",
+            "evidence": [
+              {
+                "url": "https://opencryptology.org/2026/3171.pdf",
+                "locator": "§6, Table 2, PDF pp. 18–20",
+                "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248"
+              }
+            ]
+          },
+          "empirical_metric": "More effective weights recovered on all six models; width-32 model layers 2–8 unrecovered fraction falls from 8.5% to 2.7%.",
+          "notes": "Authors’ results, not independently reproduced."
         }
       ]
     }

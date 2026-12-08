@@ -8,15 +8,13 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 
 [中文版](README_zh-CN.md) · [September progress](docs/progress-2026-09.md) · [October progress](docs/progress-2026-10.md) · [November progress](docs/progress-2026-11.md) · [Search audit](docs/search-audit-2026-11-11.md) · [BibTeX](bib/cryptanalytic_extraction.bib) · [Machine-readable catalog](data/papers.json) · [Stage comparisons](docs/comparison_en.md) · [Original code collection](code/README.md)
 
-**Updated 2026-12-07 · 63 unique works · 13 categories.** Includes preprints, selected adjacent theory, two surveys, and one explicitly labeled course report. This is a broad, source-checked collection, not a claim of exhaustive coverage of all model stealing.
+**Updated 2026-12-08 · 65 unique works · 13 categories.** Includes preprints, selected adjacent theory, two surveys, and one explicitly labeled course report. This is a broad, source-checked collection, not a claim of exhaustive coverage of all model stealing.
 
 ## Recent Developments
 
-**Source status:** ePrint 2026/1025 was withdrawn on September 19 and ePrint 2026/2127 on October 1. Both are retained as historical records. The comparison covers all 63 records and separates stage costs, oracle assumptions and experimental scope.
+**Source status:** ePrint 2026/1025 was withdrawn on September 19 and ePrint 2026/2127 on October 1. Both are retained as historical records. The comparison covers all 65 records and separates stage costs, oracle assumptions and experimental scope.
 
-- **New preprints (official record and abstract verified; full text not reviewed):**
-  - [IACR ePrint 2026/3167](https://eprint.iacr.org/2026/3167), *End-to-End Hard-Label Cryptanalytic Extraction of GeLU Networks and Others* — Zirui Chen, Patrick Derbez, Xiaoyang Dong, Pierre-Alain Fouque. The abstract reports end-to-end recovery for a deep fully connected GELU network using labels only.
-  - [IACR ePrint 2026/3171](https://eprint.iacr.org/2026/3171), *Separating Target from Deeper Critical Points in Signature Recovery of ReLU Networks* — Shi Tang, Zhengchao Gao, Chen Wu, Zhao Zheng, Yanzhao Shen, Xiaoyang Dong. The abstract describes ReLU signature recovery, not a result establishing full parameter extraction.
+- **December 8 monitoring:** moved two previously linked preprints into the reviewed catalog: [GELU hard-label end-to-end extraction](https://eprint.iacr.org/2026/3167) and [conditional ReLU signature recovery](https://eprint.iacr.org/2026/3171). The latter uses raw outputs and assumes exact prefixes. [Source audit](docs/search-audit-2026-12-08.md).
 
 - **December 7 monitoring:** added work on [quantized FC ReLU](https://arxiv.org/abs/2612.07540v1), [Gemma-style partial readout recovery](https://arxiv.org/abs/2612.04026v1) and [SPEAR](https://eprint.iacr.org/2026/3110); reconciled a revised title without counting the same Transformer-block paper twice. [Coverage and evidence](docs/search-audit-2026-12-07.md).
 
@@ -70,10 +68,11 @@ The cryptanalytic analogy treats weights as hidden parameters and inputs as chos
 | 2019 | [High Accuracy and High Fidelity Extraction of Neural Networks](https://arxiv.org/abs/1909.01838) · [PDF](https://arxiv.org/pdf/1909.01838) | USENIX Security 2020 | Raw outputs / prediction queries<br>Shallow and deep NN | Separates accuracy from fidelity; functional-equivalent shallow recovery and hybrid attacks. | Not located |
 | 2016 | [Stealing Machine Learning Models via Prediction APIs](https://arxiv.org/abs/1609.02943) · [PDF](https://arxiv.org/pdf/1609.02943) | USENIX Security 2016 | Prediction scores / labels<br>Classical ML / shallow NN | Equation-solving and early API extraction; not general deep exact recovery. | [Official](https://github.com/ftramer/Steal-ML) |
 
-### Raw-Output ReLU Extraction (8)
+### Raw-Output ReLU Extraction (9)
 
 | Year¹ | Paper and PDF | Venue / status | Oracle / architecture | Recovery target and limits | Code² |
 |---|---|---|---|---|---|
+| 2026 | [Separating Target from Deeper Critical Points in Signature Recovery of ReLU Networks](https://eprint.iacr.org/2026/3171) · [PDF](https://opencryptology.org/2026/3171.pdf) | Preprint | Complete raw numerical outputs<br>Six MNIST ReLU FCNs | Reports improved layer-wise signature recovery assuming all earlier layers were already recovered exactly. It does not establish full-network extraction. | Anonymous attachment |
 | 2026 | [Navigating the Deep: End-to-End Extraction on Deep Neural Networks](https://eprint.iacr.org/2026/296) · [PDF](https://eprint.iacr.org/2026/296.pdf) | EUROCRYPT 2026 | Raw outputs<br>Deep ReLU MLP | End-to-end extraction with techniques for deeper-layer recovery. | [Official](https://github.com/PsyduckLiu/End-to-End-Deep-Neural-Network-Extraction) |
 | 2026 | [Polynomial Time Cryptanalytic Extraction of Deep Neural Networks in the Limited Architecture Knowledge Setting](https://eprint.iacr.org/2026/2127) · [PDF](https://eprint.iacr.org/2026/2127.pdf) | Withdrawn preprint; 2026-10-01 | Raw logits; limited architecture knowledge<br>ReLU MLP; approximate total neuron count assumed | Withdrawn October 1, 2026; retained historically. Omission detection/backtracking used raw logits and approximate total neuron scale; overall runtime/query costs were not reported. | [Paper-linked placeholder repository](https://github.com/CryptoAiLi/DNNExtractionLAK) |
 | 2026 | [Geometric Critical Point Screening: Clustering-Free Cryptanalytic Extraction of Neural Network Models](https://eprint.iacr.org/2026/1025) · [PDF](https://eprint.iacr.org/2026/1025.pdf) | Withdrawn preprint; 2026-09-19 | Raw outputs<br>ReLU networks | Historical geometric screening of early-layer signatures; withdrawn September 19, 2026. Retained for the historical record, not a current unretracted result. | [Official](https://github.com/1983321048/Geometric-Critical-Point-Screening) |
@@ -107,10 +106,11 @@ The cryptanalytic analogy treats weights as hidden parameters and inputs as chos
 | 2026 | [Cryptanalytic Extraction of Convolutional Neural Networks](https://eprint.iacr.org/2026/139) · [PDF](https://eprint.iacr.org/2026/139.pdf) | ACISP 2026 | Top-1 label only<br>Average-pooling CNN | Uses convolutional structure for kernel recovery. | [Expired; 410](https://anonymous.4open.science/r/cnn-extraction-93C4) |
 | 2026 | [Extracting CNNs in the Unknown-Architecture and Feedback-Agnostic Setting](https://arxiv.org/abs/2609.27427) · [PDF](https://arxiv.org/pdf/2609.27427v1) · [Alias 1](https://eprint.iacr.org/2026/2161) | Preprint | Raw outputs / top-1 labels; architecture unknown<br>Max-/average-pooling CNN | Spatial geometry of recovered vectors reveals convolution/pooling structure; inherits upstream parameter-recovery assumptions. Two-convolution end-to-end and three-convolution layer-wise results do not establish arbitrary CNN hard-label recovery. | Not located |
 
-### Activation Extensions (4)
+### Activation Extensions (5)
 
 | Year¹ | Paper and PDF | Venue / status | Oracle / architecture | Recovery target and limits | Code² |
 |---|---|---|---|---|---|
+| 2026 | [End-to-End Hard-Label Cryptanalytic Extraction of GeLU Networks and Others](https://eprint.iacr.org/2026/3167) · [PDF](https://opencryptology.org/2026/3167.pdf) | Preprint | Hard labels only<br>MNIST GELU FCN with four hidden layers | Authors report end-to-end recovery on one small GELU classifier; 5,000/5,000 sampled labels agree. Output-layer equivalence and numerical error remain. | Not located |
 | 2026 | [Cryptanalytic Extraction of Deep Neural Networks with Non-Linear Activations](https://eprint.iacr.org/2026/253) · [PDF](https://eprint.iacr.org/2026/253.pdf) | CRYPTO 2026 | Raw outputs<br>Smooth/non-linear activations | Higher-order/near-linear geometry enables recovery for studied non-linear activations; not every smooth function. | [Official](https://github.com/mstealercryptocrypto-ops/mod_stealer26) |
 | 2026 | [Cryptanalytic Extraction of Neural Networks with Various Activation Functions](https://eprint.iacr.org/2026/178) · [PDF](https://eprint.iacr.org/2026/178.pdf) | ToSC 2026 | Raw outputs / hard labels (variant-dependent)<br>PReLU / LeakyReLU / HardTanh / Step | Extends extraction to several activation families; oracle assumptions differ by variant. | [Official](https://github.com/qixiaokang1-stack/cryptanalytic-model-various-functions) |
 | 2026 | [Breaking Slope and Structure Restrictions: Broadening Hard-Label Cryptanalytic Extraction of PReLU Neural Networks](https://eprint.iacr.org/2026/1066) · [PDF](https://eprint.iacr.org/2026/1066.pdf) | Preprint | Top-1 label only<br>PReLU | Broadens allowable slopes and architectures for hard-label extraction. | Not located |

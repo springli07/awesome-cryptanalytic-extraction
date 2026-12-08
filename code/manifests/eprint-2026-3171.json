@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "paper_id": "eprint-2026-3171",
+  "title": "Separating Target from Deeper Critical Points in Signature Recovery of ReLU Networks",
+  "audit_ref": "../source-audit.json",
+  "source_url": null,
+  "repository_id": null,
+  "status": "anonymous_attachment",
+  "pinned_commit": null,
+  "collection_path": null,
+  "code_executed": false,
+  "scientifically_reproduced": false
+}

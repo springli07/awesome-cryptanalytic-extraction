@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "scope": "All 60 distinct catalog papers. Prior checks are retained. The two Transformer additions were checked on 2026-12-02 against primary manuscripts and source searches.",
   "summary": {
-    "papers": 63,
+    "papers": 65,
     "unique_github_repositories": 27,
     "accessible_github_repositories": 24,
     "status_counts": {
       "author_linked_implementation": 17,
-      "not_found": 26,
+      "not_found": 27,
       "publisher_supplement_access_unverified": 1,
       "verification_artifact": 1,
       "supplementary_implementation": 2,
       "unavailable_404": 3,
       "announced": 2,
-      "anonymous_attachment_access_unverified": 5,
+      "anonymous_attachment_access_unverified": 6,
       "simulation_artifact": 1,
       "mentioned": 1,
       "author_extension_fork": 1,
@@ -1376,6 +1376,44 @@
           "locator": "Manuscript front matter and source links",
           "code_link_locations": [],
           "note": "No paper- or author-linked implementation verified in this pass; upstream code was not executed."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3167",
+      "title": "End-to-End Hard-Label Cryptanalytic Extraction of GeLU Networks and Others",
+      "paper_url": "https://eprint.iacr.org/2026/3167",
+      "status": "not_found",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-08",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://opencryptology.org/2026/3167.pdf",
+          "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe",
+          "locator": "Reviewed manuscript",
+          "code_link_locations": [],
+          "note": "No implementation link was identified in the reviewed manuscript; no code was collected or run."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3171",
+      "title": "Separating Target from Deeper Critical Points in Signature Recovery of ReLU Networks",
+      "paper_url": "https://eprint.iacr.org/2026/3171",
+      "status": "anonymous_attachment_access_unverified",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-08",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://opencryptology.org/2026/3171.pdf",
+          "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248",
+          "locator": "PDF p. 3, artifact statement",
+          "code_link_locations": [],
+          "note": "The manuscript states that code is available via an anonymous artifact; access and license were not verified and no code was collected or run."
         }
       ]
     }

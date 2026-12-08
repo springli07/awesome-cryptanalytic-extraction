@@ -4146,6 +4146,112 @@
       ],
       "review_status": "source-reviewed",
       "scientifically_reproduced": false
+    },
+    {
+      "paper_id": "eprint-2026-3167",
+      "checked": "2026-12-08",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Hard labels only",
+      "scope": "Authors report end-to-end recovery on one small GELU classifier; 5,000/5,000 sampled labels agree. Output-layer equivalence and numerical error remain.",
+      "assumptions": "The experiment uses empirically recovered prefixes rather than true prefix weights. Numerical recovery is reported up to the output-layer equivalence in §6; no Transformer or language-model experiment.",
+      "source_document": "docs/search-audit-2026-12-08.md",
+      "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe",
+      "stages": [
+        {
+          "name": {
+            "en": "Full-network experimental evaluation",
+            "zh": "全网络实验评估"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3167.pdf",
+                  "locator": "§7, Table 1, PDF pp. 6 and 28–29",
+                  "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe"
+                }
+              ],
+              "reason": "No standalone asymptotic value reported in the cited evaluation; null is not zero."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3167.pdf",
+                  "locator": "§7, Table 1, PDF pp. 6 and 28–29",
+                  "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe"
+                }
+              ],
+              "reason": "No standalone asymptotic value reported in the cited evaluation; null is not zero."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "2^31.07",
+              "unit": "target label queries, total",
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3167.pdf",
+                  "locator": "§7, Table 1, PDF pp. 6 and 28–29",
+                  "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "reported",
+              "value": "1 h 33 min 49 s",
+              "unit": "reported total time",
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3167.pdf",
+                  "locator": "§7, Table 1, PDF pp. 6 and 28–29",
+                  "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe"
+                }
+              ]
+            }
+          },
+          "notes": "The experiment uses empirically recovered prefixes rather than true prefix weights. Numerical recovery is reported up to the output-layer equivalence in §6; no Transformer or language-model experiment."
+        }
+      ],
+      "experiments": [
+        {
+          "dimensions": "64–16×4–10",
+          "precision": "Numerical parameter agreement; target exposes labels only",
+          "hardware": "64-core server",
+          "target": "MNIST-trained classifier",
+          "experimental_queries": {
+            "status": "reported",
+            "value": "2^31.07",
+            "unit": "target label queries, total",
+            "evidence": [
+              {
+                "url": "https://opencryptology.org/2026/3167.pdf",
+                "locator": "§7, Table 1, PDF pp. 6 and 28–29",
+                "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe"
+              }
+            ]
+          },
+          "runtime": {
+            "status": "reported",
+            "value": "1 h 33 min 49 s",
+            "unit": "reported total time",
+            "evidence": [
+              {
+                "url": "https://opencryptology.org/2026/3167.pdf",
+                "locator": "§7, Table 1, PDF pp. 6 and 28–29",
+                "pdf_sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe"
+              }
+            ]
+          },
+          "empirical_metric": "2,026/2,026 parameters reported recovered; maximum error 1.49×10^-6 after alignment; 5,000/5,000 labels match on test inputs.",
+          "notes": "Authors’ results, not independently reproduced."
+        }
+      ]
     }
   ],
   "notes": [

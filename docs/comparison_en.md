@@ -2,7 +2,7 @@
 
 [English](comparison_en.md) · [中文](comparison_zh.md) · [Catalog](../README.md) · [原代码 / Original code](../code/README.md)
 
-**63 papers / 篇 · 13 categories / 类 · checked 2026-12-07.**
+**65 papers / 篇 · 13 categories / 类 · checked 2026-12-08.**
 
 NR = reviewed but not reported / 已核查未报告；NA = not applicable / 不适用；Derived = explicit inference / 明示推导。
 
@@ -63,7 +63,7 @@ Assumptions / 假设: Linear Regions Assumption; connected boundaries intersect;
 | first-layer geometric boundary recovery<br>notes: Bounded biases,long lines,coupon collector and natural random assumptions;not worst-case. | O(d₀ N log d₁) expected/heuristic [oracle_calls]<br>[§4 pp.6–9;§5.1 p.10;§6 pp.12–13](https://arxiv.org/pdf/1910.00744v2) | NR [arithmetic_operations]<br>Reviewed cited method/complexity/experiment sections; no independent value for this stage reported.<br>[§4 pp.6–9;§5.1 p.10;§6 pp.12–13](https://arxiv.org/pdf/1910.00744v2) | NR [oracle_calls]<br>Reviewed cited method/complexity/experiment sections; no independent value for this stage reported.<br>[§4 pp.6–9;§5.1 p.10;§6 pp.12–13](https://arxiv.org/pdf/1910.00744v2) | NR [wall_clock]<br>Reviewed cited method/complexity/experiment sections; no independent value for this stage reported.<br>[§4 pp.6–9;§5.1 p.10;§6 pp.12–13](https://arxiv.org/pdf/1910.00744v2) |
 | deep boundary traversal<br>notes: Intersections determine costs; no uniform end-to-end Q/A table; second-layer experiments leave weights unidentified. | NR [oracle_calls]<br>Reviewed cited method/complexity/experiment sections; no independent value for this stage reported.<br>[§4 pp.6–9;§5.1 p.10;§6 pp.12–13](https://arxiv.org/pdf/1910.00744v2) | NR [arithmetic_operations]<br>Reviewed cited method/complexity/experiment sections; no independent value for this stage reported.<br>[§4 pp.6–9;§5.1 p.10;§6 pp.12–13](https://arxiv.org/pdf/1910.00744v2) | NR [oracle_calls]<br>Reviewed cited method/complexity/experiment sections; no independent value for this stage reported.<br>[§4 pp.6–9;§5.1 p.10;§6 pp.12–13](https://arxiv.org/pdf/1910.00744v2) | NR [wall_clock]<br>Reviewed cited method/complexity/experiment sections; no independent value for this stage reported.<br>[§4 pp.6–9;§5.1 p.10;§6 pp.12–13](https://arxiv.org/pdf/1910.00744v2) |
 
-## Raw-Output ReLU Extraction (8)
+## Raw-Output ReLU Extraction (9)
 
 ### arxiv-2003.04884: [Cryptanalytic Extraction of Neural Network Models](https://arxiv.org/abs/2003.04884)
 
@@ -189,6 +189,22 @@ Assumptions / 假设: Adjacent affine cells with one nonzero visible neuron tran
 | Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
 |---|---|---|---|---|
 | J-vector-fixed signature and normalized-bias estimation<br>dimensions: 784 input; one hidden layer of width 8 or 32; raw vector output<br>precision: simulated float64/float32/float16 in forward pass and finite differences<br>target: signature direction and normalized hyperplane offset, not physical bias or oriented weights<br>notes: Full-vector oracle calls after a supplied estimated critical point; median across widths 8/32 in Table 1. Does not include critical-point search or complete extraction. SVD row pooling leaves global sign/scale ambiguity. Float16 usable-transition rate is only 2.4% random / 1.1% trained; conditional accepted-trial medians are not whole-attack success rates. | NR [oracle_calls]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§4, pp.15–22; §5.1–5.2, Tables 1–2, pp.22–26](https://arxiv.org/pdf/2609.35487v1) | NR [arithmetic_operations]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§4, pp.15–22; §5.1–5.2, Tables 1–2, pp.22–26](https://arxiv.org/pdf/2609.35487v1) | 1,570 [oracle_calls]<br>[§4, pp.15–22; §5.1–5.2, Tables 1–2, pp.22–26](https://arxiv.org/pdf/2609.35487v1) | NR [wall_clock]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§4, pp.15–22; §5.1–5.2, Tables 1–2, pp.22–26](https://arxiv.org/pdf/2609.35487v1) |
+
+### eprint-2026-3171: [Separating Target from Deeper Critical Points in Signature Recovery of ReLU Networks](https://eprint.iacr.org/2026/3171)
+
+Oracle / 预言机: Complete raw numerical outputs.
+
+Scope / 范围: Reports improved layer-wise signature recovery assuming all earlier layers were already recovered exactly. It does not establish full-network extraction.
+
+Assumptions / 假设: Raw numerical outputs, not hard labels. Each layer is evaluated with an exactly recovered prefix. Recovery is assessed on effective weights after alignment, not original signs, all weights, or output-layer parameters.
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| Conditional layer-wise signature evaluation<br>notes: Raw numerical outputs, not hard labels. Each layer is evaluated with an exactly recovered prefix. Recovery is assessed on effective weights after alignment, not original signs, all weights, or output-layer parameters. | NR<br>No standalone asymptotic value reported in the cited evaluation; null is not zero.<br>[§6, Table 2, PDF pp. 18–20](https://opencryptology.org/2026/3171.pdf) | NR<br>No standalone asymptotic value reported in the cited evaluation; null is not zero.<br>[§6, Table 2, PDF pp. 18–20](https://opencryptology.org/2026/3171.pdf) | 16.0%–23.2% of the EUROCRYPT 2026 comparator [target queries, aggregate per network]<br>[§6, Table 2, PDF pp. 18–20](https://opencryptology.org/2026/3171.pdf) | 1.10×–2.17× [reported overall speedup vs. comparator]<br>[§6, Table 2, PDF pp. 18–20](https://opencryptology.org/2026/3171.pdf) |
+
+| Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
+|---|---|---|---|
+| dimensions: 784-input; widths 8, 16, 32, 64; six or eight hidden layers; precision: Recovery tolerance 10^-4 after row/bias alignment; hardware: Apple M5; target: Six MNIST-trained ReLU FCNs | 16.0%–23.2% of the EUROCRYPT 2026 comparator [target queries, aggregate per network]<br>[§6, Table 2, PDF pp. 18–20](https://opencryptology.org/2026/3171.pdf) | 1.10×–2.17× [reported overall speedup vs. comparator]<br>[§6, Table 2, PDF pp. 18–20](https://opencryptology.org/2026/3171.pdf) | More effective weights recovered on all six models; width-32 model layers 2–8 unrecovered fraction falls from 8.5% to 2.7%.<br>Authors’ results, not independently reproduced. |
 
 ## Hard-Label Extraction (8)
 
@@ -452,7 +468,7 @@ Assumptions / 假设: Raw logit access and disclosed experimental architectures.
 |---|---|---|---|
 | dimensions: CNN-C, 5 convolutional layers + 1 FC; precision: Numerical logits; precision not included in this comparison row; hardware: Intel Core i9-14900K, NVIDIA RTX 5080, 64 GB RAM; target: CIFAR-10 CNN-C | 2^25.03 including distillation [target queries]<br>[Table 8, PDF p. 12](https://opencryptology.org/2026/3110.pdf) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[Table 8, PDF p. 12](https://opencryptology.org/2026/3110.pdf) | Overall weight and bias errors 2^-22.14 and 2^-20.48, respectively, under paper’s reported metric.<br>7.99× lower query count than the compared baseline including distillation; no cross-paper hard-label comparison. |
 
-## Activation Extensions (4)
+## Activation Extensions (5)
 
 ### eprint-2025-1970: [Delving into Cryptanalytic Extraction of PReLU Neural Networks](https://eprint.iacr.org/2025/1970)
 
@@ -517,6 +533,22 @@ Assumptions / 假设: oracle/范围：top-1 label，联合signature+slope，resi
 | Stage1 dual收集与空间构建<br>notes: 196–20–25–30–10第3层；约20,000 dual大量来自前层；persistent状态可使发现退化指数；所有单模型单层≤2^26 queries、≤2^11秒是作者实验约束。 | NR [oracle_calls]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Algorithm 1, p.22; §6.4, p.23; §7.1, p.25](https://eprint.iacr.org/2026/1066.pdf) | NR [arithmetic_operations]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Algorithm 1, p.22; §6.4, p.23; §7.1, p.25](https://eprint.iacr.org/2026/1066.pdf) | 2^24.93 [oracle_calls]<br>[Algorithm 1, p.22; §6.4, p.23; §7.1, p.25](https://eprint.iacr.org/2026/1066.pdf) | 2^9.645 [seconds]<br>[Algorithm 1, p.22; §6.4, p.23; §7.1, p.25](https://eprint.iacr.org/2026/1066.pdf) |
 | Stage2 非线性方程组<br>notes: 最多T个系统，poly求解仅作者声称，不升级一般非线性系统保证；同196–20–25–30–10目标第3层。 | 0 additional queries [oracle_calls]<br>[Algorithm 1, p.22; §6.4, p.23; §7.1, p.25](https://eprint.iacr.org/2026/1066.pdf) | NR [arithmetic_operations]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Algorithm 1, p.22; §6.4, p.23; §7.1, p.25](https://eprint.iacr.org/2026/1066.pdf) | 0 [oracle_calls]<br>[Algorithm 1, p.22; §6.4, p.23; §7.1, p.25](https://eprint.iacr.org/2026/1066.pdf) | 2^5.75 (average) [seconds]<br>[Algorithm 1, p.22; §6.4, p.23; §7.1, p.25](https://eprint.iacr.org/2026/1066.pdf) |
 | Stage3 progressive decoupling<br>notes: 复用Stage1 dual；20–22–24–26–10目标层24/24、26/26；MNIST784–20–22–24–10目标层22/22、24/24；signature阈值2^-10，不是输出fidelity。 | 0 additional queries [oracle_calls]<br>[§7.2, p.26; Table 2](https://eprint.iacr.org/2026/1066.pdf) | NR [arithmetic_operations]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[§7.2, p.26; Table 2](https://eprint.iacr.org/2026/1066.pdf) | NR [oracle_calls]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[§7.2, p.26; Table 2](https://eprint.iacr.org/2026/1066.pdf) | NR [seconds]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[§7.2, p.26; Table 2](https://eprint.iacr.org/2026/1066.pdf) |
+
+### eprint-2026-3167: [End-to-End Hard-Label Cryptanalytic Extraction of GeLU Networks and Others](https://eprint.iacr.org/2026/3167)
+
+Oracle / 预言机: Hard labels only.
+
+Scope / 范围: Authors report end-to-end recovery on one small GELU classifier; 5,000/5,000 sampled labels agree. Output-layer equivalence and numerical error remain.
+
+Assumptions / 假设: The experiment uses empirically recovered prefixes rather than true prefix weights. Numerical recovery is reported up to the output-layer equivalence in §6; no Transformer or language-model experiment.
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| Full-network experimental evaluation<br>notes: The experiment uses empirically recovered prefixes rather than true prefix weights. Numerical recovery is reported up to the output-layer equivalence in §6; no Transformer or language-model experiment. | NR<br>No standalone asymptotic value reported in the cited evaluation; null is not zero.<br>[§7, Table 1, PDF pp. 6 and 28–29](https://opencryptology.org/2026/3167.pdf) | NR<br>No standalone asymptotic value reported in the cited evaluation; null is not zero.<br>[§7, Table 1, PDF pp. 6 and 28–29](https://opencryptology.org/2026/3167.pdf) | 2^31.07 [target label queries, total]<br>[§7, Table 1, PDF pp. 6 and 28–29](https://opencryptology.org/2026/3167.pdf) | 1 h 33 min 49 s [reported total time]<br>[§7, Table 1, PDF pp. 6 and 28–29](https://opencryptology.org/2026/3167.pdf) |
+
+| Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
+|---|---|---|---|
+| dimensions: 64–16×4–10; precision: Numerical parameter agreement; target exposes labels only; hardware: 64-core server; target: MNIST-trained classifier | 2^31.07 [target label queries, total]<br>[§7, Table 1, PDF pp. 6 and 28–29](https://opencryptology.org/2026/3167.pdf) | 1 h 33 min 49 s [reported total time]<br>[§7, Table 1, PDF pp. 6 and 28–29](https://opencryptology.org/2026/3167.pdf) | 2,026/2,026 parameters reported recovered; maximum error 1.49×10^-6 after alignment; 5,000/5,000 labels match on test inputs.<br>Authors’ results, not independently reproduced. |
 
 ## RNN and GNN (2)
 

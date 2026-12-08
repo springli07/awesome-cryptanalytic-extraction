@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "scope": "Core cryptanalytic extraction plus explicitly separated related work, surveys and one course report",
   "categories": [
     {
@@ -2483,6 +2483,93 @@
         "note": "Binary fingerprint is for the manuscript copy at https://opencryptology.org/2026/3110.pdf; canonical archive served HTTP 403 for its binary. Identity checked against IACR metadata."
       },
       "eprint_id": "2026/3110"
+    },
+    {
+      "id": "eprint-2026-3167",
+      "title": "End-to-End Hard-Label Cryptanalytic Extraction of GeLU Networks and Others",
+      "authors": [
+        "Chen, Zirui",
+        "Derbez, Patrick",
+        "Dong, Xiaoyang",
+        "Fouque, Pierre-Alain"
+      ],
+      "affiliations": [
+        "Tsinghua University",
+        "Univ Rennes, Inria, CNRS, IRISA"
+      ],
+      "year": 2026,
+      "category": "activation",
+      "venue_status": "Preprint",
+      "oracle": "Hard labels only",
+      "architecture": "MNIST GELU FCN with four hidden layers",
+      "summary_en": "Authors report end-to-end recovery on one small GELU classifier; 5,000/5,000 sampled labels agree. Output-layer equivalence and numerical error remain.",
+      "summary_zh": "作者在一个小型四隐层 GELU 分类器上报告端到端恢复，5,000 个测试标签一致；输出层存在等价自由度，参数仍有数值误差。",
+      "url": "https://eprint.iacr.org/2026/3167",
+      "pdf_url": "https://opencryptology.org/2026/3167.pdf",
+      "aliases": [],
+      "code": {
+        "status": "not_found",
+        "checked": "2026-12-08",
+        "evidence": "https://opencryptology.org/2026/3167.pdf",
+        "note": "No implementation link was identified in the reviewed manuscript; no code was collected or run."
+      },
+      "checked": "2026-12-08",
+      "archive_date": "2026/12/02",
+      "version_history": "IACR: 2026-12-02 received; 2026-12-07 approved",
+      "pdf": {
+        "filename": "2026-eprint-2026-3167.pdf",
+        "pages": 31,
+        "bytes": 633262,
+        "sha256": "7447650efc8d891af136b3bf2d13682a273a8f12349adda94b4bf28c41603cbe",
+        "note": "Fingerprint of the manuscript copy at https://opencryptology.org/2026/3167.pdf; the canonical PDF returned HTTP 403. First-page identity checked against IACR."
+      },
+      "eprint_id": "2026/3167"
+    },
+    {
+      "id": "eprint-2026-3171",
+      "title": "Separating Target from Deeper Critical Points in Signature Recovery of ReLU Networks",
+      "authors": [
+        "Tang, Shi",
+        "Gao, Zhengchao",
+        "Wu, Chen",
+        "Zheng, Zhao",
+        "Shen, Yanzhao",
+        "Dong, Xiaoyang"
+      ],
+      "affiliations": [
+        "Shandong University",
+        "Beijing Institute of Satellite Information Engineering",
+        "State Key Laboratory of Space Information System and Integrated Application",
+        "Shandong Institute of Blockchain",
+        "Tsinghua University"
+      ],
+      "year": 2026,
+      "category": "raw",
+      "venue_status": "Preprint",
+      "oracle": "Complete raw numerical outputs",
+      "architecture": "Six MNIST ReLU FCNs",
+      "summary_en": "Reports improved layer-wise signature recovery assuming all earlier layers were already recovered exactly. It does not establish full-network extraction.",
+      "summary_zh": "在目标层之前各层均已精确恢复的前提下，作者报告六个 MNIST 网络上的逐层签名恢复改进；不是端到端恢复。",
+      "url": "https://eprint.iacr.org/2026/3171",
+      "pdf_url": "https://opencryptology.org/2026/3171.pdf",
+      "aliases": [],
+      "code": {
+        "status": "anonymous_attachment",
+        "checked": "2026-12-08",
+        "evidence": "https://opencryptology.org/2026/3171.pdf",
+        "note": "The manuscript states that code is available via an anonymous artifact; access and license were not verified and no code was collected or run."
+      },
+      "checked": "2026-12-08",
+      "archive_date": "2026/12/02",
+      "version_history": "IACR: 2026-12-02 received; 2026-12-07 approved",
+      "pdf": {
+        "filename": "2026-eprint-2026-3171.pdf",
+        "pages": 23,
+        "bytes": 814296,
+        "sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248",
+        "note": "Fingerprint of the manuscript copy at https://opencryptology.org/2026/3171.pdf; the canonical PDF returned HTTP 403. First-page identity checked against IACR."
+      },
+      "eprint_id": "2026/3171"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 [English](README.md) · [中文](README_zh-CN.md) · [Comparisons / 对比](../docs/comparison_en.md)
 
-**63 papers; 27 unique GitHub sources.** Checked 2026-12-07.
+**65 papers; 27 unique GitHub sources.** Checked 2026-12-08.
 
 Fixed gitlinks under `upstream/` and `artifacts/` point to original authors’ commits; source code is not copied into this repository’s history. Reading lists, placeholders, inaccessible sources and unverified anonymous attachments are indexed separately. Repository availability does not imply reproduction. / 固定gitlink指向原作者提交，不复制源码进主历史；阅读清单、占位、失效和匿名来源另行标记，代码存在不等于复现。
 
@@ -75,6 +75,8 @@ Git submodules remain browseable source pointers. A full recursive clone may bri
 | arxiv-2612.07540 | not_found | Not located / 未找到 | unverified |
 | arxiv-2612.04026 | not_found | Not located / 未找到 | unverified |
 | eprint-2026-3110 | not_found | Not located / 未找到 | unverified |
+| eprint-2026-3167 | not_found | Not located / 未找到 | unverified |
+| eprint-2026-3171 | anonymous_attachment_access_unverified | Not located / 未找到 | unverified |
 
 ## Upstream notes / 原始实现边界
 

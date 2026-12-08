@@ -2887,6 +2887,112 @@
           "notes": "Not a proof of unique original parameters."
         }
       ]
+    },
+    {
+      "paper_id": "eprint-2026-3171",
+      "checked": "2026-12-08",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Complete raw numerical outputs",
+      "scope": "Reports improved layer-wise signature recovery assuming all earlier layers were already recovered exactly. It does not establish full-network extraction.",
+      "assumptions": "Raw numerical outputs, not hard labels. Each layer is evaluated with an exactly recovered prefix. Recovery is assessed on effective weights after alignment, not original signs, all weights, or output-layer parameters.",
+      "source_document": "docs/search-audit-2026-12-08.md",
+      "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248",
+      "stages": [
+        {
+          "name": {
+            "en": "Conditional layer-wise signature evaluation",
+            "zh": "有前缀条件的逐层签名评估"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3171.pdf",
+                  "locator": "§6, Table 2, PDF pp. 18–20",
+                  "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248"
+                }
+              ],
+              "reason": "No standalone asymptotic value reported in the cited evaluation; null is not zero."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3171.pdf",
+                  "locator": "§6, Table 2, PDF pp. 18–20",
+                  "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248"
+                }
+              ],
+              "reason": "No standalone asymptotic value reported in the cited evaluation; null is not zero."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "16.0%–23.2% of the EUROCRYPT 2026 comparator",
+              "unit": "target queries, aggregate per network",
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3171.pdf",
+                  "locator": "§6, Table 2, PDF pp. 18–20",
+                  "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "reported",
+              "value": "1.10×–2.17×",
+              "unit": "reported overall speedup vs. comparator",
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3171.pdf",
+                  "locator": "§6, Table 2, PDF pp. 18–20",
+                  "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248"
+                }
+              ]
+            }
+          },
+          "notes": "Raw numerical outputs, not hard labels. Each layer is evaluated with an exactly recovered prefix. Recovery is assessed on effective weights after alignment, not original signs, all weights, or output-layer parameters."
+        }
+      ],
+      "experiments": [
+        {
+          "dimensions": "784-input; widths 8, 16, 32, 64; six or eight hidden layers",
+          "precision": "Recovery tolerance 10^-4 after row/bias alignment",
+          "hardware": "Apple M5",
+          "target": "Six MNIST-trained ReLU FCNs",
+          "experimental_queries": {
+            "status": "reported",
+            "value": "16.0%–23.2% of the EUROCRYPT 2026 comparator",
+            "unit": "target queries, aggregate per network",
+            "evidence": [
+              {
+                "url": "https://opencryptology.org/2026/3171.pdf",
+                "locator": "§6, Table 2, PDF pp. 18–20",
+                "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248"
+              }
+            ]
+          },
+          "runtime": {
+            "status": "reported",
+            "value": "1.10×–2.17×",
+            "unit": "reported overall speedup vs. comparator",
+            "evidence": [
+              {
+                "url": "https://opencryptology.org/2026/3171.pdf",
+                "locator": "§6, Table 2, PDF pp. 18–20",
+                "pdf_sha256": "7d34dbfd59e8d4af1ce45bba0a33ccf05393c2580ad2ad258e7f2493db1cf248"
+              }
+            ]
+          },
+          "empirical_metric": "More effective weights recovered on all six models; width-32 model layers 2–8 unrecovered fraction falls from 8.5% to 2.7%.",
+          "notes": "Authors’ results, not independently reproduced."
+        }
+      ]
     }
   ]
 }
