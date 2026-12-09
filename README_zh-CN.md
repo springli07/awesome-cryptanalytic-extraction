@@ -202,6 +202,10 @@ PDF 指纹仅指明实际核验的副本，包括保留的历史 PDF；核验别
 - **适应性防御：** 固定效用与攻击预算评价训练正则化、输出修改和适应性攻击，小模型实验不能建立普遍安全结论。
 - **模块组合：** 注意力、输出投影或孤立 GLU 的恢复，不代表经普通 token API 可以恢复它们组成的整个网络。
 
+## 研究项目追踪
+
+- [CryptExtractNN](https://ai-lab-y.github.io/CryptExtractNN/)：AI-Lab-Y 的神经网络模型机密性研究项目，覆盖 Transformer、全连接网络（FCN）与卷积网络（CNN）。作为研究动态来源跟踪，不计入论文总数；单篇成果核验来源并去重后另行收录。
+
 ## 维护与贡献
 
 在 [data/papers.json](data/papers.json) 中维护官方题名、作者、来源、发表状态、预言机、能力边界、代码来源及 PDF 指纹。正文修改[中文模板](docs/readme_zh.template.md)或[英文模板](docs/readme_en.template.md)，然后运行：
