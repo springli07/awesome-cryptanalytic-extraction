@@ -35,6 +35,10 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 - **Beyond ReLU MLPs:** the catalog now covers [softmax attention](https://eprint.iacr.org/2026/1678), [multi-head query learning](https://arxiv.org/abs/2608.03294), [isolated GLU blocks](https://arxiv.org/abs/2608.06631), RNNs, GNNs, CNN pooling and smooth activations. Block-level recovery is not full-LLM extraction.
 - **Hard-label progress and limits:** [algebraic signatures](https://eprint.iacr.org/2026/1164) include max-pooling CNN experiments, while [cross-layer extraction and polynomiality analysis](https://eprint.iacr.org/2025/1868) expose important persistent/dead-neuron caveats. Signature recovery, sign recovery and end-to-end executable recovery remain different outcomes.
 
+## Official record and abstract verified; full text not reviewed
+
+- [A Unified Framework for Hard-Label Cryptanalytic Extraction of Piecewise-Linear Neural Networks](https://eprint.iacr.org/2026/3206), Xiaokang Qi, Longxiang Wei, Qun Liu, Sunan Wang, Chengzhi Jia, and Meiqin Wang. IACR ePrint 2026/3206. The abstract reports end-to-end hard-label results on networks with several piecewise-linear activations. The canonical PDF was unavailable at this check; the entry is outside the reviewed paper count.
+
 ## Scope and Reading Guide
 
 The cryptanalytic analogy treats weights as hidden parameters and inputs as chosen queries. Differential, geometric or algebraic leakage can expose more than ordinary test-set imitation. It is an analogy, not an assertion that a network is a secure cipher.

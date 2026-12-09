@@ -2,7 +2,7 @@
 
 [English](comparison_en.md) · [中文](comparison_zh.md) · [Catalog](../README.md) · [原代码 / Original code](../code/README.md)
 
-**65 papers / 篇 · 13 categories / 类 · checked 2026-12-08.**
+**67 papers / 篇 · 13 categories / 类 · checked 2026-12-09.**
 
 NR = reviewed but not reported / 已核查未报告；NA = not applicable / 不适用；Derived = explicit inference / 明示推导。
 
@@ -586,7 +586,7 @@ Assumptions / 假设: oracle/范围：message-passing ReLU GNN固定局部查询
 | signature/sign与scale-chain后处理<br>notes: N=Σ_(l=0)^(L−1)d_l recovered neurons；K accepted coverage/neuron；K_sign probes/neuron；postprocessing不含发现阶段。 | NR [node_queries]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Theorem 4.1, p.12; Proposition 4.4, Eq.32, p.13](https://eprint.iacr.org/2026/719.pdf) | O(N K d²+N K_sign) [arithmetic_operations]<br>[Theorem 4.1, p.12; Proposition 4.4, Eq.32, p.13](https://eprint.iacr.org/2026/719.pdf) | NR [node_queries]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Theorem 4.1, p.12; Proposition 4.4, Eq.32, p.13](https://eprint.iacr.org/2026/719.pdf) | NR [seconds]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Theorem 4.1, p.12; Proposition 4.4, Eq.32, p.13](https://eprint.iacr.org/2026/719.pdf) |
 | dedicated32–32^4–4 checkpoint<br>notes: RTX4090；train/test/random fidelity100%；random为10,000 standard-normal two-node queries；不可绑定最大10,660参数模型。 | NR [node_queries]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Table 4, p.16](https://eprint.iacr.org/2026/719.pdf) | NR [arithmetic_operations]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Table 4, p.16](https://eprint.iacr.org/2026/719.pdf) | 48.68 million [node_queries]<br>[Table 4, p.16](https://eprint.iacr.org/2026/719.pdf) | NR [seconds]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Table 4, p.16](https://eprint.iacr.org/2026/719.pdf) |
 
-## Attention and GLU Blocks (7)
+## Attention and GLU Blocks (8)
 
 ### arxiv-2601.16873: [Provably Learning Attention with Queries](https://arxiv.org/abs/2601.16873)
 
@@ -712,7 +712,19 @@ Assumptions / 假设: Known shape, FFN branch and normalization constants. The b
 | dimensions: d=256, 8 heads, head rank 32, FFN width 1024, 1,049,088 SwiGLU parameters; precision: Native FP64, FP32, FP16 and BF16; hardware: 2 × NVIDIA RTX 5080, 2 × Intel Xeon Gold 6548N; target: One synthetic bias-free SwiGLU block per format | 268,088 (FP64/FP32/BF16), 333,624 (FP16) [complete-block sequence queries per instance]<br>[§6.1–6.2, Table 2 (PDF pp. 41–43)](https://arxiv.org/pdf/2611.39341v1) | NR<br>This row has no separately reported wall time.<br>[§6.1–6.2, Table 2 (PDF pp. 41–43)](https://arxiv.org/pdf/2611.39341v1) | Holdout relative L2: 2.20e-15 / 5.49e-7 / 1.07e-3 / 8.16e-3 in FP64 / FP32 / FP16 / BF16 order.<br>One random seed at this scale. Block error evaluated on 256 independent length-5 sequences. |
 | dimensions: d=256, 8 heads, head rank 32, FFN width 1024; precision: Native FP64, FP32, FP16 and BF16; hardware: 2 × NVIDIA RTX 5080, 2 × Intel Xeon Gold 6548N; target: Combined timing for all eight largest-scale runs | NR<br>The paper gives per-instance query counts in Table 2, shown in the preceding rows.<br>[§6.2 (PDF p. 42)](https://arxiv.org/pdf/2611.39341v1) | 12 h 00 min 30 s for eight runs [wall time]<br>[§6.2 (PDF p. 42)](https://arxiv.org/pdf/2611.39341v1) | All eight instances completed.<br>Two concurrent instances. The timing covers the group. |
 
-## Partial LLM and Output-Space Extraction (3)
+### arxiv-2612.10685: [Extracting Parameters from Deep Transformers](https://arxiv.org/abs/2612.10685v1)
+
+Oracle / 预言机: Chosen post-embedding inputs; final residual vectors.
+
+Scope / 范围: Attention and feed-forward projections up to equivalence; binary64 experiments reach 24 layers at width 32 or 12 at width 128. Not an ordinary token-only interface.
+
+Assumptions / 假设: Controlled input/output access, numerical evaluation and separation conditions; distinct follow-on to ePrint 2026/3082.
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| Reported evaluation scope<br>notes: See cited manuscript for the study; no scientific reproduction was performed. | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 6, PDF p. 32](https://arxiv.org/pdf/2612.10685v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 6, PDF p. 32](https://arxiv.org/pdf/2612.10685v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 6, PDF p. 32](https://arxiv.org/pdf/2612.10685v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 6, PDF p. 32](https://arxiv.org/pdf/2612.10685v1) |
+
+## Partial LLM and Output-Space Extraction (4)
 
 ### arxiv-2403.06634: [Stealing Part of a Production Language Model](https://arxiv.org/abs/2403.06634)
 
@@ -762,6 +774,18 @@ Assumptions / 假设: Known architecture; discrete prefixes and full-vocabulary 
 | Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
 |---|---|---|---|
 | dimensions: Gemma 3 270M base; L=18, d=640, vocabulary=262144; precision: FP64 and selected output-precision ablations; hardware: CPU for the archived FP64 work; no timings in this row; target: Official open-weight checkpoint evaluated locally | 768 fitting; 128 held-out [discrete full-vocabulary observation prefixes]<br>[Table 6, PDF p. 28](https://arxiv.org/pdf/2612.04026v1) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[Table 6, PDF p. 28](https://arxiv.org/pdf/2612.04026v1) | FP64 raw-logit subspace alignment residual 2.71e-14; BF16 raw logits fail blind width selection while fixed rank retains 99.83% held-out energy.<br>No real hosted endpoint was evaluated; prototype findings cannot be generalized to this checkpoint. |
+
+### arxiv-2612.00549: [Recovering LoRA Adapter Weights from Log-Probabilities](https://arxiv.org/abs/2612.00549v1)
+
+Oracle / 预言机: Discrete token inputs and numerical next-token log-probabilities.
+
+Scope / 范围: Effective adapter updates for a known public base, not unique adapter factors or the whole network. BF16 experiments show markedly larger parameter errors.
+
+Assumptions / 假设: Known public base; evaluates effective increments under precision-dependent conditions, not unique factor recovery or hard labels.
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| Reported evaluation scope<br>notes: See cited manuscript for the study; no scientific reproduction was performed. | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 10, PDF pp. 1, 29](https://arxiv.org/pdf/2612.00549v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 10, PDF pp. 1, 29](https://arxiv.org/pdf/2612.00549v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 10, PDF pp. 1, 29](https://arxiv.org/pdf/2612.00549v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 10, PDF pp. 1, 29](https://arxiv.org/pdf/2612.00549v1) |
 
 ## PPML and Stronger Side-Channel Oracles (6)
 

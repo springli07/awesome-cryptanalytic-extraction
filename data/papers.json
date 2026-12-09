@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "scope": "Core cryptanalytic extraction plus explicitly separated related work, surveys and one course report",
   "categories": [
     {
@@ -773,14 +773,16 @@
       ],
       "year": 2026,
       "category": "cnn",
-      "venue_status": "Preprint",
+      "venue_status": "Frontiers of Computer Science (accepted manuscript online, 2026-11-20)",
       "oracle": "Top-1 label only",
       "architecture": "Average-pooling CNN; known architecture",
       "summary_en": "End-to-end pipeline; retained-candidate and structural assumptions remain material.",
       "summary_zh": "端到端流程仍依赖保留正确候选等结构性假设。",
       "url": "https://eprint.iacr.org/2026/902",
       "pdf_url": "https://eprint.iacr.org/2026/902.pdf",
-      "aliases": [],
+      "aliases": [
+        "https://doi.org/10.1007/s11704-026-61331-0"
+      ],
       "code": {
         "status": "anonymous_attachment",
         "url": "https://anonymous.4open.science/r/cnn_hard_label_extraction-83F4",
@@ -788,15 +790,31 @@
         "evidence": "https://eprint.iacr.org/2026/902",
         "note": "Repository availability checked, code not executed or scientifically reproduced."
       },
-      "checked": "2026-09-17",
+      "checked": "2026-12-09",
       "archive_date": null,
-      "version_history": "2026-05-10: approved 2026-05-08: received",
+      "version_history": "2026-05-10: approved 2026-05-08: received; 2026-11-26 ePrint revision listed by IACR; FCS accepted 2026-11-13 and posted its accepted manuscript 2026-11-20. Existing ePrint fingerprint unchanged.",
       "pdf": {
         "filename": "2026-902_End_to_End_Polynomial_Time_Cryptanalytic_Extraction_of_Convolutional_Neural_Networks_in_the_Hard_Label_Setting.pdf",
         "pages": 24,
         "bytes": 3873156,
         "sha256": "d65ddea75a3961dfd3b83e2fa5bdf1e9d3a0a090c17cc09db451e11ce92f778e"
-      }
+      },
+      "doi": "10.1007/s11704-026-61331-0",
+      "publication_date": "2026-11-20",
+      "publication_evidence": {
+        "url": "https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-61331-0",
+        "checked": "2026-12-09",
+        "locator": "Publisher title, History, and Just Accepted notice",
+        "note": "Journal title: End-to-End Cryptanalytic Extraction of Convolutional Neural Networks in the Hard-Label Setting. Accepted on 2026-11-13. No volume, issue, or version-of-record claim."
+      },
+      "alias_evidence": [
+        {
+          "url": "https://doi.org/10.1007/s11704-026-61331-0",
+          "checked": "2026-12-09",
+          "locator": "IACR record acceptance note and matching FCS publisher metadata",
+          "note": "Same work; preprint title retains Polynomial-Time and its existing fingerprint."
+        }
+      ]
     },
     {
       "id": "eprint-2025-1970",
@@ -2570,6 +2588,81 @@
         "note": "Fingerprint of the manuscript copy at https://opencryptology.org/2026/3171.pdf; the canonical PDF returned HTTP 403. First-page identity checked against IACR."
       },
       "eprint_id": "2026/3171"
+    },
+    {
+      "id": "arxiv-2612.10685",
+      "title": "Extracting Parameters from Deep Transformers",
+      "authors": [
+        "Xiaoen Lin",
+        "Ruijie Ma",
+        "Jiaming Liu",
+        "Yi Chen",
+        "Hongbo Yu",
+        "Anyu Wang",
+        "Xiaoyun Wang"
+      ],
+      "year": 2026,
+      "category": "attention",
+      "venue_status": "Preprint (arXiv v1)",
+      "oracle": "Chosen post-embedding inputs; final residual vectors",
+      "architecture": "Randomly initialized causal Transformer stacks",
+      "summary_en": "Attention and feed-forward projections up to equivalence; binary64 experiments reach 24 layers at width 32 or 12 at width 128. Not an ordinary token-only interface.",
+      "summary_zh": "受控 binary64 实验恢复注意力和前馈投影的等价表示：24 层宽度 32，或 12 层宽度 128。并非普通 token 接口或部署大模型。",
+      "url": "https://arxiv.org/abs/2612.10685v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.10685v1",
+      "aliases": [],
+      "code": {
+        "status": "not_found",
+        "checked": "2026-12-09",
+        "evidence": "https://arxiv.org/abs/2612.10685v1",
+        "note": "No standalone implementation verified in this review; no research code or artifacts were retrieved or run."
+      },
+      "checked": "2026-12-09",
+      "archive_date": "2026/12/07",
+      "version_history": "arXiv v1, submitted 2026-12-07",
+      "pdf": {
+        "filename": "2026-arxiv-2612.10685.pdf",
+        "pages": 46,
+        "bytes": 840727,
+        "sha256": "cca1e32f67ff6385159007f319f76dfa5f9733cde28806ae46df767fb12ab982"
+      },
+      "arxiv_id": "2612.10685"
+    },
+    {
+      "id": "arxiv-2612.00549",
+      "title": "Recovering LoRA Adapter Weights from Log-Probabilities",
+      "authors": [
+        "Xujun Che",
+        "Xi Niu",
+        "Haopeng Zhang",
+        "Depeng Xu"
+      ],
+      "year": 2026,
+      "category": "language",
+      "venue_status": "Preprint (arXiv v1)",
+      "oracle": "Discrete token inputs and numerical next-token log-probabilities",
+      "architecture": "Public base plus LoRA adapters; GPT-2 small and Llama-3.2-1B evaluated",
+      "summary_en": "Effective adapter updates for a known public base, not unique adapter factors or the whole network. BF16 experiments show markedly larger parameter errors.",
+      "summary_zh": "已知公开基座时恢复有效 LoRA 增量，不唯一确定分解因子，也不恢复整网；BF16 下参数误差明显增大。",
+      "url": "https://arxiv.org/abs/2612.00549v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.00549v1",
+      "aliases": [],
+      "code": {
+        "status": "not_found",
+        "checked": "2026-12-09",
+        "evidence": "https://arxiv.org/abs/2612.00549v1",
+        "note": "No standalone implementation verified in this review; no research code or artifacts were retrieved or run."
+      },
+      "checked": "2026-12-09",
+      "archive_date": "2026/11/30",
+      "version_history": "arXiv v1, submitted 2026-11-30",
+      "pdf": {
+        "filename": "2026-arxiv-2612.00549.pdf",
+        "pages": 29,
+        "bytes": 802259,
+        "sha256": "ca2d0a4f9f308bb573ba713db0ea4589af80d8aab608c18b142a6d1b371364c3"
+      },
+      "arxiv_id": "2612.00549"
     }
   ]
 }

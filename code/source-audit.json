@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-08",
+  "checked": "2026-12-09",
   "scope": "All 60 distinct catalog papers. Prior checks are retained. The two Transformer additions were checked on 2026-12-02 against primary manuscripts and source searches.",
   "summary": {
-    "papers": 65,
+    "papers": 67,
     "unique_github_repositories": 27,
     "accessible_github_repositories": 24,
     "status_counts": {
       "author_linked_implementation": 17,
-      "not_found": 27,
+      "not_found": 29,
       "publisher_supplement_access_unverified": 1,
       "verification_artifact": 1,
       "supplementary_implementation": 2,
@@ -1414,6 +1414,44 @@
           "locator": "PDF p. 3, artifact statement",
           "code_link_locations": [],
           "note": "The manuscript states that code is available via an anonymous artifact; access and license were not verified and no code was collected or run."
+        }
+      ]
+    },
+    {
+      "paper_id": "arxiv-2612.10685",
+      "title": "Extracting Parameters from Deep Transformers",
+      "paper_url": "https://arxiv.org/abs/2612.10685v1",
+      "status": "not_found",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-09",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://arxiv.org/pdf/2612.10685v1",
+          "pdf_sha256": "cca1e32f67ff6385159007f319f76dfa5f9733cde28806ae46df767fb12ab982",
+          "locator": "Abstract; Table 6, PDF p. 32",
+          "code_link_locations": [],
+          "note": "No standalone implementation verified in this review; no research code or artifacts were retrieved or run."
+        }
+      ]
+    },
+    {
+      "paper_id": "arxiv-2612.00549",
+      "title": "Recovering LoRA Adapter Weights from Log-Probabilities",
+      "paper_url": "https://arxiv.org/abs/2612.00549v1",
+      "status": "not_found",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-09",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://arxiv.org/pdf/2612.00549v1",
+          "pdf_sha256": "ca2d0a4f9f308bb573ba713db0ea4589af80d8aab608c18b142a6d1b371364c3",
+          "locator": "Abstract; Table 10, PDF pp. 1, 29",
+          "code_link_locations": [],
+          "note": "No standalone implementation verified in this review; no research code or artifacts were retrieved or run."
         }
       ]
     }

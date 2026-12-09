@@ -35,6 +35,10 @@
 - **超越 ReLU MLP：** 已纳入 [softmax 注意力](https://eprint.iacr.org/2026/1678)、[多头注意力查询学习](https://arxiv.org/abs/2608.03294)、[孤立 GLU 模块](https://arxiv.org/abs/2608.06631)、RNN、GNN、CNN 池化及光滑激活。模块级恢复不是完整 LLM 提取。
 - **仅标签的进展与限制：** [代数签名](https://eprint.iacr.org/2026/1164)已包含 max-pooling CNN 实验；[跨层提取与多项式性分析](https://eprint.iacr.org/2025/1868)指出持久及死亡神经元问题。签名、符号及端到端可执行模型恢复必须分别陈述。
 
+## 官方记录及摘要已核验，全文未审阅
+
+- [A Unified Framework for Hard-Label Cryptanalytic Extraction of Piecewise-Linear Neural Networks](https://eprint.iacr.org/2026/3206)，Xiaokang Qi、Longxiang Wei、Qun Liu、Sunan Wang、Chengzhi Jia、Meiqin Wang。IACR ePrint 2026/3206。摘要报告了几种分段线性激活网络的硬标签端到端结果。本轮未能取得官方 PDF，暂不计入已审阅论文数。
+
 ## 范围与阅读路径
 
 密码分析类比将权重视为隐藏参数、输入视为选择查询，通过差分、几何或代数泄漏获取结构信息，而不只是模仿自然测试集上的行为。这是研究类比，并不意味着神经网络就是安全密码。

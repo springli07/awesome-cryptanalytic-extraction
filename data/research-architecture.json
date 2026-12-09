@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-07",
+  "checked": "2026-12-09",
   "group": "architecture",
-  "paper_count": 16,
+  "paper_count": 18,
   "provenance": "Original 12 records retain the supplied 2026-09-30 primary-PDF research report and locators. One additional FFN paper directly reviewed from downloaded arXiv v2 on 2026-10-28; no upstream code executed or scientific reproduction. Two Transformer works were reviewed on 2026-12-02 from the November 29 mirror snapshot (3082) and arXiv v1 (3107).",
   "document": "docs/comparisons/architecture.zh.md",
   "status_definitions": {
@@ -4774,6 +4774,154 @@
           },
           "empirical_metric": "FP64 raw-logit subspace alignment residual 2.71e-14; BF16 raw logits fail blind width selection while fixed rank retains 99.83% held-out energy.",
           "notes": "No real hosted endpoint was evaluated; prototype findings cannot be generalized to this checkpoint."
+        }
+      ]
+    },
+    {
+      "paper_id": "arxiv-2612.10685",
+      "checked": "2026-12-09",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Chosen post-embedding inputs; final residual vectors",
+      "scope": "Attention and feed-forward projections up to equivalence; binary64 experiments reach 24 layers at width 32 or 12 at width 128. Not an ordinary token-only interface.",
+      "assumptions": "Controlled input/output access, numerical evaluation and separation conditions; distinct follow-on to ePrint 2026/3082.",
+      "source_document": "docs/comparisons/architecture.zh.md",
+      "pdf_sha256": "cca1e32f67ff6385159007f319f76dfa5f9733cde28806ae46df767fb12ab982",
+      "stages": [
+        {
+          "name": {
+            "en": "Reported evaluation scope",
+            "zh": "论文报告的评价范围"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.10685v1",
+                  "locator": "Abstract; Table 6, PDF p. 32",
+                  "pdf_sha256": "cca1e32f67ff6385159007f319f76dfa5f9733cde28806ae46df767fb12ab982"
+                }
+              ],
+              "reason": "This row records scope and evaluation conditions, not a cost comparison."
+            },
+            "arithmetic": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.10685v1",
+                  "locator": "Abstract; Table 6, PDF p. 32",
+                  "pdf_sha256": "cca1e32f67ff6385159007f319f76dfa5f9733cde28806ae46df767fb12ab982"
+                }
+              ],
+              "reason": "This row records scope and evaluation conditions, not a cost comparison."
+            },
+            "experimental_queries": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.10685v1",
+                  "locator": "Abstract; Table 6, PDF p. 32",
+                  "pdf_sha256": "cca1e32f67ff6385159007f319f76dfa5f9733cde28806ae46df767fb12ab982"
+                }
+              ],
+              "reason": "This row records scope and evaluation conditions, not a cost comparison."
+            },
+            "runtime": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.10685v1",
+                  "locator": "Abstract; Table 6, PDF p. 32",
+                  "pdf_sha256": "cca1e32f67ff6385159007f319f76dfa5f9733cde28806ae46df767fb12ab982"
+                }
+              ],
+              "reason": "This row records scope and evaluation conditions, not a cost comparison."
+            }
+          },
+          "notes": "See cited manuscript for the study; no scientific reproduction was performed."
+        }
+      ]
+    },
+    {
+      "paper_id": "arxiv-2612.00549",
+      "checked": "2026-12-09",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Discrete token inputs and numerical next-token log-probabilities",
+      "scope": "Effective adapter updates for a known public base, not unique adapter factors or the whole network. BF16 experiments show markedly larger parameter errors.",
+      "assumptions": "Known public base; evaluates effective increments under precision-dependent conditions, not unique factor recovery or hard labels.",
+      "source_document": "docs/comparisons/architecture.zh.md",
+      "pdf_sha256": "ca2d0a4f9f308bb573ba713db0ea4589af80d8aab608c18b142a6d1b371364c3",
+      "stages": [
+        {
+          "name": {
+            "en": "Reported evaluation scope",
+            "zh": "论文报告的评价范围"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.00549v1",
+                  "locator": "Abstract; Table 10, PDF pp. 1, 29",
+                  "pdf_sha256": "ca2d0a4f9f308bb573ba713db0ea4589af80d8aab608c18b142a6d1b371364c3"
+                }
+              ],
+              "reason": "This row records scope and evaluation conditions, not a cost comparison."
+            },
+            "arithmetic": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.00549v1",
+                  "locator": "Abstract; Table 10, PDF pp. 1, 29",
+                  "pdf_sha256": "ca2d0a4f9f308bb573ba713db0ea4589af80d8aab608c18b142a6d1b371364c3"
+                }
+              ],
+              "reason": "This row records scope and evaluation conditions, not a cost comparison."
+            },
+            "experimental_queries": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.00549v1",
+                  "locator": "Abstract; Table 10, PDF pp. 1, 29",
+                  "pdf_sha256": "ca2d0a4f9f308bb573ba713db0ea4589af80d8aab608c18b142a6d1b371364c3"
+                }
+              ],
+              "reason": "This row records scope and evaluation conditions, not a cost comparison."
+            },
+            "runtime": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.00549v1",
+                  "locator": "Abstract; Table 10, PDF pp. 1, 29",
+                  "pdf_sha256": "ca2d0a4f9f308bb573ba713db0ea4589af80d8aab608c18b142a6d1b371364c3"
+                }
+              ],
+              "reason": "This row records scope and evaluation conditions, not a cost comparison."
+            }
+          },
+          "notes": "See cited manuscript for the study; no scientific reproduction was performed."
         }
       ]
     }
