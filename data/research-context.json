@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked": "2026-11-11",
+  "checked": "2026-12-10",
   "group": "context",
   "document": "docs/comparisons/context.zh.md",
   "papers": [
@@ -4252,6 +4252,78 @@
           "notes": "Authors’ results, not independently reproduced."
         }
       ]
+    },
+    {
+      "paper_id": "eprint-2026-3206",
+      "checked": "2026-12-10",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Hard labels only in black-box runs; separate white-box control",
+      "scope": "The authors report hidden-weight and bias recovery in 22 hard-label runs with 100,000/100,000 sampled label matches per run; output parameters are excluded from those error counts. A separate 50-piece experiment uses white-box assistance.",
+      "assumptions": "The main setting assumes known continuous piecewise-linear activations and known architectures. Table 3 contains specified private-activation variants and two MNIST max-pooling CNNs; the 50-piece result in Table 4 is assisted and is not a black-box result.",
+      "source_document": "docs/search-audit-2026-12-10.md",
+      "pdf_sha256": "d854f9ac864e0e3ba5f657eaf101be6bbb69baf81c23a852b1e79e8da0eb7769",
+      "stages": [
+        {
+          "name": {
+            "en": "Representative four-piece PWL evaluation",
+            "zh": "四段线性激活的代表性实验"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3206.pdf",
+                  "locator": "§7, Tables 2–4, pp. 24–27",
+                  "pdf_sha256": "d854f9ac864e0e3ba5f657eaf101be6bbb69baf81c23a852b1e79e8da0eb7769"
+                }
+              ],
+              "reason": "No comparable standalone value recorded in this catalog review."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3206.pdf",
+                  "locator": "§7, Tables 2–4, pp. 24–27",
+                  "pdf_sha256": "d854f9ac864e0e3ba5f657eaf101be6bbb69baf81c23a852b1e79e8da0eb7769"
+                }
+              ],
+              "reason": "No comparable standalone value recorded in this catalog review."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "2^29.67",
+              "unit": "reported class-label queries",
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3206.pdf",
+                  "locator": "§7, Table 2, p. 25, four-piece equal-spaced PWL row for the 32-input FCN",
+                  "pdf_sha256": "d854f9ac864e0e3ba5f657eaf101be6bbb69baf81c23a852b1e79e8da0eb7769"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "reported",
+              "value": "2^11.71",
+              "unit": "reported seconds",
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3206.pdf",
+                  "locator": "§7, Table 2, p. 25, four-piece equal-spaced PWL row for the 32-input FCN",
+                  "pdf_sha256": "d854f9ac864e0e3ba5f657eaf101be6bbb69baf81c23a852b1e79e8da0eb7769"
+                }
+              ]
+            }
+          },
+          "notes": "The main setting assumes known continuous piecewise-linear activations and known architectures. Table 3 contains specified private-activation variants and two MNIST max-pooling CNNs; the 50-piece result in Table 4 is assisted and is not a black-box result. Costs refer to one four-piece Table 2 run, not all models or the assisted control."
+        }
+      ]
     }
   ],
   "notes": [
@@ -4260,5 +4332,5 @@
     "Units distinguish traces, faults, conditional samples and numeric calls.",
     "See full document for all empirical metrics and boundaries; do not rank mixed units."
   ],
-  "paper_count": 21
+  "paper_count": 23
 }

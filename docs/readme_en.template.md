@@ -14,6 +14,8 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 
 **Source status:** ePrint 2026/1025 was withdrawn on September 19 and ePrint 2026/2127 on October 1. Both are retained as historical records. The comparison covers all {{COUNT}} records and separates stage costs, oracle assumptions and experimental scope.
 
+- **December 10 monitoring:** added [GPT-2 small canonical parameter recovery](https://arxiv.org/abs/2612.10948v1) under a privileged oracle, and promoted the already-listed [piecewise-linear hard-label study](https://eprint.iacr.org/2026/3206) after checking its full manuscript. [Scope and source audit](docs/search-audit-2026-12-10.md).
+
 - **December 8 monitoring:** moved two previously linked preprints into the reviewed catalog: [GELU hard-label end-to-end extraction](https://eprint.iacr.org/2026/3167) and [conditional ReLU signature recovery](https://eprint.iacr.org/2026/3171). The latter uses raw outputs and assumes exact prefixes. [Source audit](docs/search-audit-2026-12-08.md).
 
 - **December 7 monitoring:** added work on [quantized FC ReLU](https://arxiv.org/abs/2612.07540v1), [Gemma-style partial readout recovery](https://arxiv.org/abs/2612.04026v1) and [SPEAR](https://eprint.iacr.org/2026/3110); reconciled a revised title without counting the same Transformer-block paper twice. [Coverage and evidence](docs/search-audit-2026-12-07.md).
@@ -34,10 +36,6 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 - **Numerical feasibility:** [Finite-Precision Error Analysis](https://eprint.iacr.org/2026/1943) studies numerical error in cryptanalytic primitives. [Output Rounding](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) evaluates an adapted attack on rounded outputs. Neither supports a universal precision threshold for all networks.
 - **Beyond ReLU MLPs:** the catalog now covers [softmax attention](https://eprint.iacr.org/2026/1678), [multi-head query learning](https://arxiv.org/abs/2608.03294), [isolated GLU blocks](https://arxiv.org/abs/2608.06631), RNNs, GNNs, CNN pooling and smooth activations. Block-level recovery is not full-LLM extraction.
 - **Hard-label progress and limits:** [algebraic signatures](https://eprint.iacr.org/2026/1164) include max-pooling CNN experiments, while [cross-layer extraction and polynomiality analysis](https://eprint.iacr.org/2025/1868) expose important persistent/dead-neuron caveats. Signature recovery, sign recovery and end-to-end executable recovery remain different outcomes.
-
-## Official record and abstract verified; full text not reviewed
-
-- [A Unified Framework for Hard-Label Cryptanalytic Extraction of Piecewise-Linear Neural Networks](https://eprint.iacr.org/2026/3206), Xiaokang Qi, Longxiang Wei, Qun Liu, Sunan Wang, Chengzhi Jia, and Meiqin Wang. IACR ePrint 2026/3206. The abstract reports end-to-end hard-label results on networks with several piecewise-linear activations. The canonical PDF was unavailable at this check; the entry is outside the reviewed paper count.
 
 ## Scope and Reading Guide
 

@@ -8,11 +8,13 @@
 
 [English](README.md) · [九月进展](docs/progress-2026-09.md) · [十月进展](docs/progress-2026-10.md) · [十一月进展](docs/progress-2026-11.md) · [检索审计](docs/search-audit-2026-11-11.md) · [BibTeX](bib/cryptanalytic_extraction.bib) · [结构化目录](data/papers.json) · [阶段对比](docs/comparison_zh.md) · [原代码统一入口](code/README_zh-CN.md)
 
-**更新于 2026-12-09 · 67 篇独立文献 · 13 类。** 包含预印本、明确单列的相关理论、两篇综述及一篇课程报告。已广泛检索并核对来源，但不宣称覆盖所有模型窃取论文。
+**更新于 2026-12-10 · 69 篇独立文献 · 13 类。** 包含预印本、明确单列的相关理论、两篇综述及一篇课程报告。已广泛检索并核对来源，但不宣称覆盖所有模型窃取论文。
 
 ## 近期进展
 
-**来源状态：** ePrint 2026/1025 已于 9 月 19 日撤回，2026/2127 已于 10 月 1 日撤回；均作为历史记录保留。对比覆盖 67 条记录，分别记录阶段成本、预言机假设及实验范围。
+**来源状态：** ePrint 2026/1025 已于 9 月 19 日撤回，2026/2127 已于 10 月 1 日撤回；均作为历史记录保留。对比覆盖 69 条记录，分别记录阶段成本、预言机假设及实验范围。
+
+- **12 月 10 日检索：** 新增强访问条件下的 [GPT-2 small 规范等价参数恢复](https://arxiv.org/abs/2612.10948v1)，并将此前已列链接的[分段线性网络硬标签研究](https://eprint.iacr.org/2026/3206)核验全文后纳入正式目录。[范围与来源核验](docs/search-audit-2026-12-10.md)。
 
 - **12 月 8 日监测：** 两篇此前只列链接的预印本已核对全文并纳入正式目录：[GELU 硬标签端到端提取](https://eprint.iacr.org/2026/3167)与[有前缀条件的 ReLU 签名恢复](https://eprint.iacr.org/2026/3171)。后者使用原始数值输出，假定此前各层已精确恢复。[来源核验](docs/search-audit-2026-12-08.md)。
 
@@ -34,10 +36,6 @@
 - **数值可行性：** [有限精度误差分析](https://eprint.iacr.org/2026/1943)研究提取原语的数值误差；[输出舍入报告](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf)评价适应舍入后的攻击。二者均不能给出所有网络通用的安全精度阈值。
 - **超越 ReLU MLP：** 已纳入 [softmax 注意力](https://eprint.iacr.org/2026/1678)、[多头注意力查询学习](https://arxiv.org/abs/2608.03294)、[孤立 GLU 模块](https://arxiv.org/abs/2608.06631)、RNN、GNN、CNN 池化及光滑激活。模块级恢复不是完整 LLM 提取。
 - **仅标签的进展与限制：** [代数签名](https://eprint.iacr.org/2026/1164)已包含 max-pooling CNN 实验；[跨层提取与多项式性分析](https://eprint.iacr.org/2025/1868)指出持久及死亡神经元问题。签名、符号及端到端可执行模型恢复必须分别陈述。
-
-## 官方记录及摘要已核验，全文未审阅
-
-- [A Unified Framework for Hard-Label Cryptanalytic Extraction of Piecewise-Linear Neural Networks](https://eprint.iacr.org/2026/3206)，Xiaokang Qi、Longxiang Wei、Qun Liu、Sunan Wang、Chengzhi Jia、Meiqin Wang。IACR ePrint 2026/3206。摘要报告了几种分段线性激活网络的硬标签端到端结果。本轮未能取得官方 PDF，暂不计入已审阅论文数。
 
 ## 范围与阅读路径
 
@@ -112,10 +110,11 @@ PDF 指纹仅指明实际核验的副本，包括保留的历史 PDF；核验别
 | 2026 | [Cryptanalytic Extraction of Convolutional Neural Networks](https://eprint.iacr.org/2026/139) · [PDF](https://eprint.iacr.org/2026/139.pdf) | ACISP 2026 | Top-1 label only<br>Average-pooling CNN | 利用卷积结构恢复卷积核。 | [已过期；410](https://anonymous.4open.science/r/cnn-extraction-93C4) |
 | 2026 | [Extracting CNNs in the Unknown-Architecture and Feedback-Agnostic Setting](https://arxiv.org/abs/2609.27427) · [PDF](https://arxiv.org/pdf/2609.27427v1) · [别名 1](https://eprint.iacr.org/2026/2161) | Preprint | Raw outputs / top-1 labels; architecture unknown<br>Max-/average-pooling CNN | 由已恢复向量的空间几何推断卷积/池化结构，继承上游参数恢复假设。两卷积端到端及三卷积逐层结果不等于任意 CNN 的硬标签全网恢复。 | 未检索到 |
 
-### 激活函数扩展 (5)
+### 激活函数扩展 (6)
 
 | 年份¹ | 论文与 PDF | 发表状态 | 预言机 / 架构 | 恢复目标与边界 | 代码² |
 |---|---|---|---|---|---|
+| 2026 | [A Unified Framework for Hard-Label Cryptanalytic Extraction of Piecewise-Linear Neural Networks](https://eprint.iacr.org/2026/3206) · [PDF](https://opencryptology.org/2026/3206.pdf) | Preprint | Hard labels only in black-box runs; separate white-box control<br>Known-architecture PWL fully connected networks and two max-pooling CNNs | 作者报告 22 组硬标签实验均恢复隐层权重与偏置，且每组 10 万个测试标签一致；输出层参数不纳入这些误差统计。另有一组 50 段激活实验使用白盒辅助。 | 匿名附件 |
 | 2026 | [End-to-End Hard-Label Cryptanalytic Extraction of GeLU Networks and Others](https://eprint.iacr.org/2026/3167) · [PDF](https://opencryptology.org/2026/3167.pdf) | Preprint | Hard labels only<br>MNIST GELU FCN with four hidden layers | 作者在一个小型四隐层 GELU 分类器上报告端到端恢复，5,000 个测试标签一致；输出层存在等价自由度，参数仍有数值误差。 | 未检索到 |
 | 2026 | [Cryptanalytic Extraction of Deep Neural Networks with Non-Linear Activations](https://eprint.iacr.org/2026/253) · [PDF](https://eprint.iacr.org/2026/253.pdf) | CRYPTO 2026 | Raw outputs<br>Smooth/non-linear activations | 高阶及近线性几何支持所研究非线性激活的恢复，不代表任意光滑函数。 | [官方](https://github.com/mstealercryptocrypto-ops/mod_stealer26) |
 | 2026 | [Cryptanalytic Extraction of Neural Networks with Various Activation Functions](https://eprint.iacr.org/2026/178) · [PDF](https://eprint.iacr.org/2026/178.pdf) | ToSC 2026 | Raw outputs / hard labels (variant-dependent)<br>PReLU / LeakyReLU / HardTanh / Step | 扩展到多种激活函数，各变体的预言机假设不同。 | [官方](https://github.com/qixiaokang1-stack/cryptanalytic-model-various-functions) |
@@ -142,10 +141,11 @@ PDF 指纹仅指明实际核验的副本，包括保留的历史 PDF；核验别
 | 2026 | [Provably Learning Multi-Head Attention with Queries](https://arxiv.org/abs/2608.03294) · [PDF](https://arxiv.org/pdf/2608.03294) | Preprint | Chosen real-valued queries<br>Multi-head attention / restricted one-layer Transformer | 恢复规范化注意力头；单层 Transformer 扩展有额外假设。 | 未检索到 |
 | 2026 | [Provably Learning Attention with Queries](https://arxiv.org/abs/2601.16873) · [PDF](https://arxiv.org/pdf/2601.16873) | ICML 2026 | Chosen real-valued queries<br>Attention | 注意力模型假设下的查询学习保证。 | 未检索到 |
 
-### LLM 部分结构与输出空间提取 (4)
+### LLM 部分结构与输出空间提取 (5)
 
 | 年份¹ | 论文与 PDF | 发表状态 | 预言机 / 架构 | 恢复目标与边界 | 代码² |
 |---|---|---|---|---|---|
+| 2026 | [Full-parameter Extraction of GPT-2](https://arxiv.org/abs/2612.10948v1) · [PDF](https://arxiv.org/pdf/2612.10948v1) | Preprint | Chosen post-embedding vectors and final-position float64 logits<br>GPT-2 small, 124M checkpoint, 12 blocks | 作者报告恢复 GPT-2 small 的 Transformer 和读出层的规范等价参数；生成文本仍使用原始词嵌入查找表。评测的 204,800 个位置预测一致；并非普通文本 API 的结果。 | 未检索到 |
 | 2026 | [Partial Parameter Recovery from Gemma-Style Architectures via Black-Box Queries: Identifiability and Limits](https://arxiv.org/abs/2612.04026v1) · [PDF](https://arxiv.org/pdf/2612.04026v1) | Preprint | Discrete text tokens and full-vocabulary scores for the real checkpoint<br>Nine Gemma-style prototypes and one open-weight pretrained Gemma 3 270M checkpoint | 实测 Gemma 3 270M 的词表读出子空间；更深层结果来自缩小原型或更强的受控接口。不是整网参数恢复，BF16 下盲宽度推断并不稳定。 | 未检索到 |
 | 2026 | [Recovering LoRA Adapter Weights from Log-Probabilities](https://arxiv.org/abs/2612.00549v1) · [PDF](https://arxiv.org/pdf/2612.00549v1) | Preprint (arXiv v1) | Discrete token inputs and numerical next-token log-probabilities<br>Public base plus LoRA adapters; GPT-2 small and Llama-3.2-1B evaluated | 已知公开基座时恢复有效 LoRA 增量，不唯一确定分解因子，也不恢复整网；BF16 下参数误差明显增大。 | 未检索到 |
 | 2024 | [Logits of API-Protected LLMs Leak Proprietary Information](https://arxiv.org/abs/2403.09539) · [PDF](https://arxiv.org/pdf/2403.09539) | COLM 2024 | Logprobs / restricted API<br>LLM output subspace | softmax 瓶颈泄露隐藏维度及输出子空间信息，不是全网恢复。 | 未检索到 |

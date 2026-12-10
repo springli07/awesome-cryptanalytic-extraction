@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-09",
+  "checked": "2026-12-10",
   "group": "architecture",
-  "paper_count": 18,
+  "paper_count": 19,
   "provenance": "Original 12 records retain the supplied 2026-09-30 primary-PDF research report and locators. One additional FFN paper directly reviewed from downloaded arXiv v2 on 2026-10-28; no upstream code executed or scientific reproduction. Two Transformer works were reviewed on 2026-12-02 from the November 29 mirror snapshot (3082) and arXiv v1 (3107).",
   "document": "docs/comparisons/architecture.zh.md",
   "status_definitions": {
@@ -4922,6 +4922,78 @@
             }
           },
           "notes": "See cited manuscript for the study; no scientific reproduction was performed."
+        }
+      ]
+    },
+    {
+      "paper_id": "arxiv-2612.10948",
+      "checked": "2026-12-10",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Chosen post-embedding vectors and final-position float64 logits",
+      "scope": "Reports canonical equivalent parameters for the Transformer and readout; the original token embedding lookup is used for generation. All 204,800 evaluated next-token decisions match; not a normal text-only API result.",
+      "assumptions": "The experiment uses the public GPT-2 small checkpoint in float64 with chosen post-embedding vectors and full final-position logits. Reported agreement is sampled, not bit identity; generated-text comparison uses the original token embedding lookup.",
+      "source_document": "docs/search-audit-2026-12-10.md",
+      "pdf_sha256": "e7176a9dce0f8849864a253092399d8d4b7e0578b9e4ebdf3f391a5ee57786a6",
+      "stages": [
+        {
+          "name": {
+            "en": "Reported evaluation scope",
+            "zh": "论文所报告的评估范围"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.10948v1",
+                  "locator": "§6, Table 2 and real-text evaluation, pp. 32–33",
+                  "pdf_sha256": "e7176a9dce0f8849864a253092399d8d4b7e0578b9e4ebdf3f391a5ee57786a6"
+                }
+              ],
+              "reason": "No comparable standalone value recorded in this catalog review."
+            },
+            "arithmetic": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.10948v1",
+                  "locator": "§6, Table 2 and real-text evaluation, pp. 32–33",
+                  "pdf_sha256": "e7176a9dce0f8849864a253092399d8d4b7e0578b9e4ebdf3f391a5ee57786a6"
+                }
+              ],
+              "reason": "No comparable standalone value recorded in this catalog review."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "7.5×10^8",
+              "unit": "reported aggregate model queries",
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.10948v1",
+                  "locator": "§6, Table 2 and real-text evaluation, pp. 32–33",
+                  "pdf_sha256": "e7176a9dce0f8849864a253092399d8d4b7e0578b9e4ebdf3f391a5ee57786a6"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "reported",
+              "value": "approximately 15 h",
+              "unit": "reported aggregate wall-clock time on one NVIDIA A100",
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.10948v1",
+                  "locator": "§6, Table 2 and real-text evaluation, pp. 32–33",
+                  "pdf_sha256": "e7176a9dce0f8849864a253092399d8d4b7e0578b9e4ebdf3f391a5ee57786a6"
+                }
+              ]
+            }
+          },
+          "notes": "The experiment uses the public GPT-2 small checkpoint in float64 with chosen post-embedding vectors and full final-position logits. Reported agreement is sampled, not bit identity; generated-text comparison uses the original token embedding lookup."
         }
       ]
     }

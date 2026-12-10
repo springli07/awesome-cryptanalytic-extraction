@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "scope": "Core cryptanalytic extraction plus explicitly separated related work, surveys and one course report",
   "categories": [
     {
@@ -2663,6 +2663,86 @@
         "sha256": "ca2d0a4f9f308bb573ba713db0ea4589af80d8aab608c18b142a6d1b371364c3"
       },
       "arxiv_id": "2612.00549"
+    },
+    {
+      "id": "eprint-2026-3206",
+      "title": "A Unified Framework for Hard-Label Cryptanalytic Extraction of Piecewise-Linear Neural Networks",
+      "authors": [
+        "Qi, Xiaokang",
+        "Wei, Longxiang",
+        "Liu, Qun",
+        "Wang, Sunan",
+        "Jia, Chengzhi",
+        "Wang, Meiqin"
+      ],
+      "affiliations": [
+        "Shandong University"
+      ],
+      "year": 2026,
+      "category": "activation",
+      "venue_status": "Preprint",
+      "oracle": "Hard labels only in black-box runs; separate white-box control",
+      "architecture": "Known-architecture PWL fully connected networks and two max-pooling CNNs",
+      "summary_en": "The authors report hidden-weight and bias recovery in 22 hard-label runs with 100,000/100,000 sampled label matches per run; output parameters are excluded from those error counts. A separate 50-piece experiment uses white-box assistance.",
+      "summary_zh": "作者报告 22 组硬标签实验均恢复隐层权重与偏置，且每组 10 万个测试标签一致；输出层参数不纳入这些误差统计。另有一组 50 段激活实验使用白盒辅助。",
+      "url": "https://eprint.iacr.org/2026/3206",
+      "pdf_url": "https://opencryptology.org/2026/3206.pdf",
+      "aliases": [],
+      "code": {
+        "status": "anonymous_attachment",
+        "checked": "2026-12-10",
+        "evidence": "https://eprint.iacr.org/2026/3206",
+        "note": "The manuscript mentions an anonymous attachment; no link or artifact was indexed, collected or run."
+      },
+      "checked": "2026-12-10",
+      "archive_date": "2026/12/04",
+      "version_history": "IACR: 2026-12-04 received; 2026-12-09 approved",
+      "pdf": {
+        "filename": "2026-eprint-2026-3206.pdf",
+        "pages": 40,
+        "bytes": 1818640,
+        "sha256": "d854f9ac864e0e3ba5f657eaf101be6bbb69baf81c23a852b1e79e8da0eb7769",
+        "note": "Verified matching Open Cryptology manuscript; IACR canonical PDF returned HTTP 403."
+      },
+      "eprint_id": "2026/3206"
+    },
+    {
+      "id": "arxiv-2612.10948",
+      "title": "Full-parameter Extraction of GPT-2",
+      "authors": [
+        "Tang, Shi",
+        "Wang, Sunan"
+      ],
+      "affiliations": [
+        "Shandong University"
+      ],
+      "year": 2026,
+      "category": "language",
+      "venue_status": "Preprint",
+      "oracle": "Chosen post-embedding vectors and final-position float64 logits",
+      "architecture": "GPT-2 small, 124M checkpoint, 12 blocks",
+      "summary_en": "Reports canonical equivalent parameters for the Transformer and readout; the original token embedding lookup is used for generation. All 204,800 evaluated next-token decisions match; not a normal text-only API result.",
+      "summary_zh": "作者报告恢复 GPT-2 small 的 Transformer 和读出层的规范等价参数；生成文本仍使用原始词嵌入查找表。评测的 204,800 个位置预测一致；并非普通文本 API 的结果。",
+      "url": "https://arxiv.org/abs/2612.10948v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.10948v1",
+      "aliases": [],
+      "code": {
+        "status": "not_found",
+        "checked": "2026-12-10",
+        "evidence": "https://arxiv.org/abs/2612.10948v1",
+        "note": "No implementation link identified in the reviewed manuscript; no artifacts were collected or executed."
+      },
+      "checked": "2026-12-10",
+      "archive_date": "2026/12/07",
+      "version_history": "arXiv v1: 2026-12-07",
+      "pdf": {
+        "filename": "2026-arxiv-2612.10948.pdf",
+        "pages": 38,
+        "bytes": 880932,
+        "sha256": "e7176a9dce0f8849864a253092399d8d4b7e0578b9e4ebdf3f391a5ee57786a6",
+        "note": "Verified exact arXiv v1 manuscript."
+      },
+      "arxiv_id": "2612.10948"
     }
   ]
 }

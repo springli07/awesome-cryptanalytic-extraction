@@ -2,7 +2,7 @@
 
 [English](comparison_en.md) · [中文](comparison_zh.md) · [Catalog](../README.md) · [原代码 / Original code](../code/README.md)
 
-**67 papers / 篇 · 13 categories / 类 · checked 2026-12-09.**
+**69 papers / 篇 · 13 categories / 类 · checked 2026-12-10.**
 
 NR = reviewed but not reported / 已核查未报告；NA = not applicable / 不适用；Derived = explicit inference / 明示推导。
 
@@ -468,7 +468,7 @@ Assumptions / 假设: Raw logit access and disclosed experimental architectures.
 |---|---|---|---|
 | dimensions: CNN-C, 5 convolutional layers + 1 FC; precision: Numerical logits; precision not included in this comparison row; hardware: Intel Core i9-14900K, NVIDIA RTX 5080, 64 GB RAM; target: CIFAR-10 CNN-C | 2^25.03 including distillation [target queries]<br>[Table 8, PDF p. 12](https://opencryptology.org/2026/3110.pdf) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[Table 8, PDF p. 12](https://opencryptology.org/2026/3110.pdf) | Overall weight and bias errors 2^-22.14 and 2^-20.48, respectively, under paper’s reported metric.<br>7.99× lower query count than the compared baseline including distillation; no cross-paper hard-label comparison. |
 
-## Activation Extensions (5)
+## Activation Extensions (6)
 
 ### eprint-2025-1970: [Delving into Cryptanalytic Extraction of PReLU Neural Networks](https://eprint.iacr.org/2025/1970)
 
@@ -549,6 +549,18 @@ Assumptions / 假设: The experiment uses empirically recovered prefixes rather 
 | Experiment context / 实验设置 | Q | Runtime / 时间 | Metric and limits / 指标及边界 |
 |---|---|---|---|
 | dimensions: 64–16×4–10; precision: Numerical parameter agreement; target exposes labels only; hardware: 64-core server; target: MNIST-trained classifier | 2^31.07 [target label queries, total]<br>[§7, Table 1, PDF pp. 6 and 28–29](https://opencryptology.org/2026/3167.pdf) | 1 h 33 min 49 s [reported total time]<br>[§7, Table 1, PDF pp. 6 and 28–29](https://opencryptology.org/2026/3167.pdf) | 2,026/2,026 parameters reported recovered; maximum error 1.49×10^-6 after alignment; 5,000/5,000 labels match on test inputs.<br>Authors’ results, not independently reproduced. |
+
+### eprint-2026-3206: [A Unified Framework for Hard-Label Cryptanalytic Extraction of Piecewise-Linear Neural Networks](https://eprint.iacr.org/2026/3206)
+
+Oracle / 预言机: Hard labels only in black-box runs; separate white-box control.
+
+Scope / 范围: The authors report hidden-weight and bias recovery in 22 hard-label runs with 100,000/100,000 sampled label matches per run; output parameters are excluded from those error counts. A separate 50-piece experiment uses white-box assistance.
+
+Assumptions / 假设: The main setting assumes known continuous piecewise-linear activations and known architectures. Table 3 contains specified private-activation variants and two MNIST max-pooling CNNs; the 50-piece result in Table 4 is assisted and is not a black-box result.
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| Representative four-piece PWL evaluation<br>notes: The main setting assumes known continuous piecewise-linear activations and known architectures. Table 3 contains specified private-activation variants and two MNIST max-pooling CNNs; the 50-piece result in Table 4 is assisted and is not a black-box result. Costs refer to one four-piece Table 2 run, not all models or the assisted control. | NR<br>No comparable standalone value recorded in this catalog review.<br>[§7, Tables 2–4, pp. 24–27](https://opencryptology.org/2026/3206.pdf) | NR<br>No comparable standalone value recorded in this catalog review.<br>[§7, Tables 2–4, pp. 24–27](https://opencryptology.org/2026/3206.pdf) | 2^29.67 [reported class-label queries]<br>[§7, Table 2, p. 25, four-piece equal-spaced PWL row for the 32-input FCN](https://opencryptology.org/2026/3206.pdf) | 2^11.71 [reported seconds]<br>[§7, Table 2, p. 25, four-piece equal-spaced PWL row for the 32-input FCN](https://opencryptology.org/2026/3206.pdf) |
 
 ## RNN and GNN (2)
 
@@ -724,7 +736,7 @@ Assumptions / 假设: Controlled input/output access, numerical evaluation and s
 |---|---|---|---|---|
 | Reported evaluation scope<br>notes: See cited manuscript for the study; no scientific reproduction was performed. | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 6, PDF p. 32](https://arxiv.org/pdf/2612.10685v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 6, PDF p. 32](https://arxiv.org/pdf/2612.10685v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 6, PDF p. 32](https://arxiv.org/pdf/2612.10685v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 6, PDF p. 32](https://arxiv.org/pdf/2612.10685v1) |
 
-## Partial LLM and Output-Space Extraction (4)
+## Partial LLM and Output-Space Extraction (5)
 
 ### arxiv-2403.06634: [Stealing Part of a Production Language Model](https://arxiv.org/abs/2403.06634)
 
@@ -786,6 +798,18 @@ Assumptions / 假设: Known public base; evaluates effective increments under pr
 | Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
 |---|---|---|---|---|
 | Reported evaluation scope<br>notes: See cited manuscript for the study; no scientific reproduction was performed. | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 10, PDF pp. 1, 29](https://arxiv.org/pdf/2612.00549v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 10, PDF pp. 1, 29](https://arxiv.org/pdf/2612.00549v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 10, PDF pp. 1, 29](https://arxiv.org/pdf/2612.00549v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 10, PDF pp. 1, 29](https://arxiv.org/pdf/2612.00549v1) |
+
+### arxiv-2612.10948: [Full-parameter Extraction of GPT-2](https://arxiv.org/abs/2612.10948v1)
+
+Oracle / 预言机: Chosen post-embedding vectors and final-position float64 logits.
+
+Scope / 范围: Reports canonical equivalent parameters for the Transformer and readout; the original token embedding lookup is used for generation. All 204,800 evaluated next-token decisions match; not a normal text-only API result.
+
+Assumptions / 假设: The experiment uses the public GPT-2 small checkpoint in float64 with chosen post-embedding vectors and full final-position logits. Reported agreement is sampled, not bit identity; generated-text comparison uses the original token embedding lookup.
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| Reported evaluation scope<br>notes: The experiment uses the public GPT-2 small checkpoint in float64 with chosen post-embedding vectors and full final-position logits. Reported agreement is sampled, not bit identity; generated-text comparison uses the original token embedding lookup. | NR<br>No comparable standalone value recorded in this catalog review.<br>[§6, Table 2 and real-text evaluation, pp. 32–33](https://arxiv.org/pdf/2612.10948v1) | NR<br>No comparable standalone value recorded in this catalog review.<br>[§6, Table 2 and real-text evaluation, pp. 32–33](https://arxiv.org/pdf/2612.10948v1) | 7.5×10^8 [reported aggregate model queries]<br>[§6, Table 2 and real-text evaluation, pp. 32–33](https://arxiv.org/pdf/2612.10948v1) | approximately 15 h [reported aggregate wall-clock time on one NVIDIA A100]<br>[§6, Table 2 and real-text evaluation, pp. 32–33](https://arxiv.org/pdf/2612.10948v1) |
 
 ## PPML and Stronger Side-Channel Oracles (6)
 

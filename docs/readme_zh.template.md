@@ -14,6 +14,8 @@
 
 **来源状态：** ePrint 2026/1025 已于 9 月 19 日撤回，2026/2127 已于 10 月 1 日撤回；均作为历史记录保留。对比覆盖 {{COUNT}} 条记录，分别记录阶段成本、预言机假设及实验范围。
 
+- **12 月 10 日检索：** 新增强访问条件下的 [GPT-2 small 规范等价参数恢复](https://arxiv.org/abs/2612.10948v1)，并将此前已列链接的[分段线性网络硬标签研究](https://eprint.iacr.org/2026/3206)核验全文后纳入正式目录。[范围与来源核验](docs/search-audit-2026-12-10.md)。
+
 - **12 月 8 日监测：** 两篇此前只列链接的预印本已核对全文并纳入正式目录：[GELU 硬标签端到端提取](https://eprint.iacr.org/2026/3167)与[有前缀条件的 ReLU 签名恢复](https://eprint.iacr.org/2026/3171)。后者使用原始数值输出，假定此前各层已精确恢复。[来源核验](docs/search-audit-2026-12-08.md)。
 
 - **12 月 7 日检索**：新增[低精度全连接 ReLU](https://arxiv.org/abs/2612.07540v1)、[Gemma 读出子空间](https://arxiv.org/abs/2612.04026v1)及 [SPEAR](https://eprint.iacr.org/2026/3110)；单个完整 Transformer 块论文改题，在原条目更新。见[检索范围与证据](docs/search-audit-2026-12-07.md)。
@@ -34,10 +36,6 @@
 - **数值可行性：** [有限精度误差分析](https://eprint.iacr.org/2026/1943)研究提取原语的数值误差；[输出舍入报告](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf)评价适应舍入后的攻击。二者均不能给出所有网络通用的安全精度阈值。
 - **超越 ReLU MLP：** 已纳入 [softmax 注意力](https://eprint.iacr.org/2026/1678)、[多头注意力查询学习](https://arxiv.org/abs/2608.03294)、[孤立 GLU 模块](https://arxiv.org/abs/2608.06631)、RNN、GNN、CNN 池化及光滑激活。模块级恢复不是完整 LLM 提取。
 - **仅标签的进展与限制：** [代数签名](https://eprint.iacr.org/2026/1164)已包含 max-pooling CNN 实验；[跨层提取与多项式性分析](https://eprint.iacr.org/2025/1868)指出持久及死亡神经元问题。签名、符号及端到端可执行模型恢复必须分别陈述。
-
-## 官方记录及摘要已核验，全文未审阅
-
-- [A Unified Framework for Hard-Label Cryptanalytic Extraction of Piecewise-Linear Neural Networks](https://eprint.iacr.org/2026/3206)，Xiaokang Qi、Longxiang Wei、Qun Liu、Sunan Wang、Chengzhi Jia、Meiqin Wang。IACR ePrint 2026/3206。摘要报告了几种分段线性激活网络的硬标签端到端结果。本轮未能取得官方 PDF，暂不计入已审阅论文数。
 
 ## 范围与阅读路径
 

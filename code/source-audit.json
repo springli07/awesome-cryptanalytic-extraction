@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-09",
+  "checked": "2026-12-10",
   "scope": "All 60 distinct catalog papers. Prior checks are retained. The two Transformer additions were checked on 2026-12-02 against primary manuscripts and source searches.",
   "summary": {
-    "papers": 67,
+    "papers": 69,
     "unique_github_repositories": 27,
     "accessible_github_repositories": 24,
     "status_counts": {
       "author_linked_implementation": 17,
-      "not_found": 29,
+      "not_found": 30,
       "publisher_supplement_access_unverified": 1,
       "verification_artifact": 1,
       "supplementary_implementation": 2,
       "unavailable_404": 3,
       "announced": 2,
-      "anonymous_attachment_access_unverified": 6,
+      "anonymous_attachment_access_unverified": 7,
       "simulation_artifact": 1,
       "mentioned": 1,
       "author_extension_fork": 1,
@@ -1452,6 +1452,44 @@
           "locator": "Abstract; Table 10, PDF pp. 1, 29",
           "code_link_locations": [],
           "note": "No standalone implementation verified in this review; no research code or artifacts were retrieved or run."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3206",
+      "title": "A Unified Framework for Hard-Label Cryptanalytic Extraction of Piecewise-Linear Neural Networks",
+      "paper_url": "https://eprint.iacr.org/2026/3206",
+      "status": "anonymous_attachment_access_unverified",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-10",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://eprint.iacr.org/2026/3206",
+          "pdf_sha256": "d854f9ac864e0e3ba5f657eaf101be6bbb69baf81c23a852b1e79e8da0eb7769",
+          "locator": "§7, p. 25",
+          "code_link_locations": [],
+          "note": "The manuscript mentions an anonymous attachment; no link or artifact was indexed, collected or run."
+        }
+      ]
+    },
+    {
+      "paper_id": "arxiv-2612.10948",
+      "title": "Full-parameter Extraction of GPT-2",
+      "paper_url": "https://arxiv.org/abs/2612.10948v1",
+      "status": "not_found",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-10",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://arxiv.org/abs/2612.10948v1",
+          "pdf_sha256": "e7176a9dce0f8849864a253092399d8d4b7e0578b9e4ebdf3f391a5ee57786a6",
+          "locator": "Reviewed manuscript",
+          "code_link_locations": [],
+          "note": "No implementation link identified in the reviewed manuscript; no artifacts were collected or executed."
         }
       ]
     }
