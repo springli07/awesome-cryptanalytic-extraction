@@ -8,11 +8,13 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 
 [中文版](README_zh-CN.md) · [September progress](docs/progress-2026-09.md) · [October progress](docs/progress-2026-10.md) · [November progress](docs/progress-2026-11.md) · [Search audit](docs/search-audit-2026-11-11.md) · [BibTeX](bib/cryptanalytic_extraction.bib) · [Machine-readable catalog](data/papers.json) · [Stage comparisons](docs/comparison_en.md) · [Original code collection](code/README.md)
 
-**Updated 2026-12-10 · 69 unique works · 13 categories.** Includes preprints, selected adjacent theory, two surveys, and one explicitly labeled course report. This is a broad, source-checked collection, not a claim of exhaustive coverage of all model stealing.
+**Updated 2026-12-11 · 70 unique works · 13 categories.** Includes preprints, selected adjacent theory, two surveys, and one explicitly labeled course report. This is a broad, source-checked collection, not a claim of exhaustive coverage of all model stealing.
 
 ## Recent Developments
 
-**Source status:** ePrint 2026/1025 was withdrawn on September 19 and ePrint 2026/2127 on October 1. Both are retained as historical records. The comparison covers all 69 records and separates stage costs, oracle assumptions and experimental scope.
+**Source status:** ePrint 2026/1025 was withdrawn on September 19 and ePrint 2026/2127 on October 1. Both are retained as historical records. The comparison covers all 70 records and separates stage costs, oracle assumptions and experimental scope.
+
+- **December 11 monitoring:** added [Pythia-14M backbone recovery under native FP32](https://arxiv.org/abs/2612.13092v1). The experiment uses a privileged continuous-vector interface and reports approximate backbone recovery, not full-model extraction through a text API. [Scope and source audit](docs/search-audit-2026-12-11.md).
 
 - **December 10 monitoring:** added [GPT-2 small canonical parameter recovery](https://arxiv.org/abs/2612.10948v1) under a privileged oracle, and promoted the already-listed [piecewise-linear hard-label study](https://eprint.iacr.org/2026/3206) after checking its full manuscript. [Scope and source audit](docs/search-audit-2026-12-10.md).
 
@@ -139,10 +141,11 @@ The cryptanalytic analogy treats weights as hidden parameters and inputs as chos
 | 2026 | [Provably Learning Multi-Head Attention with Queries](https://arxiv.org/abs/2608.03294) · [PDF](https://arxiv.org/pdf/2608.03294) | Preprint | Chosen real-valued queries<br>Multi-head attention / restricted one-layer Transformer | Canonical head recovery; additional assumptions for the Transformer extension. | Not located |
 | 2026 | [Provably Learning Attention with Queries](https://arxiv.org/abs/2601.16873) · [PDF](https://arxiv.org/pdf/2601.16873) | ICML 2026 | Chosen real-valued queries<br>Attention | Query-learning guarantees under attention-model assumptions. | Not located |
 
-### Partial LLM and Output-Space Extraction (5)
+### Partial LLM and Output-Space Extraction (6)
 
 | Year¹ | Paper and PDF | Venue / status | Oracle / architecture | Recovery target and limits | Code² |
 |---|---|---|---|---|---|
+| 2026 | [Parameter Recovery of Parallel-Residual Transformers under Finite Precision: Attack on Pythia-14M](https://arxiv.org/abs/2612.13092v1) · [PDF](https://arxiv.org/pdf/2612.13092v1) | Preprint | Continuous post-embedding inputs and backbone outputs in native FP32 (main pretrained result)<br>Pretrained Pythia-14M (6 blocks); separate synthetic depth tests | Reports approximate recovery of the six-block Pythia-14M backbone under native FP32, not unique exact tensors or ordinary text-API extraction. The language evaluation reuses the original embeddings, final normalization and output head. The 24-layer depth result is synthetic. | Not located |
 | 2026 | [Full-parameter Extraction of GPT-2](https://arxiv.org/abs/2612.10948v1) · [PDF](https://arxiv.org/pdf/2612.10948v1) | Preprint | Chosen post-embedding vectors and final-position float64 logits<br>GPT-2 small, 124M checkpoint, 12 blocks | Reports canonical equivalent parameters for the Transformer and readout; the original token embedding lookup is used for generation. All 204,800 evaluated next-token decisions match; not a normal text-only API result. | Not located |
 | 2026 | [Partial Parameter Recovery from Gemma-Style Architectures via Black-Box Queries: Identifiability and Limits](https://arxiv.org/abs/2612.04026v1) · [PDF](https://arxiv.org/pdf/2612.04026v1) | Preprint | Discrete text tokens and full-vocabulary scores for the real checkpoint<br>Nine Gemma-style prototypes and one open-weight pretrained Gemma 3 270M checkpoint | Recovers a vocabulary-readout subspace on one real checkpoint; deeper findings use prototypes or stronger controlled interfaces. BF16 can defeat blind width estimation despite substantial held-out subspace coverage. | Not located |
 | 2026 | [Recovering LoRA Adapter Weights from Log-Probabilities](https://arxiv.org/abs/2612.00549v1) · [PDF](https://arxiv.org/pdf/2612.00549v1) | Preprint (arXiv v1) | Discrete token inputs and numerical next-token log-probabilities<br>Public base plus LoRA adapters; GPT-2 small and Llama-3.2-1B evaluated | Effective adapter updates for a known public base, not unique adapter factors or the whole network. BF16 experiments show markedly larger parameter errors. | Not located |

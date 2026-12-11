@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "scope": "Core cryptanalytic extraction plus explicitly separated related work, surveys and one course report",
   "categories": [
     {
@@ -2743,6 +2743,46 @@
         "note": "Verified exact arXiv v1 manuscript."
       },
       "arxiv_id": "2612.10948"
+    },
+    {
+      "id": "arxiv-2612.13092",
+      "title": "Parameter Recovery of Parallel-Residual Transformers under Finite Precision: Attack on Pythia-14M",
+      "authors": [
+        "Shen, Yantian",
+        "Chen, Yi",
+        "Wang, Anyu",
+        "Wang, Xiaoyun"
+      ],
+      "affiliations": [
+        "Tsinghua University"
+      ],
+      "year": 2026,
+      "category": "language",
+      "venue_status": "Preprint",
+      "oracle": "Continuous post-embedding inputs and backbone outputs in native FP32 (main pretrained result)",
+      "architecture": "Pretrained Pythia-14M (6 blocks); separate synthetic depth tests",
+      "summary_en": "Reports approximate recovery of the six-block Pythia-14M backbone under native FP32, not unique exact tensors or ordinary text-API extraction. The language evaluation reuses the original embeddings, final normalization and output head. The 24-layer depth result is synthetic.",
+      "summary_zh": "作者报告在原生 FP32 下近似恢复 Pythia-14M 的六层 Transformer 主干，既非逐参数精确复原，也非普通文本 API 提取。自然语言评测沿用原模型词嵌入、末端归一化和输出头；24 层为合成实验。",
+      "url": "https://arxiv.org/abs/2612.13092v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13092v1",
+      "aliases": [],
+      "code": {
+        "status": "not_found",
+        "checked": "2026-12-11",
+        "evidence": "https://arxiv.org/abs/2612.13092v1",
+        "note": "No public implementation link identified in the reviewed manuscript; artifacts were not accessed, indexed, or executed."
+      },
+      "checked": "2026-12-11",
+      "archive_date": "2026/12/08",
+      "version_history": "arXiv v1: 2026-12-08",
+      "pdf": {
+        "filename": "2026-arxiv-2612.13092.pdf",
+        "pages": 60,
+        "bytes": 1270174,
+        "sha256": "239a2d5b20915a6e1c191eee6542b3755854faddda2da5975849d06c194b2d50",
+        "note": "Verified exact arXiv v1 manuscript."
+      },
+      "arxiv_id": "2612.13092"
     }
   ]
 }

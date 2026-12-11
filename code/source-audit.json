@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-10",
-  "scope": "All 60 distinct catalog papers. Prior checks are retained. The two Transformer additions were checked on 2026-12-02 against primary manuscripts and source searches.",
+  "checked": "2026-12-11",
+  "scope": "All 70 distinct catalog papers. Prior source checks are retained; no upstream code, weights or artifacts were collected for the December 11 addition.",
   "summary": {
-    "papers": 69,
+    "papers": 70,
     "unique_github_repositories": 27,
     "accessible_github_repositories": 24,
     "status_counts": {
       "author_linked_implementation": 17,
-      "not_found": 30,
+      "not_found": 31,
       "publisher_supplement_access_unverified": 1,
       "verification_artifact": 1,
       "supplementary_implementation": 2,
@@ -1490,6 +1490,25 @@
           "locator": "Reviewed manuscript",
           "code_link_locations": [],
           "note": "No implementation link identified in the reviewed manuscript; no artifacts were collected or executed."
+        }
+      ]
+    },
+    {
+      "paper_id": "arxiv-2612.13092",
+      "title": "Parameter Recovery of Parallel-Residual Transformers under Finite Precision: Attack on Pythia-14M",
+      "paper_url": "https://arxiv.org/abs/2612.13092v1",
+      "status": "not_found",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-11",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://arxiv.org/abs/2612.13092v1",
+          "pdf_sha256": "239a2d5b20915a6e1c191eee6542b3755854faddda2da5975849d06c194b2d50",
+          "locator": "Reviewed manuscript and archive record",
+          "code_link_locations": [],
+          "note": "No public implementation link identified in the reviewed manuscript; artifacts were not accessed, indexed, or executed."
         }
       ]
     }

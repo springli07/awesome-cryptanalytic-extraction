@@ -2,7 +2,7 @@
 
 [English](comparison_en.md) · [中文](comparison_zh.md) · [Catalog](../README.md) · [原代码 / Original code](../code/README.md)
 
-**69 papers / 篇 · 13 categories / 类 · checked 2026-12-10.**
+**70 papers / 篇 · 13 categories / 类 · checked 2026-12-11.**
 
 NR = reviewed but not reported / 已核查未报告；NA = not applicable / 不适用；Derived = explicit inference / 明示推导。
 
@@ -736,7 +736,7 @@ Assumptions / 假设: Controlled input/output access, numerical evaluation and s
 |---|---|---|---|---|
 | 论文报告的评价范围<br>notes: See cited manuscript for the study; no scientific reproduction was performed. | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 6, PDF p. 32](https://arxiv.org/pdf/2612.10685v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 6, PDF p. 32](https://arxiv.org/pdf/2612.10685v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 6, PDF p. 32](https://arxiv.org/pdf/2612.10685v1) | NA<br>This row records scope and evaluation conditions, not a cost comparison.<br>[Abstract; Table 6, PDF p. 32](https://arxiv.org/pdf/2612.10685v1) |
 
-## LLM 部分结构与输出空间提取 (5)
+## LLM 部分结构与输出空间提取 (6)
 
 ### arxiv-2403.06634: [Stealing Part of a Production Language Model](https://arxiv.org/abs/2403.06634)
 
@@ -810,6 +810,18 @@ Assumptions / 假设: The experiment uses the public GPT-2 small checkpoint in f
 | Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
 |---|---|---|---|---|
 | 论文所报告的评估范围<br>notes: The experiment uses the public GPT-2 small checkpoint in float64 with chosen post-embedding vectors and full final-position logits. Reported agreement is sampled, not bit identity; generated-text comparison uses the original token embedding lookup. | NR<br>No comparable standalone value recorded in this catalog review.<br>[§6, Table 2 and real-text evaluation, pp. 32–33](https://arxiv.org/pdf/2612.10948v1) | NR<br>No comparable standalone value recorded in this catalog review.<br>[§6, Table 2 and real-text evaluation, pp. 32–33](https://arxiv.org/pdf/2612.10948v1) | 7.5×10^8 [reported aggregate model queries]<br>[§6, Table 2 and real-text evaluation, pp. 32–33](https://arxiv.org/pdf/2612.10948v1) | approximately 15 h [reported aggregate wall-clock time on one NVIDIA A100]<br>[§6, Table 2 and real-text evaluation, pp. 32–33](https://arxiv.org/pdf/2612.10948v1) |
+
+### arxiv-2612.13092: [Parameter Recovery of Parallel-Residual Transformers under Finite Precision: Attack on Pythia-14M](https://arxiv.org/abs/2612.13092v1)
+
+Oracle / 预言机: Continuous post-embedding inputs and backbone outputs in native FP32 (main pretrained result).
+
+Scope / 范围: Reports approximate recovery of the six-block Pythia-14M backbone under native FP32, not unique exact tensors or ordinary text-API extraction. The language evaluation reuses the original embeddings, final normalization and output head. The 24-layer depth result is synthetic.
+
+Assumptions / 假设: The ordinary text-only interface does not provide the continuous-vector input and backbone output used for the main result. The corpus evaluation is post-hoc and retains original outer components; measured agreement is not exact equivalence.
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| 事后自然语言保真度评测<br>notes: Table 10 reports 98.43% and 97.71% next-token Top-1 agreement at context length 2,048 on WikiText-2, using two recovered backbones with the original embedding, final normalization, and output head. This is agreement with the target, not task accuracy or exact equivalence. | NA<br>This row covers evaluation, not theoretical extraction cost.<br>[§6.4.4 and Table 10, PDF pp. 34–36; §8.2, pp. 48–49](https://arxiv.org/pdf/2612.13092v1) | NA<br>This row covers evaluation, not theoretical extraction arithmetic.<br>[§6.4.4 and Table 10, PDF pp. 34–36; §8.2, pp. 48–49](https://arxiv.org/pdf/2612.13092v1) | 0 additional [additional oracle queries for the post-hoc evaluation only, not acquisition]<br>[§6.4.4 and Table 10, PDF pp. 34–36; §8.2, pp. 48–49](https://arxiv.org/pdf/2612.13092v1) | NR<br>No separate comparable evaluation runtime was identified in this review.<br>[§6.4.4 and Table 10, PDF pp. 34–36; §8.2, pp. 48–49](https://arxiv.org/pdf/2612.13092v1) |
 
 ## PPML 与更强侧信道预言机 (6)
 

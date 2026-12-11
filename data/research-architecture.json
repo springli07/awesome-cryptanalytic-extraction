@@ -4996,6 +4996,79 @@
           "notes": "The experiment uses the public GPT-2 small checkpoint in float64 with chosen post-embedding vectors and full final-position logits. Reported agreement is sampled, not bit identity; generated-text comparison uses the original token embedding lookup."
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2612.13092",
+      "checked": "2026-12-11",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Continuous post-embedding inputs and backbone outputs in native FP32 (main pretrained result)",
+      "scope": "Reports approximate recovery of the six-block Pythia-14M backbone under native FP32, not unique exact tensors or ordinary text-API extraction. The language evaluation reuses the original embeddings, final normalization and output head. The 24-layer depth result is synthetic.",
+      "assumptions": "The ordinary text-only interface does not provide the continuous-vector input and backbone output used for the main result. The corpus evaluation is post-hoc and retains original outer components; measured agreement is not exact equivalence.",
+      "source_document": "docs/search-audit-2026-12-11.md",
+      "pdf_sha256": "239a2d5b20915a6e1c191eee6542b3755854faddda2da5975849d06c194b2d50",
+      "stages": [
+        {
+          "name": {
+            "en": "Post-hoc language fidelity",
+            "zh": "事后自然语言保真度评测"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.13092v1",
+                  "locator": "§6.4.4 and Table 10, PDF pp. 34–36; §8.2, pp. 48–49",
+                  "pdf_sha256": "239a2d5b20915a6e1c191eee6542b3755854faddda2da5975849d06c194b2d50"
+                }
+              ],
+              "reason": "This row covers evaluation, not theoretical extraction cost."
+            },
+            "arithmetic": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.13092v1",
+                  "locator": "§6.4.4 and Table 10, PDF pp. 34–36; §8.2, pp. 48–49",
+                  "pdf_sha256": "239a2d5b20915a6e1c191eee6542b3755854faddda2da5975849d06c194b2d50"
+                }
+              ],
+              "reason": "This row covers evaluation, not theoretical extraction arithmetic."
+            },
+            "experimental_queries": {
+              "status": "reported",
+              "value": "0 additional",
+              "unit": "additional oracle queries for the post-hoc evaluation only, not acquisition",
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.13092v1",
+                  "locator": "§6.4.4 and Table 10, PDF pp. 34–36; §8.2, pp. 48–49",
+                  "pdf_sha256": "239a2d5b20915a6e1c191eee6542b3755854faddda2da5975849d06c194b2d50"
+                }
+              ]
+            },
+            "runtime": {
+              "status": "NR",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://arxiv.org/pdf/2612.13092v1",
+                  "locator": "§6.4.4 and Table 10, PDF pp. 34–36; §8.2, pp. 48–49",
+                  "pdf_sha256": "239a2d5b20915a6e1c191eee6542b3755854faddda2da5975849d06c194b2d50"
+                }
+              ],
+              "reason": "No separate comparable evaluation runtime was identified in this review."
+            }
+          },
+          "notes": "Table 10 reports 98.43% and 97.71% next-token Top-1 agreement at context length 2,048 on WikiText-2, using two recovered backbones with the original embedding, final normalization, and output head. This is agreement with the target, not task accuracy or exact equivalence."
+        }
+      ]
     }
   ]
 }
