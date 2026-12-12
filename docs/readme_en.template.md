@@ -14,6 +14,8 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 
 **Source status:** ePrint 2026/1025 was withdrawn on September 19 and ePrint 2026/2127 on October 1. Both are retained as historical records. The comparison covers all {{COUNT}} records and separates stage costs, oracle assumptions and experimental scope.
 
+- **December 12 monitoring:** added [IACR ePrint 2026/3243](https://eprint.iacr.org/2026/3243) as an archive alias for the existing [GPT-2 small study](https://arxiv.org/abs/2612.10948v1). One work, not a second paper or a verified revision. [Source audit](docs/search-audit-2026-12-12.md).
+
 - **December 11 monitoring:** added [Pythia-14M backbone recovery under native FP32](https://arxiv.org/abs/2612.13092v1). The experiment uses a privileged continuous-vector interface and reports approximate backbone recovery, not full-model extraction through a text API. [Scope and source audit](docs/search-audit-2026-12-11.md).
 
 - **December 10 monitoring:** added [GPT-2 small canonical parameter recovery](https://arxiv.org/abs/2612.10948v1) under a privileged oracle, and promoted the already-listed [piecewise-linear hard-label study](https://eprint.iacr.org/2026/3206) after checking its full manuscript. [Scope and source audit](docs/search-audit-2026-12-10.md).

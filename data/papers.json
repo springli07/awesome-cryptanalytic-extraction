@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "scope": "Core cryptanalytic extraction plus explicitly separated related work, surveys and one course report",
   "categories": [
     {
@@ -2725,16 +2725,18 @@
       "summary_zh": "作者报告恢复 GPT-2 small 的 Transformer 和读出层的规范等价参数；生成文本仍使用原始词嵌入查找表。评测的 204,800 个位置预测一致；并非普通文本 API 的结果。",
       "url": "https://arxiv.org/abs/2612.10948v1",
       "pdf_url": "https://arxiv.org/pdf/2612.10948v1",
-      "aliases": [],
+      "aliases": [
+        "https://eprint.iacr.org/2026/3243"
+      ],
       "code": {
         "status": "not_found",
         "checked": "2026-12-10",
         "evidence": "https://arxiv.org/abs/2612.10948v1",
         "note": "No implementation link identified in the reviewed manuscript; no artifacts were collected or executed."
       },
-      "checked": "2026-12-10",
+      "checked": "2026-12-12",
       "archive_date": "2026/12/07",
-      "version_history": "arXiv v1: 2026-12-07",
+      "version_history": "arXiv v1: 2026-12-07; IACR 2026/3243 received 2026-12-07 and approved 2026-12-11 (metadata verified; alias PDF not verified).",
       "pdf": {
         "filename": "2026-arxiv-2612.10948.pdf",
         "pages": 38,
@@ -2742,7 +2744,15 @@
         "sha256": "e7176a9dce0f8849864a253092399d8d4b7e0578b9e4ebdf3f391a5ee57786a6",
         "note": "Verified exact arXiv v1 manuscript."
       },
-      "arxiv_id": "2612.10948"
+      "arxiv_id": "2612.10948",
+      "alias_evidence": [
+        {
+          "url": "https://eprint.iacr.org/2026/3243",
+          "checked": "2026-12-12",
+          "locator": "IACR record: title, author order, abstract and publication history",
+          "note": "Same work as arXiv:2612.10948v1; IACR PDF returned HTTP 403, so no PDF identity or substantive revision is asserted."
+        }
+      ]
     },
     {
       "id": "arxiv-2612.13092",

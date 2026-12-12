@@ -8,11 +8,13 @@
 
 [English](README.md) · [九月进展](docs/progress-2026-09.md) · [十月进展](docs/progress-2026-10.md) · [十一月进展](docs/progress-2026-11.md) · [检索审计](docs/search-audit-2026-11-11.md) · [BibTeX](bib/cryptanalytic_extraction.bib) · [结构化目录](data/papers.json) · [阶段对比](docs/comparison_zh.md) · [原代码统一入口](code/README_zh-CN.md)
 
-**更新于 2026-12-11 · 70 篇独立文献 · 13 类。** 包含预印本、明确单列的相关理论、两篇综述及一篇课程报告。已广泛检索并核对来源，但不宣称覆盖所有模型窃取论文。
+**更新于 2026-12-12 · 70 篇独立文献 · 13 类。** 包含预印本、明确单列的相关理论、两篇综述及一篇课程报告。已广泛检索并核对来源，但不宣称覆盖所有模型窃取论文。
 
 ## 近期进展
 
 **来源状态：** ePrint 2026/1025 已于 9 月 19 日撤回，2026/2127 已于 10 月 1 日撤回；均作为历史记录保留。对比覆盖 70 条记录，分别记录阶段成本、预言机假设及实验范围。
+
+- **12 月 12 日检索：** 已收录的 [GPT-2 small 研究](https://arxiv.org/abs/2612.10948v1)补记 [IACR ePrint 2026/3243](https://eprint.iacr.org/2026/3243) 官方归档链接。同一篇，不增加计数，也不据此认定正文有修订。[来源核验](docs/search-audit-2026-12-12.md)。
 
 - **12 月 11 日检索：** 新增 [Pythia-14M 主干的原生 FP32 参数恢复](https://arxiv.org/abs/2612.13092v1)。六层预训练主干是近似恢复，依赖普通文本 API 不提供的连续向量接口；24 层结果来自合成模型。[范围与来源核验](docs/search-audit-2026-12-11.md)。
 
@@ -148,7 +150,7 @@ PDF 指纹仅指明实际核验的副本，包括保留的历史 PDF；核验别
 | 年份¹ | 论文与 PDF | 发表状态 | 预言机 / 架构 | 恢复目标与边界 | 代码² |
 |---|---|---|---|---|---|
 | 2026 | [Parameter Recovery of Parallel-Residual Transformers under Finite Precision: Attack on Pythia-14M](https://arxiv.org/abs/2612.13092v1) · [PDF](https://arxiv.org/pdf/2612.13092v1) | Preprint | Continuous post-embedding inputs and backbone outputs in native FP32 (main pretrained result)<br>Pretrained Pythia-14M (6 blocks); separate synthetic depth tests | 作者报告在原生 FP32 下近似恢复 Pythia-14M 的六层 Transformer 主干，既非逐参数精确复原，也非普通文本 API 提取。自然语言评测沿用原模型词嵌入、末端归一化和输出头；24 层为合成实验。 | 未检索到 |
-| 2026 | [Full-parameter Extraction of GPT-2](https://arxiv.org/abs/2612.10948v1) · [PDF](https://arxiv.org/pdf/2612.10948v1) | Preprint | Chosen post-embedding vectors and final-position float64 logits<br>GPT-2 small, 124M checkpoint, 12 blocks | 作者报告恢复 GPT-2 small 的 Transformer 和读出层的规范等价参数；生成文本仍使用原始词嵌入查找表。评测的 204,800 个位置预测一致；并非普通文本 API 的结果。 | 未检索到 |
+| 2026 | [Full-parameter Extraction of GPT-2](https://arxiv.org/abs/2612.10948v1) · [PDF](https://arxiv.org/pdf/2612.10948v1) · [别名 1](https://eprint.iacr.org/2026/3243) | Preprint | Chosen post-embedding vectors and final-position float64 logits<br>GPT-2 small, 124M checkpoint, 12 blocks | 作者报告恢复 GPT-2 small 的 Transformer 和读出层的规范等价参数；生成文本仍使用原始词嵌入查找表。评测的 204,800 个位置预测一致；并非普通文本 API 的结果。 | 未检索到 |
 | 2026 | [Partial Parameter Recovery from Gemma-Style Architectures via Black-Box Queries: Identifiability and Limits](https://arxiv.org/abs/2612.04026v1) · [PDF](https://arxiv.org/pdf/2612.04026v1) | Preprint | Discrete text tokens and full-vocabulary scores for the real checkpoint<br>Nine Gemma-style prototypes and one open-weight pretrained Gemma 3 270M checkpoint | 实测 Gemma 3 270M 的词表读出子空间；更深层结果来自缩小原型或更强的受控接口。不是整网参数恢复，BF16 下盲宽度推断并不稳定。 | 未检索到 |
 | 2026 | [Recovering LoRA Adapter Weights from Log-Probabilities](https://arxiv.org/abs/2612.00549v1) · [PDF](https://arxiv.org/pdf/2612.00549v1) | Preprint (arXiv v1) | Discrete token inputs and numerical next-token log-probabilities<br>Public base plus LoRA adapters; GPT-2 small and Llama-3.2-1B evaluated | 已知公开基座时恢复有效 LoRA 增量，不唯一确定分解因子，也不恢复整网；BF16 下参数误差明显增大。 | 未检索到 |
 | 2024 | [Logits of API-Protected LLMs Leak Proprietary Information](https://arxiv.org/abs/2403.09539) · [PDF](https://arxiv.org/pdf/2403.09539) | COLM 2024 | Logprobs / restricted API<br>LLM output subspace | softmax 瓶颈泄露隐藏维度及输出子空间信息，不是全网恢复。 | 未检索到 |
