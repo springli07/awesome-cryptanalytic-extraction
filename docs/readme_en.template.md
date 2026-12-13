@@ -41,6 +41,13 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 - **Beyond ReLU MLPs:** the catalog now covers [softmax attention](https://eprint.iacr.org/2026/1678), [multi-head query learning](https://arxiv.org/abs/2608.03294), [isolated GLU blocks](https://arxiv.org/abs/2608.06631), RNNs, GNNs, CNN pooling and smooth activations. Block-level recovery is not full-LLM extraction.
 - **Hard-label progress and limits:** [algebraic signatures](https://eprint.iacr.org/2026/1164) include max-pooling CNN experiments, while [cross-layer extraction and polynomiality analysis](https://eprint.iacr.org/2025/1868) expose important persistent/dead-neuron caveats. Signature recovery, sign recovery and end-to-end executable recovery remain different outcomes.
 
+## IACR records and abstracts verified; full text not reviewed
+
+These preprints are not included in the structured catalog or comparison count. Both were approved by ePrint on December 12, 2026. [Source audit](docs/search-audit-2026-12-13.md).
+
+- [End-to-End Cryptanalytic Extraction of Privacy-Preserving Neural Networks](https://eprint.iacr.org/2026/3275) — Jaeseung Baek (KAIST), Dongwon Lee and Yongsoo Song (Seoul National University). The abstract reports recovery experiments on fixed-point fully connected ReLU networks with probabilistic truncation under a full-logit MPC setting. It distinguishes exact weights in successful trials from residual bias errors; this is not a hard-label result.
+- [Cryptanalytic Extraction of Mixture-of-Experts Neural Networks](https://eprint.iacr.org/2026/3260) — Wen Zhang, Bingsheng Zhang and Kui Ren (Zhejiang University). The abstract reports parameter-recovery experiments on single- and multi-layer MoE networks trained on MNIST, under raw-logit and hard-label settings. It does not establish extraction of deployed MoE language models.
+
 ## Scope and Reading Guide
 
 The cryptanalytic analogy treats weights as hidden parameters and inputs as chosen queries. Differential, geometric or algebraic leakage can expose more than ordinary test-set imitation. It is an analogy, not an assertion that a network is a secure cipher.

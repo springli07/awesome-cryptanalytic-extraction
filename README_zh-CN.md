@@ -41,6 +41,13 @@
 - **超越 ReLU MLP：** 已纳入 [softmax 注意力](https://eprint.iacr.org/2026/1678)、[多头注意力查询学习](https://arxiv.org/abs/2608.03294)、[孤立 GLU 模块](https://arxiv.org/abs/2608.06631)、RNN、GNN、CNN 池化及光滑激活。模块级恢复不是完整 LLM 提取。
 - **仅标签的进展与限制：** [代数签名](https://eprint.iacr.org/2026/1164)已包含 max-pooling CNN 实验；[跨层提取与多项式性分析](https://eprint.iacr.org/2025/1868)指出持久及死亡神经元问题。签名、符号及端到端可执行模型恢复必须分别陈述。
 
+## 已核验 IACR 记录及摘要，尚未核对全文
+
+以下两篇预印本均于 2026 年 12 月 12 日在 ePrint 获准公开，暂不计入结构化目录和对比表。[来源核验](docs/search-audit-2026-12-13.md)。
+
+- [End-to-End Cryptanalytic Extraction of Privacy-Preserving Neural Networks](https://eprint.iacr.org/2026/3275)｜Jaeseung Baek（韩国科学技术院），Dongwon Lee、Yongsoo Song（首尔大学）。摘要报告了带概率截断的定点全连接 ReLU 网络在 MPC 设置下的恢复实验，接口返回完整 logits。成功试验中的权重精确恢复不等于偏置也精确；这不是硬标签结果。
+- [Cryptanalytic Extraction of Mixture-of-Experts Neural Networks](https://eprint.iacr.org/2026/3260)｜Wen Zhang、Bingsheng Zhang、Kui Ren（浙江大学）。摘要报告了 MNIST 上单层和多层混合专家网络的参数恢复实验，涉及原始 logits 与硬标签设置；这不等于已提取部署中的 MoE 大语言模型。
+
 ## 范围与阅读路径
 
 密码分析类比将权重视为隐藏参数、输入视为选择查询，通过差分、几何或代数泄漏获取结构信息，而不只是模仿自然测试集上的行为。这是研究类比，并不意味着神经网络就是安全密码。
