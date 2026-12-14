@@ -4,6 +4,12 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 
 [中文版](README_zh-CN.md)
 
+## Field-wide research timeline
+
+[![Cryptanalytic extraction milestones by track: MLP, CNN, RNN, GNN, Transformer and related directions](assets/research-timeline-en.svg)](assets/research-timeline-en.svg)
+
+Read across time and compare research tracks down the page. Open the diagram to zoom or use the [milestone source index](docs/research-timeline.md). The written record below is newest first.
+
 ## Where the research stands | 2026-12-14
 
 **The question is no longer just whether recovery is possible. It is what can be recovered, with which interface, and to what accuracy.** Three recent results mark different boundaries:
@@ -223,7 +229,7 @@ The cryptanalytic analogy treats weights as hidden parameters and inputs as chos
 
 ## Contributing and Maintenance
 
-For substantive research changes, refresh the top summary in both languages and prepend a timeline entry stating what the evidence adds, the interface, the recovery target, and the limits. Log archive aliases, evidence upgrades, and citation corrections with their original entry or source audit, not as new research breakthroughs. Name the specific advance in the commit subject; add evidence and limits in the body when useful.
+Reserve the bilingual timeline diagrams for representative milestones that change the evidence in a research track; update their source index together, not for routine catalog or link edits. For substantive research changes, refresh the top summary in both languages and prepend a timeline entry stating what the evidence adds, the interface, the recovery target, and the limits. Log archive aliases, evidence upgrades, and citation corrections with their original entry or source audit, not as new research breakthroughs. Name the specific advance in the commit subject; add evidence and limits in the body when useful.
 
 Edit [data/papers.json](data/papers.json), including official title/authors, source, venue/status, oracle, scope limits, code provenance and PDF version fingerprint. Edit the [English template](docs/readme_en.template.md) or [Chinese template](docs/readme_zh.template.md) for prose, then run:
 
