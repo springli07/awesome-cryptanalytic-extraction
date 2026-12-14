@@ -8,11 +8,13 @@
 
 [English](README.md) · [九月进展](docs/progress-2026-09.md) · [十月进展](docs/progress-2026-10.md) · [十一月进展](docs/progress-2026-11.md) · [检索审计](docs/search-audit-2026-11-11.md) · [BibTeX](bib/cryptanalytic_extraction.bib) · [结构化目录](data/papers.json) · [阶段对比](docs/comparison_zh.md) · [原代码统一入口](code/README_zh-CN.md)
 
-**更新于 2026-12-12 · 70 篇独立文献 · 13 类。** 包含预印本、明确单列的相关理论、两篇综述及一篇课程报告。已广泛检索并核对来源，但不宣称覆盖所有模型窃取论文。
+**更新于 2026-12-14 · 73 篇独立文献 · 13 类。** 包含预印本、明确单列的相关理论、两篇综述及一篇课程报告。已广泛检索并核对来源，但不宣称覆盖所有模型窃取论文。
 
 ## 近期进展
 
-**来源状态：** ePrint 2026/1025 已于 9 月 19 日撤回，2026/2127 已于 10 月 1 日撤回；均作为历史记录保留。对比覆盖 70 条记录，分别记录阶段成本、预言机假设及实验范围。
+**来源状态：** ePrint 2026/1025 已于 9 月 19 日撤回，2026/2127 已于 10 月 1 日撤回；均作为历史记录保留。对比覆盖 73 条记录，分别记录阶段成本、预言机假设及实验范围。
+
+- **12 月 14 日检索：** 新增 [tanh 循环网络的条件参数恢复](https://eprint.iacr.org/2026/3340)；此前仅列摘要的[定点 ReLU](https://eprint.iacr.org/2026/3275)与 [MNIST 混合专家网络](https://eprint.iacr.org/2026/3260)已核对有日期的全文快照，并转入正式目录。[范围与来源核验](docs/search-audit-2026-12-14.md)。
 
 - **12 月 12 日检索：** 已收录的 [GPT-2 small 研究](https://arxiv.org/abs/2612.10948v1)补记 [IACR ePrint 2026/3243](https://eprint.iacr.org/2026/3243) 官方归档链接。同一篇，不增加计数，也不据此认定正文有修订。[来源核验](docs/search-audit-2026-12-12.md)。
 
@@ -40,13 +42,6 @@
 - **数值可行性：** [有限精度误差分析](https://eprint.iacr.org/2026/1943)研究提取原语的数值误差；[输出舍入报告](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf)评价适应舍入后的攻击。二者均不能给出所有网络通用的安全精度阈值。
 - **超越 ReLU MLP：** 已纳入 [softmax 注意力](https://eprint.iacr.org/2026/1678)、[多头注意力查询学习](https://arxiv.org/abs/2608.03294)、[孤立 GLU 模块](https://arxiv.org/abs/2608.06631)、RNN、GNN、CNN 池化及光滑激活。模块级恢复不是完整 LLM 提取。
 - **仅标签的进展与限制：** [代数签名](https://eprint.iacr.org/2026/1164)已包含 max-pooling CNN 实验；[跨层提取与多项式性分析](https://eprint.iacr.org/2025/1868)指出持久及死亡神经元问题。签名、符号及端到端可执行模型恢复必须分别陈述。
-
-## 已核验 IACR 记录及摘要，尚未核对全文
-
-以下两篇预印本均于 2026 年 12 月 12 日在 ePrint 获准公开，暂不计入结构化目录和对比表。[来源核验](docs/search-audit-2026-12-13.md)。
-
-- [End-to-End Cryptanalytic Extraction of Privacy-Preserving Neural Networks](https://eprint.iacr.org/2026/3275)｜Jaeseung Baek（韩国科学技术院），Dongwon Lee、Yongsoo Song（首尔大学）。摘要报告了带概率截断的定点全连接 ReLU 网络在 MPC 设置下的恢复实验，接口返回完整 logits。成功试验中的权重精确恢复不等于偏置也精确；这不是硬标签结果。
-- [Cryptanalytic Extraction of Mixture-of-Experts Neural Networks](https://eprint.iacr.org/2026/3260)｜Wen Zhang、Bingsheng Zhang、Kui Ren（浙江大学）。摘要报告了 MNIST 上单层和多层混合专家网络的参数恢复实验，涉及原始 logits 与硬标签设置；这不等于已提取部署中的 MoE 大语言模型。
 
 ## 范围与阅读路径
 
@@ -121,10 +116,11 @@ PDF 指纹仅指明实际核验的副本，包括保留的历史 PDF；核验别
 | 2026 | [Cryptanalytic Extraction of Convolutional Neural Networks](https://eprint.iacr.org/2026/139) · [PDF](https://eprint.iacr.org/2026/139.pdf) | ACISP 2026 | Top-1 label only<br>Average-pooling CNN | 利用卷积结构恢复卷积核。 | [已过期；410](https://anonymous.4open.science/r/cnn-extraction-93C4) |
 | 2026 | [Extracting CNNs in the Unknown-Architecture and Feedback-Agnostic Setting](https://arxiv.org/abs/2609.27427) · [PDF](https://arxiv.org/pdf/2609.27427v1) · [别名 1](https://eprint.iacr.org/2026/2161) | Preprint | Raw outputs / top-1 labels; architecture unknown<br>Max-/average-pooling CNN | 由已恢复向量的空间几何推断卷积/池化结构，继承上游参数恢复假设。两卷积端到端及三卷积逐层结果不等于任意 CNN 的硬标签全网恢复。 | 未检索到 |
 
-### 激活函数扩展 (6)
+### 激活函数扩展 (7)
 
 | 年份¹ | 论文与 PDF | 发表状态 | 预言机 / 架构 | 恢复目标与边界 | 代码² |
 |---|---|---|---|---|---|
+| 2026 | [Cryptanalytic Extraction of Mixture-of-Experts Neural Networks](https://eprint.iacr.org/2026/3260) · [PDF](https://opencryptology.org/2026/3260/versions/20261212T160909Z.pdf) | Preprint | Full logits or hard labels in separate experimental configurations<br>One to three MoE layers trained on MNIST | 表 1 报告了 MNIST 混合专家网络的数值参数恢复：硬标签实验至多两层，logits 实验至多三层。误差非零，部分参数未恢复；不能据此推断可提取已部署的 MoE 大语言模型。 | 已宣告；URL 为占位符 |
 | 2026 | [A Unified Framework for Hard-Label Cryptanalytic Extraction of Piecewise-Linear Neural Networks](https://eprint.iacr.org/2026/3206) · [PDF](https://opencryptology.org/2026/3206.pdf) | Preprint | Hard labels only in black-box runs; separate white-box control<br>Known-architecture PWL fully connected networks and two max-pooling CNNs | 作者报告 22 组硬标签实验均恢复隐层权重与偏置，且每组 10 万个测试标签一致；输出层参数不纳入这些误差统计。另有一组 50 段激活实验使用白盒辅助。 | 匿名附件 |
 | 2026 | [End-to-End Hard-Label Cryptanalytic Extraction of GeLU Networks and Others](https://eprint.iacr.org/2026/3167) · [PDF](https://opencryptology.org/2026/3167.pdf) | Preprint | Hard labels only<br>MNIST GELU FCN with four hidden layers | 作者在一个小型四隐层 GELU 分类器上报告端到端恢复，5,000 个测试标签一致；输出层存在等价自由度，参数仍有数值误差。 | 未检索到 |
 | 2026 | [Cryptanalytic Extraction of Deep Neural Networks with Non-Linear Activations](https://eprint.iacr.org/2026/253) · [PDF](https://eprint.iacr.org/2026/253.pdf) | CRYPTO 2026 | Raw outputs<br>Smooth/non-linear activations | 高阶及近线性几何支持所研究非线性激活的恢复，不代表任意光滑函数。 | [官方](https://github.com/mstealercryptocrypto-ops/mod_stealer26) |
@@ -132,11 +128,12 @@ PDF 指纹仅指明实际核验的副本，包括保留的历史 PDF；核验别
 | 2026 | [Breaking Slope and Structure Restrictions: Broadening Hard-Label Cryptanalytic Extraction of PReLU Neural Networks](https://eprint.iacr.org/2026/1066) · [PDF](https://eprint.iacr.org/2026/1066.pdf) | Preprint | Top-1 label only<br>PReLU | 放宽仅标签提取中的斜率及结构限制。 | 未检索到 |
 | 2025 | [Delving into Cryptanalytic Extraction of PReLU Neural Networks](https://eprint.iacr.org/2025/1970) · [PDF](https://eprint.iacr.org/2025/1970.pdf) · [别名 1](https://arxiv.org/abs/2509.16620) | ASIACRYPT 2025 | Raw outputs / top-m probabilities<br>PReLU | 在给定条件下恢复 PReLU 参数，不是仅标签结果。 | [官方](https://github.com/AI-Lab-Y/Extracting_PReLU_NN) |
 
-### RNN 与 GNN (2)
+### RNN 与 GNN (3)
 
 | 年份¹ | 论文与 PDF | 发表状态 | 预言机 / 架构 | 恢复目标与边界 | 代码² |
 |---|---|---|---|---|---|
 | 2026 | [Polynomial-Time Cryptanalytic Extraction of Graph Neural Networks in the Hard-Label Setting](https://eprint.iacr.org/2026/719) · [PDF](https://eprint.iacr.org/2026/719.pdf) | Preprint | Top-1 label only<br>Message-passing GNN | 在文中模型下利用图与消息传递结构开展提取。 | [官方](https://github.com/springli07/GNN_MP_CEA) |
+| 2026 | [Conditional Parameter Recovery of tanh Recurrent Networks from Fixed-Length Scalar Queries](https://eprint.iacr.org/2026/3340) · [PDF](https://opencryptology.org/2026/3340/versions/20261213T170536Z.pdf) | Preprint | Final scalar output of freely chosen fixed-length sequences<br>Known tanh RNN architectures; exact-arithmetic theory and separate numerical experiments | 精确算术结论假定架构已知，且部分参数预先精确给定。40 个小型合成双层网络另做了八个参数均未知的数值拟合，参数和留出输出误差均非零，不是无条件精确恢复。 | 未检索到 |
 | 2026 | [Beyond Feedforward Networks: Cryptanalytic Extraction of RNNs](https://eprint.iacr.org/2026/168) · [PDF](https://eprint.iacr.org/2026/168.pdf) | Preprint | Raw outputs / top-1 labels<br>RNN | 利用循环结构；长展开序列共享权重，不能等同于独立深层。 | 未检索到 |
 
 ### 注意力与 GLU 模块 (8)
@@ -163,11 +160,12 @@ PDF 指纹仅指明实际核验的副本，包括保留的历史 PDF；核验别
 | 2024 | [Logits of API-Protected LLMs Leak Proprietary Information](https://arxiv.org/abs/2403.09539) · [PDF](https://arxiv.org/pdf/2403.09539) | COLM 2024 | Logprobs / restricted API<br>LLM output subspace | softmax 瓶颈泄露隐藏维度及输出子空间信息，不是全网恢复。 | 未检索到 |
 | 2024 | [Stealing Part of a Production Language Model](https://arxiv.org/abs/2403.06634) · [PDF](https://arxiv.org/pdf/2403.06634) | ICML 2024 | Restricted logprobs / logit-bias API<br>LLM output projection | 恢复带对称性的部分输出投影，不是全部权重；公开代码为补充材料。 | [官方补充代码](https://github.com/dpaleka/stealing-part-lm-supplementary) |
 
-### PPML 与更强侧信道预言机 (6)
+### PPML 与更强侧信道预言机 (7)
 
 | 年份¹ | 论文与 PDF | 发表状态 | 预言机 / 架构 | 恢复目标与边界 | 代码² |
 |---|---|---|---|---|---|
 | 2026 | [Cryptanalytic Extraction of Neural Networks for Privacy-Preserving Machine Learning](https://eprint.iacr.org/2026/848) · [PDF](https://eprint.iacr.org/2026/848.pdf) | Preprint | Finite-ring/fixed-point inference; variants include top-1 + probability<br>PPML neural inference | 9 月 17 日修订：多点投影聚合支持扩张网络，并优化符号探测方向；文中基准的符号恢复查询较 Neuron Wiggle 减少 30%-74%，不是通用降幅或加密破解。 | [匿名附件](https://anonymous.4open.science/r/PPML_Model_Extraction_Attack) |
+| 2026 | [End-to-End Cryptanalytic Extraction of Privacy-Preserving Neural Networks](https://eprint.iacr.org/2026/3275) · [PDF](https://opencryptology.org/2026/3275/versions/20261212T155259Z.pdf) | Preprint | Full logits from a signed-integer plaintext emulation of fixed-point inference<br>Two-hidden-layer fully connected ReLU models on Digits and MNIST | 作者报告 Digits 47/50 次、MNIST 58/60 次试验实现各层整数权重精确恢复，偏置仍有误差。表 1 的准确率是量化目标模型的准确率。实验在明文中模拟定点运算，并非实际多方计算部署或硬标签接口。 | 未检索到 |
 | 2026 | [Extraction meets Distillation - cryptanalytic techniques to recover parameters from a Deep Neural Network](https://arxiv.org/abs/2610.33671) · [PDF](https://arxiv.org/pdf/2610.33671v1) · [别名 1](https://eprint.iacr.org/2026/2628) | Preprint | Labels plus privileged logits/gradients, hidden activations and victim parameters in evaluated pipeline<br>Known-architecture fully connected ReLU / Leaky ReLU networks | 将有内部信息辅助的部分方向恢复与标签学习重建组合；仍使用真实前缀、缩放/验收及符号游走信息。得到完整分类器和较高采样一致率不证明仅标签端到端或精确参数提取。 | [官方](https://github.com/biprakode/Hard_Label_Work) |
 | 2025 | [Activation Functions Considered Harmful: Recovering Neural Network Weights through Controlled Channels](https://arxiv.org/abs/2503.19142) · [PDF](https://arxiv.org/pdf/2503.19142) | Preprint | SGX controlled channels<br>DNN activation implementation | 激活访存泄漏支持权重恢复，第一层及后续层恢复程度不同。 | [官方](https://github.com/heavyimage/afch_paper) |
 | 2024 | [A Divide-and-Conquer Strategy for Hard-Label Extraction of Deep Neural Networks via Side-Channel Attacks](https://eprint.iacr.org/2024/1870) · [PDF](https://eprint.iacr.org/2024/1870.pdf) · [别名 1](https://arxiv.org/abs/2411.10174) | TCHES 2026; revised title | Top-1 labels + side channel<br>Deep NN / non-FC components | 利用物理泄漏分治，能力强于纯黑盒仅标签访问。 | [官方](https://github.com/bcoqueret/Side_channel_cryptanalytic_extraction_of_DNN) |

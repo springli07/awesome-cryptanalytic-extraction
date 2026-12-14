@@ -14,6 +14,8 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 
 **Source status:** ePrint 2026/1025 was withdrawn on September 19 and ePrint 2026/2127 on October 1. Both are retained as historical records. The comparison covers all {{COUNT}} records and separates stage costs, oracle assumptions and experimental scope.
 
+- **December 14 monitoring:** added [conditional tanh RNN parameter recovery](https://eprint.iacr.org/2026/3340) and promoted the existing [fixed-point ReLU](https://eprint.iacr.org/2026/3275) and [MNIST MoE](https://eprint.iacr.org/2026/3260) listings after checking dated manuscript copies. [Scope and source audit](docs/search-audit-2026-12-14.md).
+
 - **December 12 monitoring:** added [IACR ePrint 2026/3243](https://eprint.iacr.org/2026/3243) as an archive alias for the existing [GPT-2 small study](https://arxiv.org/abs/2612.10948v1). One work, not a second paper or a verified revision. [Source audit](docs/search-audit-2026-12-12.md).
 
 - **December 11 monitoring:** added [Pythia-14M backbone recovery under native FP32](https://arxiv.org/abs/2612.13092v1). The experiment uses a privileged continuous-vector interface and reports approximate backbone recovery, not full-model extraction through a text API. [Scope and source audit](docs/search-audit-2026-12-11.md).
@@ -40,13 +42,6 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 - **Numerical feasibility:** [Finite-Precision Error Analysis](https://eprint.iacr.org/2026/1943) studies numerical error in cryptanalytic primitives. [Output Rounding](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) evaluates an adapted attack on rounded outputs. Neither supports a universal precision threshold for all networks.
 - **Beyond ReLU MLPs:** the catalog now covers [softmax attention](https://eprint.iacr.org/2026/1678), [multi-head query learning](https://arxiv.org/abs/2608.03294), [isolated GLU blocks](https://arxiv.org/abs/2608.06631), RNNs, GNNs, CNN pooling and smooth activations. Block-level recovery is not full-LLM extraction.
 - **Hard-label progress and limits:** [algebraic signatures](https://eprint.iacr.org/2026/1164) include max-pooling CNN experiments, while [cross-layer extraction and polynomiality analysis](https://eprint.iacr.org/2025/1868) expose important persistent/dead-neuron caveats. Signature recovery, sign recovery and end-to-end executable recovery remain different outcomes.
-
-## IACR records and abstracts verified; full text not reviewed
-
-These preprints are not included in the structured catalog or comparison count. Both were approved by ePrint on December 12, 2026. [Source audit](docs/search-audit-2026-12-13.md).
-
-- [End-to-End Cryptanalytic Extraction of Privacy-Preserving Neural Networks](https://eprint.iacr.org/2026/3275) — Jaeseung Baek (KAIST), Dongwon Lee and Yongsoo Song (Seoul National University). The abstract reports recovery experiments on fixed-point fully connected ReLU networks with probabilistic truncation under a full-logit MPC setting. It distinguishes exact weights in successful trials from residual bias errors; this is not a hard-label result.
-- [Cryptanalytic Extraction of Mixture-of-Experts Neural Networks](https://eprint.iacr.org/2026/3260) — Wen Zhang, Bingsheng Zhang and Kui Ren (Zhejiang University). The abstract reports parameter-recovery experiments on single- and multi-layer MoE networks trained on MNIST, under raw-logit and hard-label settings. It does not establish extraction of deployed MoE language models.
 
 ## Scope and Reading Guide
 

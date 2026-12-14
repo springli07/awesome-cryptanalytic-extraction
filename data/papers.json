@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "scope": "Core cryptanalytic extraction plus explicitly separated related work, surveys and one course report",
   "categories": [
     {
@@ -2793,6 +2793,124 @@
         "note": "Verified exact arXiv v1 manuscript."
       },
       "arxiv_id": "2612.13092"
+    },
+    {
+      "id": "eprint-2026-3340",
+      "title": "Conditional Parameter Recovery of tanh Recurrent Networks from Fixed-Length Scalar Queries",
+      "authors": [
+        "Zhao, Cheng-Hong",
+        "Chen, Zirui",
+        "Dong, Xiaoyang"
+      ],
+      "affiliations": [
+        "Tsinghua University"
+      ],
+      "year": 2026,
+      "category": "recurrent",
+      "venue_status": "Preprint",
+      "oracle": "Final scalar output of freely chosen fixed-length sequences",
+      "architecture": "Known tanh RNN architectures; exact-arithmetic theory and separate numerical experiments",
+      "summary_en": "The exact-arithmetic results assume known architecture and some exact parameters supplied in advance. Separate numerical fitting with all eight parameters unknown on 40 small synthetic two-layer targets reports nonzero aligned parameter and held-out output errors; it is not unconditional exact recovery.",
+      "summary_zh": "精确算术结论假定架构已知，且部分参数预先精确给定。40 个小型合成双层网络另做了八个参数均未知的数值拟合，参数和留出输出误差均非零，不是无条件精确恢复。",
+      "url": "https://eprint.iacr.org/2026/3340",
+      "pdf_url": "https://opencryptology.org/2026/3340/versions/20261213T170536Z.pdf",
+      "aliases": [],
+      "code": {
+        "status": "not_found",
+        "checked": "2026-12-14",
+        "evidence": "https://eprint.iacr.org/2026/3340",
+        "note": "No public implementation link identified in the reviewed manuscript. No artifacts accessed, indexed, executed or reproduced."
+      },
+      "checked": "2026-12-14",
+      "archive_date": "2026/12/12",
+      "version_history": "IACR: 2026-12-12 received; 2026-12-13 approved",
+      "pdf": {
+        "filename": "2026-eprint-2026-3340.pdf",
+        "pages": 45,
+        "bytes": 740918,
+        "sha256": "bffbe48a86e0cb686cf8ad573a1670fdc31fdcb08051b414ee33c21fa9090a96",
+        "note": "Verified the dated Open Cryptology mirror PDF. Canonical IACR PDF returned HTTP 403; byte identity with IACR was not established."
+      },
+      "eprint_id": "2026/3340"
+    },
+    {
+      "id": "eprint-2026-3275",
+      "title": "End-to-End Cryptanalytic Extraction of Privacy-Preserving Neural Networks",
+      "authors": [
+        "Baek, Jaeseung",
+        "Lee, Dongwon",
+        "Song, Yongsoo"
+      ],
+      "affiliations": [
+        "KAIST",
+        "Seoul National University"
+      ],
+      "year": 2026,
+      "category": "systems",
+      "venue_status": "Preprint",
+      "oracle": "Full logits from a signed-integer plaintext emulation of fixed-point inference",
+      "architecture": "Two-hidden-layer fully connected ReLU models on Digits and MNIST",
+      "summary_en": "The authors report exact integer weights throughout in 47/50 Digits and 58/60 MNIST trials, with residual bias errors. Table 1 accuracy describes the quantized targets. The experiments emulate fixed-point arithmetic in plaintext, not a live MPC system or hard-label interface.",
+      "summary_zh": "作者报告 Digits 47/50 次、MNIST 58/60 次试验实现各层整数权重精确恢复，偏置仍有误差。表 1 的准确率是量化目标模型的准确率。实验在明文中模拟定点运算，并非实际多方计算部署或硬标签接口。",
+      "url": "https://eprint.iacr.org/2026/3275",
+      "pdf_url": "https://opencryptology.org/2026/3275/versions/20261212T155259Z.pdf",
+      "aliases": [],
+      "code": {
+        "status": "not_found",
+        "checked": "2026-12-14",
+        "evidence": "https://eprint.iacr.org/2026/3275",
+        "note": "No public implementation link identified in the reviewed manuscript. No artifacts accessed, indexed, executed or reproduced."
+      },
+      "checked": "2026-12-14",
+      "archive_date": "2026/12/09",
+      "version_history": "IACR: 2026-12-09 received; 2026-12-12 approved",
+      "pdf": {
+        "filename": "2026-eprint-2026-3275.pdf",
+        "pages": 28,
+        "bytes": 561630,
+        "sha256": "3e656131e8186e4ec7c0565eccb233153fd1ac513bac0880ca3ed865b1b21e0e",
+        "note": "Verified the dated Open Cryptology mirror PDF. Canonical IACR PDF returned HTTP 403; byte identity with IACR was not established."
+      },
+      "eprint_id": "2026/3275"
+    },
+    {
+      "id": "eprint-2026-3260",
+      "title": "Cryptanalytic Extraction of Mixture-of-Experts Neural Networks",
+      "authors": [
+        "Zhang, Wen",
+        "Zhang, Bingsheng",
+        "Ren, Kui"
+      ],
+      "affiliations": [
+        "Zhejiang University"
+      ],
+      "year": 2026,
+      "category": "activation",
+      "venue_status": "Preprint",
+      "oracle": "Full logits or hard labels in separate experimental configurations",
+      "architecture": "One to three MoE layers trained on MNIST",
+      "summary_en": "Table 1 reports numerical parameter recovery on MNIST MoE networks with up to two layers in the hard-label experiments and three with logits. Error magnitudes are nonzero, and some parameters are not recovered; this does not establish extraction of deployed MoE language models.",
+      "summary_zh": "表 1 报告了 MNIST 混合专家网络的数值参数恢复：硬标签实验至多两层，logits 实验至多三层。误差非零，部分参数未恢复；不能据此推断可提取已部署的 MoE 大语言模型。",
+      "url": "https://eprint.iacr.org/2026/3260",
+      "pdf_url": "https://opencryptology.org/2026/3260/versions/20261212T160909Z.pdf",
+      "aliases": [],
+      "code": {
+        "status": "announced",
+        "checked": "2026-12-14",
+        "evidence": "https://eprint.iacr.org/2026/3260",
+        "note": "The manuscript gives only a placeholder for its code link. No artifacts accessed, indexed, executed or reproduced."
+      },
+      "checked": "2026-12-14",
+      "archive_date": "2026/12/08",
+      "version_history": "IACR: 2026-12-08 received; 2026-12-12 approved",
+      "pdf": {
+        "filename": "2026-eprint-2026-3260.pdf",
+        "pages": 43,
+        "bytes": 833466,
+        "sha256": "2a0f65cf31109daf958bed82ec43743647c6d4ef977b4225c97ac2265abe434f",
+        "note": "Verified the dated Open Cryptology mirror PDF. Canonical IACR PDF returned HTTP 403; byte identity with IACR was not established."
+      },
+      "eprint_id": "2026/3260"
     }
   ]
 }

@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-11",
-  "scope": "All 70 distinct catalog papers. Prior source checks are retained; no upstream code, weights or artifacts were collected for the December 11 addition.",
+  "checked": "2026-12-14",
+  "scope": "All 73 distinct catalog papers. Prior source checks retained; no upstream code, weights or artifacts were collected for the December 14 changes.",
   "summary": {
-    "papers": 70,
+    "papers": 73,
     "unique_github_repositories": 27,
     "accessible_github_repositories": 24,
     "status_counts": {
       "author_linked_implementation": 17,
-      "not_found": 31,
+      "not_found": 33,
       "publisher_supplement_access_unverified": 1,
       "verification_artifact": 1,
       "supplementary_implementation": 2,
       "unavailable_404": 3,
-      "announced": 2,
+      "announced": 3,
       "anonymous_attachment_access_unverified": 7,
       "simulation_artifact": 1,
       "mentioned": 1,
@@ -1509,6 +1509,63 @@
           "locator": "Reviewed manuscript and archive record",
           "code_link_locations": [],
           "note": "No public implementation link identified in the reviewed manuscript; artifacts were not accessed, indexed, or executed."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3340",
+      "title": "Conditional Parameter Recovery of tanh Recurrent Networks from Fixed-Length Scalar Queries",
+      "paper_url": "https://eprint.iacr.org/2026/3340",
+      "status": "not_found",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-14",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://eprint.iacr.org/2026/3340",
+          "pdf_sha256": "bffbe48a86e0cb686cf8ad573a1670fdc31fdcb08051b414ee33c21fa9090a96",
+          "locator": "Reviewed dated manuscript and archive record",
+          "code_link_locations": [],
+          "note": "No public implementation link identified in the reviewed manuscript. No artifacts accessed, indexed, executed or reproduced."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3275",
+      "title": "End-to-End Cryptanalytic Extraction of Privacy-Preserving Neural Networks",
+      "paper_url": "https://eprint.iacr.org/2026/3275",
+      "status": "not_found",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-14",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://eprint.iacr.org/2026/3275",
+          "pdf_sha256": "3e656131e8186e4ec7c0565eccb233153fd1ac513bac0880ca3ed865b1b21e0e",
+          "locator": "Reviewed dated manuscript and archive record",
+          "code_link_locations": [],
+          "note": "No public implementation link identified in the reviewed manuscript. No artifacts accessed, indexed, executed or reproduced."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3260",
+      "title": "Cryptanalytic Extraction of Mixture-of-Experts Neural Networks",
+      "paper_url": "https://eprint.iacr.org/2026/3260",
+      "status": "announced",
+      "source_url": null,
+      "repository_id": null,
+      "checked": "2026-12-14",
+      "provenance": [
+        {
+          "kind": "reviewed_paper_text",
+          "url": "https://eprint.iacr.org/2026/3260",
+          "pdf_sha256": "2a0f65cf31109daf958bed82ec43743647c6d4ef977b4225c97ac2265abe434f",
+          "locator": "Reviewed dated manuscript and archive record",
+          "code_link_locations": [],
+          "note": "The manuscript gives only a placeholder for its code link. No artifacts accessed, indexed, executed or reproduced."
         }
       ]
     }

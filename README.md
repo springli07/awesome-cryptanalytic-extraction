@@ -8,11 +8,13 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 
 [中文版](README_zh-CN.md) · [September progress](docs/progress-2026-09.md) · [October progress](docs/progress-2026-10.md) · [November progress](docs/progress-2026-11.md) · [Search audit](docs/search-audit-2026-11-11.md) · [BibTeX](bib/cryptanalytic_extraction.bib) · [Machine-readable catalog](data/papers.json) · [Stage comparisons](docs/comparison_en.md) · [Original code collection](code/README.md)
 
-**Updated 2026-12-12 · 70 unique works · 13 categories.** Includes preprints, selected adjacent theory, two surveys, and one explicitly labeled course report. This is a broad, source-checked collection, not a claim of exhaustive coverage of all model stealing.
+**Updated 2026-12-14 · 73 unique works · 13 categories.** Includes preprints, selected adjacent theory, two surveys, and one explicitly labeled course report. This is a broad, source-checked collection, not a claim of exhaustive coverage of all model stealing.
 
 ## Recent Developments
 
-**Source status:** ePrint 2026/1025 was withdrawn on September 19 and ePrint 2026/2127 on October 1. Both are retained as historical records. The comparison covers all 70 records and separates stage costs, oracle assumptions and experimental scope.
+**Source status:** ePrint 2026/1025 was withdrawn on September 19 and ePrint 2026/2127 on October 1. Both are retained as historical records. The comparison covers all 73 records and separates stage costs, oracle assumptions and experimental scope.
+
+- **December 14 monitoring:** added [conditional tanh RNN parameter recovery](https://eprint.iacr.org/2026/3340) and promoted the existing [fixed-point ReLU](https://eprint.iacr.org/2026/3275) and [MNIST MoE](https://eprint.iacr.org/2026/3260) listings after checking dated manuscript copies. [Scope and source audit](docs/search-audit-2026-12-14.md).
 
 - **December 12 monitoring:** added [IACR ePrint 2026/3243](https://eprint.iacr.org/2026/3243) as an archive alias for the existing [GPT-2 small study](https://arxiv.org/abs/2612.10948v1). One work, not a second paper or a verified revision. [Source audit](docs/search-audit-2026-12-12.md).
 
@@ -40,13 +42,6 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 - **Numerical feasibility:** [Finite-Precision Error Analysis](https://eprint.iacr.org/2026/1943) studies numerical error in cryptanalytic primitives. [Output Rounding](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) evaluates an adapted attack on rounded outputs. Neither supports a universal precision threshold for all networks.
 - **Beyond ReLU MLPs:** the catalog now covers [softmax attention](https://eprint.iacr.org/2026/1678), [multi-head query learning](https://arxiv.org/abs/2608.03294), [isolated GLU blocks](https://arxiv.org/abs/2608.06631), RNNs, GNNs, CNN pooling and smooth activations. Block-level recovery is not full-LLM extraction.
 - **Hard-label progress and limits:** [algebraic signatures](https://eprint.iacr.org/2026/1164) include max-pooling CNN experiments, while [cross-layer extraction and polynomiality analysis](https://eprint.iacr.org/2025/1868) expose important persistent/dead-neuron caveats. Signature recovery, sign recovery and end-to-end executable recovery remain different outcomes.
-
-## IACR records and abstracts verified; full text not reviewed
-
-These preprints are not included in the structured catalog or comparison count. Both were approved by ePrint on December 12, 2026. [Source audit](docs/search-audit-2026-12-13.md).
-
-- [End-to-End Cryptanalytic Extraction of Privacy-Preserving Neural Networks](https://eprint.iacr.org/2026/3275) — Jaeseung Baek (KAIST), Dongwon Lee and Yongsoo Song (Seoul National University). The abstract reports recovery experiments on fixed-point fully connected ReLU networks with probabilistic truncation under a full-logit MPC setting. It distinguishes exact weights in successful trials from residual bias errors; this is not a hard-label result.
-- [Cryptanalytic Extraction of Mixture-of-Experts Neural Networks](https://eprint.iacr.org/2026/3260) — Wen Zhang, Bingsheng Zhang and Kui Ren (Zhejiang University). The abstract reports parameter-recovery experiments on single- and multi-layer MoE networks trained on MNIST, under raw-logit and hard-label settings. It does not establish extraction of deployed MoE language models.
 
 ## Scope and Reading Guide
 
@@ -119,10 +114,11 @@ The cryptanalytic analogy treats weights as hidden parameters and inputs as chos
 | 2026 | [Cryptanalytic Extraction of Convolutional Neural Networks](https://eprint.iacr.org/2026/139) · [PDF](https://eprint.iacr.org/2026/139.pdf) | ACISP 2026 | Top-1 label only<br>Average-pooling CNN | Uses convolutional structure for kernel recovery. | [Expired; 410](https://anonymous.4open.science/r/cnn-extraction-93C4) |
 | 2026 | [Extracting CNNs in the Unknown-Architecture and Feedback-Agnostic Setting](https://arxiv.org/abs/2609.27427) · [PDF](https://arxiv.org/pdf/2609.27427v1) · [Alias 1](https://eprint.iacr.org/2026/2161) | Preprint | Raw outputs / top-1 labels; architecture unknown<br>Max-/average-pooling CNN | Spatial geometry of recovered vectors reveals convolution/pooling structure; inherits upstream parameter-recovery assumptions. Two-convolution end-to-end and three-convolution layer-wise results do not establish arbitrary CNN hard-label recovery. | Not located |
 
-### Activation Extensions (6)
+### Activation Extensions (7)
 
 | Year¹ | Paper and PDF | Venue / status | Oracle / architecture | Recovery target and limits | Code² |
 |---|---|---|---|---|---|
+| 2026 | [Cryptanalytic Extraction of Mixture-of-Experts Neural Networks](https://eprint.iacr.org/2026/3260) · [PDF](https://opencryptology.org/2026/3260/versions/20261212T160909Z.pdf) | Preprint | Full logits or hard labels in separate experimental configurations<br>One to three MoE layers trained on MNIST | Table 1 reports numerical parameter recovery on MNIST MoE networks with up to two layers in the hard-label experiments and three with logits. Error magnitudes are nonzero, and some parameters are not recovered; this does not establish extraction of deployed MoE language models. | Announced; placeholder URL |
 | 2026 | [A Unified Framework for Hard-Label Cryptanalytic Extraction of Piecewise-Linear Neural Networks](https://eprint.iacr.org/2026/3206) · [PDF](https://opencryptology.org/2026/3206.pdf) | Preprint | Hard labels only in black-box runs; separate white-box control<br>Known-architecture PWL fully connected networks and two max-pooling CNNs | The authors report hidden-weight and bias recovery in 22 hard-label runs with 100,000/100,000 sampled label matches per run; output parameters are excluded from those error counts. A separate 50-piece experiment uses white-box assistance. | Anonymous attachment |
 | 2026 | [End-to-End Hard-Label Cryptanalytic Extraction of GeLU Networks and Others](https://eprint.iacr.org/2026/3167) · [PDF](https://opencryptology.org/2026/3167.pdf) | Preprint | Hard labels only<br>MNIST GELU FCN with four hidden layers | Authors report end-to-end recovery on one small GELU classifier; 5,000/5,000 sampled labels agree. Output-layer equivalence and numerical error remain. | Not located |
 | 2026 | [Cryptanalytic Extraction of Deep Neural Networks with Non-Linear Activations](https://eprint.iacr.org/2026/253) · [PDF](https://eprint.iacr.org/2026/253.pdf) | CRYPTO 2026 | Raw outputs<br>Smooth/non-linear activations | Higher-order/near-linear geometry enables recovery for studied non-linear activations; not every smooth function. | [Official](https://github.com/mstealercryptocrypto-ops/mod_stealer26) |
@@ -130,11 +126,12 @@ The cryptanalytic analogy treats weights as hidden parameters and inputs as chos
 | 2026 | [Breaking Slope and Structure Restrictions: Broadening Hard-Label Cryptanalytic Extraction of PReLU Neural Networks](https://eprint.iacr.org/2026/1066) · [PDF](https://eprint.iacr.org/2026/1066.pdf) | Preprint | Top-1 label only<br>PReLU | Broadens allowable slopes and architectures for hard-label extraction. | Not located |
 | 2025 | [Delving into Cryptanalytic Extraction of PReLU Neural Networks](https://eprint.iacr.org/2025/1970) · [PDF](https://eprint.iacr.org/2025/1970.pdf) · [Alias 1](https://arxiv.org/abs/2509.16620) | ASIACRYPT 2025 | Raw outputs / top-m probabilities<br>PReLU | Recovers PReLU parameters under stated conditions; not a label-only result. | [Official](https://github.com/AI-Lab-Y/Extracting_PReLU_NN) |
 
-### RNN and GNN (2)
+### RNN and GNN (3)
 
 | Year¹ | Paper and PDF | Venue / status | Oracle / architecture | Recovery target and limits | Code² |
 |---|---|---|---|---|---|
 | 2026 | [Polynomial-Time Cryptanalytic Extraction of Graph Neural Networks in the Hard-Label Setting](https://eprint.iacr.org/2026/719) · [PDF](https://eprint.iacr.org/2026/719.pdf) | Preprint | Top-1 label only<br>Message-passing GNN | Graph/message-passing structure supports extraction under the stated model. | [Official](https://github.com/springli07/GNN_MP_CEA) |
+| 2026 | [Conditional Parameter Recovery of tanh Recurrent Networks from Fixed-Length Scalar Queries](https://eprint.iacr.org/2026/3340) · [PDF](https://opencryptology.org/2026/3340/versions/20261213T170536Z.pdf) | Preprint | Final scalar output of freely chosen fixed-length sequences<br>Known tanh RNN architectures; exact-arithmetic theory and separate numerical experiments | The exact-arithmetic results assume known architecture and some exact parameters supplied in advance. Separate numerical fitting with all eight parameters unknown on 40 small synthetic two-layer targets reports nonzero aligned parameter and held-out output errors; it is not unconditional exact recovery. | Not located |
 | 2026 | [Beyond Feedforward Networks: Cryptanalytic Extraction of RNNs](https://eprint.iacr.org/2026/168) · [PDF](https://eprint.iacr.org/2026/168.pdf) | Preprint | Raw outputs / top-1 labels<br>RNN | Exploits recurrence; long unrollings share weights and are not independent deep layers. | Not located |
 
 ### Attention and GLU Blocks (8)
@@ -161,11 +158,12 @@ The cryptanalytic analogy treats weights as hidden parameters and inputs as chos
 | 2024 | [Logits of API-Protected LLMs Leak Proprietary Information](https://arxiv.org/abs/2403.09539) · [PDF](https://arxiv.org/pdf/2403.09539) | COLM 2024 | Logprobs / restricted API<br>LLM output subspace | Softmax bottleneck reveals hidden dimension and output-space information, not full-network recovery. | Not located |
 | 2024 | [Stealing Part of a Production Language Model](https://arxiv.org/abs/2403.06634) · [PDF](https://arxiv.org/pdf/2403.06634) | ICML 2024 | Restricted logprobs / logit-bias API<br>LLM output projection | Partial projection recovery up to symmetries, not all model weights; released code is supplementary. | [Official supplementary](https://github.com/dpaleka/stealing-part-lm-supplementary) |
 
-### PPML and Stronger Side-Channel Oracles (6)
+### PPML and Stronger Side-Channel Oracles (7)
 
 | Year¹ | Paper and PDF | Venue / status | Oracle / architecture | Recovery target and limits | Code² |
 |---|---|---|---|---|---|
 | 2026 | [Cryptanalytic Extraction of Neural Networks for Privacy-Preserving Machine Learning](https://eprint.iacr.org/2026/848) · [PDF](https://eprint.iacr.org/2026/848.pdf) | Preprint | Finite-ring/fixed-point inference; variants include top-1 + probability<br>PPML neural inference | Revised Sep 17: multi-point projection aggregation for expansive networks and optimal sign probes; reports 30%-74% fewer sign-recovery queries than Neuron Wiggle on its benchmark, not a universal reduction or encryption break. | [Anonymous attachment](https://anonymous.4open.science/r/PPML_Model_Extraction_Attack) |
+| 2026 | [End-to-End Cryptanalytic Extraction of Privacy-Preserving Neural Networks](https://eprint.iacr.org/2026/3275) · [PDF](https://opencryptology.org/2026/3275/versions/20261212T155259Z.pdf) | Preprint | Full logits from a signed-integer plaintext emulation of fixed-point inference<br>Two-hidden-layer fully connected ReLU models on Digits and MNIST | The authors report exact integer weights throughout in 47/50 Digits and 58/60 MNIST trials, with residual bias errors. Table 1 accuracy describes the quantized targets. The experiments emulate fixed-point arithmetic in plaintext, not a live MPC system or hard-label interface. | Not located |
 | 2026 | [Extraction meets Distillation - cryptanalytic techniques to recover parameters from a Deep Neural Network](https://arxiv.org/abs/2610.33671) · [PDF](https://arxiv.org/pdf/2610.33671v1) · [Alias 1](https://eprint.iacr.org/2026/2628) | Preprint | Labels plus privileged logits/gradients, hidden activations and victim parameters in evaluated pipeline<br>Known-architecture fully connected ReLU / Leaky ReLU networks | Combines assisted partial direction recovery with label-based reconstruction. Privileged prefixes, scaling/acceptance and sign walks remain; a complete reconstructed classifier and high sampled agreement do not establish label-only end-to-end or exact parameter extraction. | [Official](https://github.com/biprakode/Hard_Label_Work) |
 | 2025 | [Activation Functions Considered Harmful: Recovering Neural Network Weights through Controlled Channels](https://arxiv.org/abs/2503.19142) · [PDF](https://arxiv.org/pdf/2503.19142) | Preprint | SGX controlled channels<br>DNN activation implementation | Activation-access leakage supports weight recovery; first-layer and deeper-layer outcomes differ. | [Official](https://github.com/heavyimage/afch_paper) |
 | 2024 | [A Divide-and-Conquer Strategy for Hard-Label Extraction of Deep Neural Networks via Side-Channel Attacks](https://eprint.iacr.org/2024/1870) · [PDF](https://eprint.iacr.org/2024/1870.pdf) · [Alias 1](https://arxiv.org/abs/2411.10174) | TCHES 2026; revised title | Top-1 labels + side channel<br>Deep NN / non-FC components | Divide-and-conquer with physical leakage; stronger than black-box label access. | [Official](https://github.com/bcoqueret/Side_channel_cryptanalytic_extraction_of_DNN) |

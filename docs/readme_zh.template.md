@@ -14,6 +14,8 @@
 
 **来源状态：** ePrint 2026/1025 已于 9 月 19 日撤回，2026/2127 已于 10 月 1 日撤回；均作为历史记录保留。对比覆盖 {{COUNT}} 条记录，分别记录阶段成本、预言机假设及实验范围。
 
+- **12 月 14 日检索：** 新增 [tanh 循环网络的条件参数恢复](https://eprint.iacr.org/2026/3340)；此前仅列摘要的[定点 ReLU](https://eprint.iacr.org/2026/3275)与 [MNIST 混合专家网络](https://eprint.iacr.org/2026/3260)已核对有日期的全文快照，并转入正式目录。[范围与来源核验](docs/search-audit-2026-12-14.md)。
+
 - **12 月 12 日检索：** 已收录的 [GPT-2 small 研究](https://arxiv.org/abs/2612.10948v1)补记 [IACR ePrint 2026/3243](https://eprint.iacr.org/2026/3243) 官方归档链接。同一篇，不增加计数，也不据此认定正文有修订。[来源核验](docs/search-audit-2026-12-12.md)。
 
 - **12 月 11 日检索：** 新增 [Pythia-14M 主干的原生 FP32 参数恢复](https://arxiv.org/abs/2612.13092v1)。六层预训练主干是近似恢复，依赖普通文本 API 不提供的连续向量接口；24 层结果来自合成模型。[范围与来源核验](docs/search-audit-2026-12-11.md)。
@@ -40,13 +42,6 @@
 - **数值可行性：** [有限精度误差分析](https://eprint.iacr.org/2026/1943)研究提取原语的数值误差；[输出舍入报告](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf)评价适应舍入后的攻击。二者均不能给出所有网络通用的安全精度阈值。
 - **超越 ReLU MLP：** 已纳入 [softmax 注意力](https://eprint.iacr.org/2026/1678)、[多头注意力查询学习](https://arxiv.org/abs/2608.03294)、[孤立 GLU 模块](https://arxiv.org/abs/2608.06631)、RNN、GNN、CNN 池化及光滑激活。模块级恢复不是完整 LLM 提取。
 - **仅标签的进展与限制：** [代数签名](https://eprint.iacr.org/2026/1164)已包含 max-pooling CNN 实验；[跨层提取与多项式性分析](https://eprint.iacr.org/2025/1868)指出持久及死亡神经元问题。签名、符号及端到端可执行模型恢复必须分别陈述。
-
-## 已核验 IACR 记录及摘要，尚未核对全文
-
-以下两篇预印本均于 2026 年 12 月 12 日在 ePrint 获准公开，暂不计入结构化目录和对比表。[来源核验](docs/search-audit-2026-12-13.md)。
-
-- [End-to-End Cryptanalytic Extraction of Privacy-Preserving Neural Networks](https://eprint.iacr.org/2026/3275)｜Jaeseung Baek（韩国科学技术院），Dongwon Lee、Yongsoo Song（首尔大学）。摘要报告了带概率截断的定点全连接 ReLU 网络在 MPC 设置下的恢复实验，接口返回完整 logits。成功试验中的权重精确恢复不等于偏置也精确；这不是硬标签结果。
-- [Cryptanalytic Extraction of Mixture-of-Experts Neural Networks](https://eprint.iacr.org/2026/3260)｜Wen Zhang、Bingsheng Zhang、Kui Ren（浙江大学）。摘要报告了 MNIST 上单层和多层混合专家网络的参数恢复实验，涉及原始 logits 与硬标签设置；这不等于已提取部署中的 MoE 大语言模型。
 
 ## 范围与阅读路径
 

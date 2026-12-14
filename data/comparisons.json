@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-11",
+  "checked": "2026-12-14",
   "scope": "Stage costs; no independent reproduction",
   "metric_types": [
     "theoretical_queries",
@@ -15695,6 +15695,228 @@
             }
           },
           "notes": "Table 10 reports 98.43% and 97.71% next-token Top-1 agreement at context length 2,048 on WikiText-2, using two recovered backbones with the original embedding, final normalization, and output head. This is agreement with the target, not task accuracy or exact equivalence."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3340",
+      "checked": "2026-12-14",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Final scalar output of freely chosen fixed-length sequences",
+      "scope": "The exact-arithmetic results assume known architecture and some exact parameters supplied in advance. Separate numerical fitting with all eight parameters unknown on 40 small synthetic two-layer targets reports nonzero aligned parameter and held-out output errors; it is not unconditional exact recovery.",
+      "assumptions": "Known tanh RNN architectures; exact-arithmetic theory and separate numerical experiments",
+      "source_document": "docs/search-audit-2026-12-14.md",
+      "pdf_sha256": "bffbe48a86e0cb686cf8ad573a1670fdc31fdcb08051b414ee33c21fa9090a96",
+      "stages": [
+        {
+          "name": {
+            "en": "Reported evaluation scope and outcomes",
+            "zh": "原文报告的评估范围与结果"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3340/versions/20261213T170536Z.pdf",
+                  "locator": "Abstract and numerical results for the 40 synthetic two-layer targets",
+                  "pdf_sha256": "bffbe48a86e0cb686cf8ad573a1670fdc31fdcb08051b414ee33c21fa9090a96"
+                }
+              ],
+              "reason": "This row records reported evaluation scope and outcomes, not acquisition cost."
+            },
+            "arithmetic": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3340/versions/20261213T170536Z.pdf",
+                  "locator": "Abstract and numerical results for the 40 synthetic two-layer targets",
+                  "pdf_sha256": "bffbe48a86e0cb686cf8ad573a1670fdc31fdcb08051b414ee33c21fa9090a96"
+                }
+              ],
+              "reason": "This row records reported evaluation scope and outcomes, not acquisition cost."
+            },
+            "experimental_queries": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3340/versions/20261213T170536Z.pdf",
+                  "locator": "Abstract and numerical results for the 40 synthetic two-layer targets",
+                  "pdf_sha256": "bffbe48a86e0cb686cf8ad573a1670fdc31fdcb08051b414ee33c21fa9090a96"
+                }
+              ],
+              "reason": "This row records reported evaluation scope and outcomes, not acquisition cost."
+            },
+            "runtime": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3340/versions/20261213T170536Z.pdf",
+                  "locator": "Abstract and numerical results for the 40 synthetic two-layer targets",
+                  "pdf_sha256": "bffbe48a86e0cb686cf8ad573a1670fdc31fdcb08051b414ee33c21fa9090a96"
+                }
+              ],
+              "reason": "This row records reported evaluation scope and outcomes, not acquisition cost."
+            }
+          },
+          "notes": "The exact-arithmetic results assume known architecture and some exact parameters supplied in advance. Separate numerical fitting with all eight parameters unknown on 40 small synthetic two-layer targets reports nonzero aligned parameter and held-out output errors; it is not unconditional exact recovery."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3275",
+      "checked": "2026-12-14",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Full logits from a signed-integer plaintext emulation of fixed-point inference",
+      "scope": "The authors report exact integer weights throughout in 47/50 Digits and 58/60 MNIST trials, with residual bias errors. Table 1 accuracy describes the quantized targets. The experiments emulate fixed-point arithmetic in plaintext, not a live MPC system or hard-label interface.",
+      "assumptions": "Two-hidden-layer fully connected ReLU models on Digits and MNIST",
+      "source_document": "docs/search-audit-2026-12-14.md",
+      "pdf_sha256": "3e656131e8186e4ec7c0565eccb233153fd1ac513bac0880ca3ed865b1b21e0e",
+      "stages": [
+        {
+          "name": {
+            "en": "Reported evaluation scope and outcomes",
+            "zh": "原文报告的评估范围与结果"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3275/versions/20261212T155259Z.pdf",
+                  "locator": "Introduction and §5, Table 1 (p. 17)",
+                  "pdf_sha256": "3e656131e8186e4ec7c0565eccb233153fd1ac513bac0880ca3ed865b1b21e0e"
+                }
+              ],
+              "reason": "This row records reported evaluation scope and outcomes, not acquisition cost."
+            },
+            "arithmetic": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3275/versions/20261212T155259Z.pdf",
+                  "locator": "Introduction and §5, Table 1 (p. 17)",
+                  "pdf_sha256": "3e656131e8186e4ec7c0565eccb233153fd1ac513bac0880ca3ed865b1b21e0e"
+                }
+              ],
+              "reason": "This row records reported evaluation scope and outcomes, not acquisition cost."
+            },
+            "experimental_queries": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3275/versions/20261212T155259Z.pdf",
+                  "locator": "Introduction and §5, Table 1 (p. 17)",
+                  "pdf_sha256": "3e656131e8186e4ec7c0565eccb233153fd1ac513bac0880ca3ed865b1b21e0e"
+                }
+              ],
+              "reason": "This row records reported evaluation scope and outcomes, not acquisition cost."
+            },
+            "runtime": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3275/versions/20261212T155259Z.pdf",
+                  "locator": "Introduction and §5, Table 1 (p. 17)",
+                  "pdf_sha256": "3e656131e8186e4ec7c0565eccb233153fd1ac513bac0880ca3ed865b1b21e0e"
+                }
+              ],
+              "reason": "This row records reported evaluation scope and outcomes, not acquisition cost."
+            }
+          },
+          "notes": "The authors report exact integer weights throughout in 47/50 Digits and 58/60 MNIST trials, with residual bias errors. Table 1 accuracy describes the quantized targets. The experiments emulate fixed-point arithmetic in plaintext, not a live MPC system or hard-label interface."
+        }
+      ]
+    },
+    {
+      "paper_id": "eprint-2026-3260",
+      "checked": "2026-12-14",
+      "review_status": "source-reviewed",
+      "scientifically_reproduced": false,
+      "oracle": "Full logits or hard labels in separate experimental configurations",
+      "scope": "Table 1 reports numerical parameter recovery on MNIST MoE networks with up to two layers in the hard-label experiments and three with logits. Error magnitudes are nonzero, and some parameters are not recovered; this does not establish extraction of deployed MoE language models.",
+      "assumptions": "One to three MoE layers trained on MNIST",
+      "source_document": "docs/search-audit-2026-12-14.md",
+      "pdf_sha256": "2a0f65cf31109daf958bed82ec43743647c6d4ef977b4225c97ac2265abe434f",
+      "stages": [
+        {
+          "name": {
+            "en": "Reported evaluation scope and outcomes",
+            "zh": "原文报告的评估范围与结果"
+          },
+          "metrics": {
+            "theoretical_queries": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3260/versions/20261212T160909Z.pdf",
+                  "locator": "Table 1 (p. 4) and Appendix A, Table 2 (p. 27)",
+                  "pdf_sha256": "2a0f65cf31109daf958bed82ec43743647c6d4ef977b4225c97ac2265abe434f"
+                }
+              ],
+              "reason": "This row records reported evaluation scope and outcomes, not acquisition cost."
+            },
+            "arithmetic": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3260/versions/20261212T160909Z.pdf",
+                  "locator": "Table 1 (p. 4) and Appendix A, Table 2 (p. 27)",
+                  "pdf_sha256": "2a0f65cf31109daf958bed82ec43743647c6d4ef977b4225c97ac2265abe434f"
+                }
+              ],
+              "reason": "This row records reported evaluation scope and outcomes, not acquisition cost."
+            },
+            "experimental_queries": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3260/versions/20261212T160909Z.pdf",
+                  "locator": "Table 1 (p. 4) and Appendix A, Table 2 (p. 27)",
+                  "pdf_sha256": "2a0f65cf31109daf958bed82ec43743647c6d4ef977b4225c97ac2265abe434f"
+                }
+              ],
+              "reason": "This row records reported evaluation scope and outcomes, not acquisition cost."
+            },
+            "runtime": {
+              "status": "NA",
+              "value": null,
+              "unit": null,
+              "evidence": [
+                {
+                  "url": "https://opencryptology.org/2026/3260/versions/20261212T160909Z.pdf",
+                  "locator": "Table 1 (p. 4) and Appendix A, Table 2 (p. 27)",
+                  "pdf_sha256": "2a0f65cf31109daf958bed82ec43743647c6d4ef977b4225c97ac2265abe434f"
+                }
+              ],
+              "reason": "This row records reported evaluation scope and outcomes, not acquisition cost."
+            }
+          },
+          "notes": "Table 1 reports numerical parameter recovery on MNIST MoE networks with up to two layers in the hard-label experiments and three with logits. Error magnitudes are nonzero, and some parameters are not recovered; this does not establish extraction of deployed MoE language models."
         }
       ]
     }

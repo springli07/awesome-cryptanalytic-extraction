@@ -2,7 +2,7 @@
 
 [English](comparison_en.md) · [中文](comparison_zh.md) · [Catalog](../README.md) · [原代码 / Original code](../code/README.md)
 
-**70 papers / 篇 · 13 categories / 类 · checked 2026-12-11.**
+**73 papers / 篇 · 13 categories / 类 · checked 2026-12-14.**
 
 NR = reviewed but not reported / 已核查未报告；NA = not applicable / 不适用；Derived = explicit inference / 明示推导。
 
@@ -468,7 +468,7 @@ Assumptions / 假设: Raw logit access and disclosed experimental architectures.
 |---|---|---|---|
 | dimensions: CNN-C, 5 convolutional layers + 1 FC; precision: Numerical logits; precision not included in this comparison row; hardware: Intel Core i9-14900K, NVIDIA RTX 5080, 64 GB RAM; target: CIFAR-10 CNN-C | 2^25.03 including distillation [target queries]<br>[Table 8, PDF p. 12](https://opencryptology.org/2026/3110.pdf) | NR<br>No standalone value reported for this row in the cited material; null is not zero.<br>[Table 8, PDF p. 12](https://opencryptology.org/2026/3110.pdf) | Overall weight and bias errors 2^-22.14 and 2^-20.48, respectively, under paper’s reported metric.<br>7.99× lower query count than the compared baseline including distillation; no cross-paper hard-label comparison. |
 
-## 激活函数扩展 (6)
+## 激活函数扩展 (7)
 
 ### eprint-2025-1970: [Delving into Cryptanalytic Extraction of PReLU Neural Networks](https://eprint.iacr.org/2025/1970)
 
@@ -562,7 +562,19 @@ Assumptions / 假设: The main setting assumes known continuous piecewise-linear
 |---|---|---|---|---|
 | 四段线性激活的代表性实验<br>notes: The main setting assumes known continuous piecewise-linear activations and known architectures. Table 3 contains specified private-activation variants and two MNIST max-pooling CNNs; the 50-piece result in Table 4 is assisted and is not a black-box result. Costs refer to one four-piece Table 2 run, not all models or the assisted control. | NR<br>No comparable standalone value recorded in this catalog review.<br>[§7, Tables 2–4, pp. 24–27](https://opencryptology.org/2026/3206.pdf) | NR<br>No comparable standalone value recorded in this catalog review.<br>[§7, Tables 2–4, pp. 24–27](https://opencryptology.org/2026/3206.pdf) | 2^29.67 [reported class-label queries]<br>[§7, Table 2, p. 25, four-piece equal-spaced PWL row for the 32-input FCN](https://opencryptology.org/2026/3206.pdf) | 2^11.71 [reported seconds]<br>[§7, Table 2, p. 25, four-piece equal-spaced PWL row for the 32-input FCN](https://opencryptology.org/2026/3206.pdf) |
 
-## RNN 与 GNN (2)
+### eprint-2026-3260: [Cryptanalytic Extraction of Mixture-of-Experts Neural Networks](https://eprint.iacr.org/2026/3260)
+
+Oracle / 预言机: Full logits or hard labels in separate experimental configurations.
+
+Scope / 范围: Table 1 reports numerical parameter recovery on MNIST MoE networks with up to two layers in the hard-label experiments and three with logits. Error magnitudes are nonzero, and some parameters are not recovered; this does not establish extraction of deployed MoE language models.
+
+Assumptions / 假设: One to three MoE layers trained on MNIST
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| 原文报告的评估范围与结果<br>notes: Table 1 reports numerical parameter recovery on MNIST MoE networks with up to two layers in the hard-label experiments and three with logits. Error magnitudes are nonzero, and some parameters are not recovered; this does not establish extraction of deployed MoE language models. | NA<br>This row records reported evaluation scope and outcomes, not acquisition cost.<br>[Table 1 (p. 4) and Appendix A, Table 2 (p. 27)](https://opencryptology.org/2026/3260/versions/20261212T160909Z.pdf) | NA<br>This row records reported evaluation scope and outcomes, not acquisition cost.<br>[Table 1 (p. 4) and Appendix A, Table 2 (p. 27)](https://opencryptology.org/2026/3260/versions/20261212T160909Z.pdf) | NA<br>This row records reported evaluation scope and outcomes, not acquisition cost.<br>[Table 1 (p. 4) and Appendix A, Table 2 (p. 27)](https://opencryptology.org/2026/3260/versions/20261212T160909Z.pdf) | NA<br>This row records reported evaluation scope and outcomes, not acquisition cost.<br>[Table 1 (p. 4) and Appendix A, Table 2 (p. 27)](https://opencryptology.org/2026/3260/versions/20261212T160909Z.pdf) |
+
+## RNN 与 GNN (3)
 
 ### eprint-2026-168: [Beyond Feedforward Networks: Cryptanalytic Extraction of RNNs](https://eprint.iacr.org/2026/168)
 
@@ -597,6 +609,18 @@ Assumptions / 假设: oracle/范围：message-passing ReLU GNN固定局部查询
 | accepted-dual发现及全流程条件性Q<br>notes: 未展开单项式；κ_dual为accepted-dual发现成本；固定local operator、连续features、single-differential/local isolation/non-degeneracy。 | poly(L,d,K,C,κ_dual) [node_queries]<br>[Proposition 4.4, Eq.32, p.13](https://eprint.iacr.org/2026/719.pdf) | NR [arithmetic_operations]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Proposition 4.4, Eq.32, p.13](https://eprint.iacr.org/2026/719.pdf) | NR [node_queries]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Proposition 4.4, Eq.32, p.13](https://eprint.iacr.org/2026/719.pdf) | NR [seconds]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Proposition 4.4, Eq.32, p.13](https://eprint.iacr.org/2026/719.pdf) |
 | signature/sign与scale-chain后处理<br>notes: N=Σ_(l=0)^(L−1)d_l recovered neurons；K accepted coverage/neuron；K_sign probes/neuron；postprocessing不含发现阶段。 | NR [node_queries]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Theorem 4.1, p.12; Proposition 4.4, Eq.32, p.13](https://eprint.iacr.org/2026/719.pdf) | O(N K d²+N K_sign) [arithmetic_operations]<br>[Theorem 4.1, p.12; Proposition 4.4, Eq.32, p.13](https://eprint.iacr.org/2026/719.pdf) | NR [node_queries]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Theorem 4.1, p.12; Proposition 4.4, Eq.32, p.13](https://eprint.iacr.org/2026/719.pdf) | NR [seconds]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Theorem 4.1, p.12; Proposition 4.4, Eq.32, p.13](https://eprint.iacr.org/2026/719.pdf) |
 | dedicated32–32^4–4 checkpoint<br>notes: RTX4090；train/test/random fidelity100%；random为10,000 standard-normal two-node queries；不可绑定最大10,660参数模型。 | NR [node_queries]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Table 4, p.16](https://eprint.iacr.org/2026/719.pdf) | NR [arithmetic_operations]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Table 4, p.16](https://eprint.iacr.org/2026/719.pdf) | 48.68 million [node_queries]<br>[Table 4, p.16](https://eprint.iacr.org/2026/719.pdf) | NR [seconds]<br>在上述定位的方法/复杂度/实验内容未报告该阶段独立可引用值；完整限制见 details 与分组文档。<br>[Table 4, p.16](https://eprint.iacr.org/2026/719.pdf) |
+
+### eprint-2026-3340: [Conditional Parameter Recovery of tanh Recurrent Networks from Fixed-Length Scalar Queries](https://eprint.iacr.org/2026/3340)
+
+Oracle / 预言机: Final scalar output of freely chosen fixed-length sequences.
+
+Scope / 范围: The exact-arithmetic results assume known architecture and some exact parameters supplied in advance. Separate numerical fitting with all eight parameters unknown on 40 small synthetic two-layer targets reports nonzero aligned parameter and held-out output errors; it is not unconditional exact recovery.
+
+Assumptions / 假设: Known tanh RNN architectures; exact-arithmetic theory and separate numerical experiments
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| 原文报告的评估范围与结果<br>notes: The exact-arithmetic results assume known architecture and some exact parameters supplied in advance. Separate numerical fitting with all eight parameters unknown on 40 small synthetic two-layer targets reports nonzero aligned parameter and held-out output errors; it is not unconditional exact recovery. | NA<br>This row records reported evaluation scope and outcomes, not acquisition cost.<br>[Abstract and numerical results for the 40 synthetic two-layer targets](https://opencryptology.org/2026/3340/versions/20261213T170536Z.pdf) | NA<br>This row records reported evaluation scope and outcomes, not acquisition cost.<br>[Abstract and numerical results for the 40 synthetic two-layer targets](https://opencryptology.org/2026/3340/versions/20261213T170536Z.pdf) | NA<br>This row records reported evaluation scope and outcomes, not acquisition cost.<br>[Abstract and numerical results for the 40 synthetic two-layer targets](https://opencryptology.org/2026/3340/versions/20261213T170536Z.pdf) | NA<br>This row records reported evaluation scope and outcomes, not acquisition cost.<br>[Abstract and numerical results for the 40 synthetic two-layer targets](https://opencryptology.org/2026/3340/versions/20261213T170536Z.pdf) |
 
 ## 注意力与 GLU 模块 (8)
 
@@ -823,7 +847,7 @@ Assumptions / 假设: The ordinary text-only interface does not provide the cont
 |---|---|---|---|---|
 | 事后自然语言保真度评测<br>notes: Table 10 reports 98.43% and 97.71% next-token Top-1 agreement at context length 2,048 on WikiText-2, using two recovered backbones with the original embedding, final normalization, and output head. This is agreement with the target, not task accuracy or exact equivalence. | NA<br>This row covers evaluation, not theoretical extraction cost.<br>[§6.4.4 and Table 10, PDF pp. 34–36; §8.2, pp. 48–49](https://arxiv.org/pdf/2612.13092v1) | NA<br>This row covers evaluation, not theoretical extraction arithmetic.<br>[§6.4.4 and Table 10, PDF pp. 34–36; §8.2, pp. 48–49](https://arxiv.org/pdf/2612.13092v1) | 0 additional [additional oracle queries for the post-hoc evaluation only, not acquisition]<br>[§6.4.4 and Table 10, PDF pp. 34–36; §8.2, pp. 48–49](https://arxiv.org/pdf/2612.13092v1) | NR<br>No separate comparable evaluation runtime was identified in this review.<br>[§6.4.4 and Table 10, PDF pp. 34–36; §8.2, pp. 48–49](https://arxiv.org/pdf/2612.13092v1) |
 
-## PPML 与更强侧信道预言机 (6)
+## PPML 与更强侧信道预言机 (7)
 
 ### eprint-2026-848: [Cryptanalytic Extraction of Neural Networks for Privacy-Preserving Machine Learning](https://eprint.iacr.org/2026/848)
 
@@ -909,6 +933,18 @@ Assumptions / 假设: Known architecture and activation; evaluated pipeline reta
 |---|---|---|---|---|
 | 有内部信息辅助的方向获取（阶段 1）<br>notes: Range over 48 seeded synthetic-victim runs; privileged margins, gradients, activations and scalar parameter reads are additional, heterogeneous channels. Never a total hard-label-only attack budget. | NR [oracle_calls]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§3.4 Table 1, pp.13–14; §7.8, pp.35–36](https://arxiv.org/pdf/2610.33671v1) | NR [arithmetic_operations]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§3.4 Table 1, pp.13–14; §7.8, pp.35–36](https://arxiv.org/pdf/2610.33671v1) | 704,964–12,027,750 labels per seeded run [oracle_calls]<br>[§3.4 Table 1, pp.13–14; §7.8, pp.35–36](https://arxiv.org/pdf/2610.33671v1) | NR [wall_clock]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§3.4 Table 1, pp.13–14; §7.8, pp.35–36](https://arxiv.org/pdf/2610.33671v1) |
 | 标签学习重建（阶段 3）<br>notes: Phase-3 repeated per-input requests over the six synthetic victims; 15 batch calls is not 15 queries. Uses assisted extraction artifacts; agreement is not parameter identity. The §7 six-victim batch duration of 14 min 19 s includes both search arms and reporting, not full extraction runtime or a controlled speedup. | NR [oracle_calls]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§7 pp.24–26; §7.7–7.8 pp.32–36](https://arxiv.org/pdf/2610.33671v1) | NR [arithmetic_operations]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§7 pp.24–26; §7.7–7.8 pp.32–36](https://arxiv.org/pdf/2610.33671v1) | 57,000–211,024 joint-fit; 29,024–96,024 split-fit label requests [oracle_calls]<br>[§7 pp.24–26; §7.7–7.8 pp.32–36](https://arxiv.org/pdf/2610.33671v1) | NR [wall_clock]<br>No independent cost for this stage reported in the cited methods/results; null is not zero.<br>[§7 pp.24–26; §7.7–7.8 pp.32–36](https://arxiv.org/pdf/2610.33671v1) |
+
+### eprint-2026-3275: [End-to-End Cryptanalytic Extraction of Privacy-Preserving Neural Networks](https://eprint.iacr.org/2026/3275)
+
+Oracle / 预言机: Full logits from a signed-integer plaintext emulation of fixed-point inference.
+
+Scope / 范围: The authors report exact integer weights throughout in 47/50 Digits and 58/60 MNIST trials, with residual bias errors. Table 1 accuracy describes the quantized targets. The experiments emulate fixed-point arithmetic in plaintext, not a live MPC system or hard-label interface.
+
+Assumptions / 假设: Two-hidden-layer fully connected ReLU models on Digits and MNIST
+
+| Stage / 阶段 | Theoretical Q / 理论查询 | Arithmetic / 算术 | Experimental Q / 实验查询 | Runtime / 时间 |
+|---|---|---|---|---|
+| 原文报告的评估范围与结果<br>notes: The authors report exact integer weights throughout in 47/50 Digits and 58/60 MNIST trials, with residual bias errors. Table 1 accuracy describes the quantized targets. The experiments emulate fixed-point arithmetic in plaintext, not a live MPC system or hard-label interface. | NA<br>This row records reported evaluation scope and outcomes, not acquisition cost.<br>[Introduction and §5, Table 1 (p. 17)](https://opencryptology.org/2026/3275/versions/20261212T155259Z.pdf) | NA<br>This row records reported evaluation scope and outcomes, not acquisition cost.<br>[Introduction and §5, Table 1 (p. 17)](https://opencryptology.org/2026/3275/versions/20261212T155259Z.pdf) | NA<br>This row records reported evaluation scope and outcomes, not acquisition cost.<br>[Introduction and §5, Table 1 (p. 17)](https://opencryptology.org/2026/3275/versions/20261212T155259Z.pdf) | NA<br>This row records reported evaluation scope and outcomes, not acquisition cost.<br>[Introduction and §5, Table 1 (p. 17)](https://opencryptology.org/2026/3275/versions/20261212T155259Z.pdf) |
 
 ## 有限精度与可行性 (2)
 
