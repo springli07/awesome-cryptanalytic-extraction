@@ -6,9 +6,69 @@
 
 ## 全领域研究时间线
 
-[![神经网络密码分析提取时间线，按 MLP、CNN、RNN、GNN、Transformer 等分泳道](assets/research-timeline-zh.svg)](assets/research-timeline-zh.svg)
+```mermaid
+---
+config:
+  block:
+    padding: 12
+---
+block-beta
+  columns 4
+  track("研究方向") old("2016–2023") mid("2024–2025") latest("2026")
 
-横读年代，竖读研究分支。点击图可放大；[逐节点论文来源](docs/research-timeline.md)附代表性原文。下方文字记录继续按最新到最早排列。
+  base("前史") base1("2016 · 预测 API 提取<br/>2019 · 保真与 ReLU 反演") space space
+  mlp("MLP／FCNN") mlp1("2020 · 数值输出<br/>2023 · 条件多项式时间") mlp2("2024 · 硬标签<br/>2025 · 部分层与可辨识性") mlp3("端到端与未知结构<br/>仍受结构假设、精度限制")
+  cnn("CNN") space space cnn3("最大池化：数值输出／签名证据<br/>平均池化：特定 CNN 硬标签端到端")
+  rnn("RNN") space space rnn3("循环权重共享<br/>tanh 条件恢复与小网验证")
+  gnn("GNN") space space gnn3("消息传递 GNN<br/>已知模型条件下的硬标签结果")
+  trans("Transformer／LLM") space trans2("2024 · 部分输出投影") trans3("注意力、FFN、合成整块<br/>GPT-2 等价参数；Pythia 近似主干")
+  act("激活函数与 MoE") space act2("2025 · PReLU") act3("分段线性、GeLU<br/>浅层 MoE 实验")
+  num("数值与隐私") space num2("2024 · 侧信道辅助") num3("量化 ReLU、定点推理<br/>MPC 算术模拟，非实机")
+  def("防御") space def2("2025 · Train to Defend") def3("无需重训掩码<br/>适应性评估与效用")
+
+  base --> base1
+  mlp --> mlp1
+  cnn --> cnn3
+  rnn --> rnn3
+  gnn --> gnn3
+  trans --> trans2
+  act --> act2
+  num --> num2
+  def --> def2
+  old --> mid
+  mid --> latest
+  mlp1 --> mlp2
+  mlp2 --> mlp3
+  trans2 --> trans3
+  act2 --> act3
+  num2 --> num3
+  def2 --> def3
+
+  classDef axis fill:#173451,stroke:#173451,color:#ffffff;
+  classDef frontier fill:#176aa5,stroke:#176aa5,color:#ffffff;
+  class track,old,mid axis
+  class latest frontier
+  classDef baseStyle fill:#eef2f6,stroke:#60758b,stroke-width:1.2px,color:#152941;
+  class base,base1 baseStyle
+  classDef mlpStyle fill:#e7f4ff,stroke:#2276ad,stroke-width:1.2px,color:#152941;
+  class mlp,mlp1,mlp2,mlp3 mlpStyle
+  classDef cnnStyle fill:#e5f6ef,stroke:#238669,stroke-width:1.2px,color:#152941;
+  class cnn,cnn3 cnnStyle
+  classDef rnnStyle fill:#f1eafd,stroke:#7952b3,stroke-width:1.2px,color:#152941;
+  class rnn,rnn3 rnnStyle
+  classDef gnnStyle fill:#fff0e4,stroke:#a86435,stroke-width:1.2px,color:#152941;
+  class gnn,gnn3 gnnStyle
+  classDef transStyle fill:#e9efff,stroke:#4966b6,stroke-width:1.2px,color:#152941;
+  class trans,trans2,trans3 transStyle
+  classDef actStyle fill:#faeaf1,stroke:#9e5578,stroke-width:1.2px,color:#152941;
+  class act,act2,act3 actStyle
+  classDef numStyle fill:#fff6d7,stroke:#8c741b,stroke-width:1.2px,color:#152941;
+  class num,num2,num3 numStyle
+  classDef defStyle fill:#ffebe8,stroke:#ad5948,stroke-width:1.2px,color:#152941;
+  class def,def2,def3 defStyle
+```
+
+横读年代，竖读不同研究分支。连线指示阅读顺序，不代表后续工作继承同样的访问条件；空白表示未选节点。详见[逐节点论文来源](docs/research-timeline.md)。
 
 ## 最新研究进展｜2026-12-14
 
@@ -92,7 +152,7 @@ PDF 指纹仅指明实际核验的副本，包括保留的历史 PDF；核验别
 
 ## 维护与贡献
 
-图中只标有代表性的研究里程碑；若有改变某条分支边界的新证据，同步更新中英文时间线图和逐节点来源，不为常规收录或链接修订重画。每次有实质研究进展，先同步更新中英文顶部摘要，在倒序时间线首行写明新证据、访问条件、恢复对象及边界。若只是新增归档链接、核验全文或修正引用，在相应历史条目或来源审计中注明，不写成新的研究突破。提交标题说明具体进展；需要时在提交正文补充证据与限制。
+图中只标有代表性的研究里程碑；若有改变某条分支边界的新证据，同步更新中英文模板内的 Mermaid 图和逐节点来源，不为常规收录或链接修订重画。每次有实质研究进展，先同步更新中英文顶部摘要，在倒序时间线首行写明新证据、访问条件、恢复对象及边界。若只是新增归档链接、核验全文或修正引用，在相应历史条目或来源审计中注明，不写成新的研究突破。提交标题说明具体进展；需要时在提交正文补充证据与限制。
 
 在 [data/papers.json](data/papers.json) 中维护官方题名、作者、来源、发表状态、预言机、能力边界、代码来源及 PDF 指纹。正文修改[中文模板](docs/readme_zh.template.md)或[英文模板](docs/readme_en.template.md)，然后运行：
 

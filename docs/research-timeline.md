@@ -19,7 +19,7 @@ Selected milestones as of 2026-12-14. Year bands are not to scale. Dates general
 
 ## CNN / CNN
 
-- **2026 · 卷积核 → max-pooling → 硬标签**。特定网络端到端；另有未知结构。[Cryptanalytic Extraction of Convolutional Neural Networks](https://eprint.iacr.org/2026/139) · [Algebraic Attack on Convolutional Neural Networks with Max Pooling](https://eprint.iacr.org/2026/241) · [Algebraic Cryptanalytic Extraction on Hard-Label Neural Networks](https://eprint.iacr.org/2026/1164) · [End-to-End Polynomial-Time Cryptanalytic Extraction of Convolutional Neural Networks in the Hard-Label Setting](https://eprint.iacr.org/2026/902) · [Extracting CNNs in the Unknown-Architecture and Feedback-Agnostic Setting](https://arxiv.org/abs/2609.27427)
+- **2026 · 卷积与池化**。区分数值输出下的最大池化、硬标签最大池化的签名阶段，以及已知 ReLU CNN 平均池化上的端到端硬标签结果；另有未知结构研究。[Cryptanalytic Extraction of Convolutional Neural Networks](https://eprint.iacr.org/2026/139) · [Algebraic Attack on Convolutional Neural Networks with Max Pooling](https://eprint.iacr.org/2026/241) · [Algebraic Cryptanalytic Extraction on Hard-Label Neural Networks](https://eprint.iacr.org/2026/1164) · [End-to-End Polynomial-Time Cryptanalytic Extraction of Convolutional Neural Networks in the Hard-Label Setting](https://eprint.iacr.org/2026/902) · [Extracting CNNs in the Unknown-Architecture and Feedback-Agnostic Setting](https://arxiv.org/abs/2609.27427)
 
 ## RNN / RNN
 
@@ -52,5 +52,6 @@ Selected milestones as of 2026-12-14. Year bands are not to scale. Dates general
 ## 阅读边界 / How to read the results
 
 - Transformer 行把输出投影、隔离模块、合成整块、预训练主干分别列出。GPT-2 的等价表示和 Pythia 的近似主干结果依赖普通文本 API 不提供的访问条件。
+- [FCS 正式期刊页面](https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-61331-0)的硬标签端到端结果限定在已知结构的 ReLU CNN 与平均池化；不能用这一结果为最大池化端到端作证。
 - CNN 与 GNN 的硬标签结论适用于论文给定的模型和假设；不能把签名恢复与全参数恢复混为一谈。RNN 的时间展开也不是独立增加网络深度。
 - 图中的论文结果均为作者报告；本仓库不声称独立复现。日常收录和版本核验请看 README 的倒序文字记录。

@@ -6,9 +6,69 @@ A curated bibliography of **cryptanalytic neural-network extraction**, structura
 
 ## Field-wide research timeline
 
-[![Cryptanalytic extraction milestones by track: MLP, CNN, RNN, GNN, Transformer and related directions](assets/research-timeline-en.svg)](assets/research-timeline-en.svg)
+```mermaid
+---
+config:
+  block:
+    padding: 12
+---
+block-beta
+  columns 4
+  track("Research track") old("2016–2023") mid("2024–2025") latest("2026")
 
-Read across time and compare research tracks down the page. Open the diagram to zoom or use the [milestone source index](docs/research-timeline.md). The written record below is newest first.
+  base("Foundations") base1("2016 · Prediction APIs<br/>2019 · Fidelity and ReLU inversion") space space
+  mlp("MLP / FCNN") mlp1("2020 · Numerical outputs<br/>2023 · Conditional polynomial time") mlp2("2024 · Hard labels<br/>2025 · Partial layers, identifiability") mlp3("End-to-end and unknown structure<br/>Assumptions and precision matter")
+  cnn("CNN") space space cnn3("Max pool: numerical / signature evidence<br/>Avg pool: scoped end-to-end hard labels")
+  rnn("RNN") space space rnn3("Shared recurrent weights<br/>Conditional tanh recovery; small tests")
+  gnn("GNN") space space gnn3("Message-passing GNNs<br/>Hard labels under stated assumptions")
+  trans("Transformer / LLM") space trans2("2024 · Partial output projection") trans3("Attention, FFNs, synthetic blocks<br/>Equivalent GPT-2; approx. Pythia backbone")
+  act("Activations &amp; MoE") space act2("2025 · PReLU") act3("Piecewise-linear and GeLU<br/>Shallow MoE experiments")
+  num("Precision &amp; privacy") space num2("2024 · Side-channel assistance") num3("Quantized ReLU and fixed-point inference<br/>MPC arithmetic emulation, not deployment")
+  def("Defense") space def2("2025 · Train to Defend") def3("Retraining-free masking<br/>Adaptive and utility evaluations")
+
+  base --> base1
+  mlp --> mlp1
+  cnn --> cnn3
+  rnn --> rnn3
+  gnn --> gnn3
+  trans --> trans2
+  act --> act2
+  num --> num2
+  def --> def2
+  old --> mid
+  mid --> latest
+  mlp1 --> mlp2
+  mlp2 --> mlp3
+  trans2 --> trans3
+  act2 --> act3
+  num2 --> num3
+  def2 --> def3
+
+  classDef axis fill:#173451,stroke:#173451,color:#ffffff;
+  classDef frontier fill:#176aa5,stroke:#176aa5,color:#ffffff;
+  class track,old,mid axis
+  class latest frontier
+  classDef baseStyle fill:#eef2f6,stroke:#60758b,stroke-width:1.2px,color:#152941;
+  class base,base1 baseStyle
+  classDef mlpStyle fill:#e7f4ff,stroke:#2276ad,stroke-width:1.2px,color:#152941;
+  class mlp,mlp1,mlp2,mlp3 mlpStyle
+  classDef cnnStyle fill:#e5f6ef,stroke:#238669,stroke-width:1.2px,color:#152941;
+  class cnn,cnn3 cnnStyle
+  classDef rnnStyle fill:#f1eafd,stroke:#7952b3,stroke-width:1.2px,color:#152941;
+  class rnn,rnn3 rnnStyle
+  classDef gnnStyle fill:#fff0e4,stroke:#a86435,stroke-width:1.2px,color:#152941;
+  class gnn,gnn3 gnnStyle
+  classDef transStyle fill:#e9efff,stroke:#4966b6,stroke-width:1.2px,color:#152941;
+  class trans,trans2,trans3 transStyle
+  classDef actStyle fill:#faeaf1,stroke:#9e5578,stroke-width:1.2px,color:#152941;
+  class act,act2,act3 actStyle
+  classDef numStyle fill:#fff6d7,stroke:#8c741b,stroke-width:1.2px,color:#152941;
+  class num,num2,num3 numStyle
+  classDef defStyle fill:#ffebe8,stroke:#ad5948,stroke-width:1.2px,color:#152941;
+  class def,def2,def3 defStyle
+```
+
+Read across eras and down by research track. Arrows guide the reading order, not shared access assumptions. Blank space means no selected milestone. See the [milestone source index](docs/research-timeline.md).
 
 ## Where the research stands | 2026-12-14
 
@@ -229,7 +289,7 @@ The cryptanalytic analogy treats weights as hidden parameters and inputs as chos
 
 ## Contributing and Maintenance
 
-Reserve the bilingual timeline diagrams for representative milestones that change the evidence in a research track; update their source index together, not for routine catalog or link edits. For substantive research changes, refresh the top summary in both languages and prepend a timeline entry stating what the evidence adds, the interface, the recovery target, and the limits. Log archive aliases, evidence upgrades, and citation corrections with their original entry or source audit, not as new research breakthroughs. Name the specific advance in the commit subject; add evidence and limits in the body when useful.
+Reserve the inline bilingual Mermaid diagrams for representative milestones that change the evidence in a research track; update their source index together, not for routine catalog or link edits. For substantive research changes, refresh the top summary in both languages and prepend a timeline entry stating what the evidence adds, the interface, the recovery target, and the limits. Log archive aliases, evidence upgrades, and citation corrections with their original entry or source audit, not as new research breakthroughs. Name the specific advance in the commit subject; add evidence and limits in the body when useful.
 
 Edit [data/papers.json](data/papers.json), including official title/authors, source, venue/status, oracle, scope limits, code provenance and PDF version fingerprint. Edit the [English template](docs/readme_en.template.md) or [Chinese template](docs/readme_zh.template.md) for prose, then run:
 
