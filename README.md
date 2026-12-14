@@ -1,49 +1,59 @@
-<p align="center">
-  <img src="assets/taxonomy.png" alt="Neural-network and block-cipher structural analogy" width="100%">
-</p>
-
 # Awesome Cryptanalytic Extraction
 
 A curated bibliography of **cryptanalytic neural-network extraction**, structural and parameter recovery, reproducibility code, limitations, and defenses.
 
-[中文版](README_zh-CN.md) · [September progress](docs/progress-2026-09.md) · [October progress](docs/progress-2026-10.md) · [November progress](docs/progress-2026-11.md) · [Search audit](docs/search-audit-2026-11-11.md) · [BibTeX](bib/cryptanalytic_extraction.bib) · [Machine-readable catalog](data/papers.json) · [Stage comparisons](docs/comparison_en.md) · [Original code collection](code/README.md)
+[中文版](README_zh-CN.md)
+
+## Where the research stands | 2026-12-14
+
+**The question is no longer just whether recovery is possible. It is what can be recovered, with which interface, and to what accuracy.** Three recent results mark different boundaries:
+
+| Direction | What the paper establishes | What it does not establish |
+|---|---|---|
+| [tanh recurrent networks](https://eprint.iacr.org/2026/3340) | With final scalar sequence outputs, the exact result requires a known architecture and some exact parameters in advance. The separate all-unknown experiment reports approximate fitting on 40 small synthetic two-layer networks. | Exact recovery with both architecture and parameters unknown. |
+| [Mixture-of-experts networks](https://eprint.iacr.org/2026/3260) | The MNIST experiments reach two layers with hard labels and three with full logits, with nonzero parameter errors. | Exact parameter-by-parameter recovery or extraction of deployed MoE language models. |
+| [Fixed-point private inference](https://eprint.iacr.org/2026/3275) | In a plaintext emulation with probabilistic truncation, all-layer integer weights were recovered exactly in 58 of 60 MNIST trials; bias errors remained. | Recovery from a live MPC deployment or a hard-label interface. |
+
+These are author-reported results, not independent reproductions. [Source and version evidence](docs/search-audit-2026-12-14.md)
 
 **Updated 2026-12-14 · 73 unique works · 13 categories.** Includes preprints, selected adjacent theory, two surveys, and one explicitly labeled course report. This is a broad, source-checked collection, not a claim of exhaustive coverage of all model stealing.
 
-## Recent Developments
+[September progress](docs/progress-2026-09.md) · [October progress](docs/progress-2026-10.md) · [November progress](docs/progress-2026-11.md) · [Latest source audit](docs/search-audit-2026-12-14.md) · [BibTeX](bib/cryptanalytic_extraction.bib) · [Machine-readable catalog](data/papers.json) · [Stage comparisons](docs/comparison_en.md) · [Original code collection](code/README.md)
 
-**Source status:** ePrint 2026/1025 was withdrawn on September 19 and ePrint 2026/2127 on October 1. Both are retained as historical records. The comparison covers all 73 records and separates stage costs, oracle assumptions and experimental scope.
+## Research timeline | Newest first
 
-- **December 14 monitoring:** added [conditional tanh RNN parameter recovery](https://eprint.iacr.org/2026/3340) and promoted the existing [fixed-point ReLU](https://eprint.iacr.org/2026/3275) and [MNIST MoE](https://eprint.iacr.org/2026/3260) listings after checking dated manuscript copies. [Scope and source audit](docs/search-audit-2026-12-14.md).
+Dates indicate when the catalog recorded a development, not necessarily when the paper first appeared. Archive aliases, withdrawals and evidence upgrades are tracked separately from new research findings.
 
-- **December 12 monitoring:** added [IACR ePrint 2026/3243](https://eprint.iacr.org/2026/3243) as an archive alias for the existing [GPT-2 small study](https://arxiv.org/abs/2612.10948v1). One work, not a second paper or a verified revision. [Source audit](docs/search-audit-2026-12-12.md).
+| Date | What changed and where the result stops |
+|---|---|
+| **2026-12-14** | [tanh RNN recovery](https://eprint.iacr.org/2026/3340) separates exact results with prior knowledge from all-unknown numerical fitting. The MoE and fixed-point studies reviewed alongside it add evidence for shallow expert networks and emulated private inference, respectively. |
+| **2026-12-11** | [Pythia-14M](https://arxiv.org/abs/2612.13092v1) reports approximate recovery of a six-block pretrained backbone in native FP32. It uses a continuous-vector interface and retains the original embeddings, final normalization and head for language evaluation. The 24-layer case is synthetic. |
+| **2026-12-10** | [GPT-2 small](https://arxiv.org/abs/2612.10948v1) reports canonical equivalent parameters under a privileged interface, not full weight recovery from a text API. The [piecewise-linear study](https://eprint.iacr.org/2026/3206) extends hard-label evidence to multi-piece activations and selected pooling CNNs; the main parameter error counts exclude the output layer. |
+| **2026-12-08** | [GeLU](https://eprint.iacr.org/2026/3167) reports hard-label experiments on a four-hidden-layer model; sampled label agreement does not imply exact parameters. [Deeper ReLU signatures](https://eprint.iacr.org/2026/3171) are a stage result under numerical outputs and an exact-prefix assumption. |
+| **2026-12-07** | [Quantized ReLU](https://arxiv.org/abs/2612.07540v1) adds finite-precision evidence; [Gemma readout](https://arxiv.org/abs/2612.04026v1) concerns a partial readout subspace; [SPEAR](https://eprint.iacr.org/2026/3110) reports lower CNN query counts under numerical outputs. The interfaces and recovery targets are not interchangeable. |
+| **2026-12-02** | [Synthetic multilayer Transformers](https://eprint.iacr.org/2026/3082) and a [single full Transformer block](https://eprint.iacr.org/2026/3107) provide distinct evidence for equivalent multilayer recovery and block-level recovery at different precisions, not whole-model extraction through an ordinary token API. |
+| **2026-11-11** | [Normal-Jet Masking](https://eprint.iacr.org/2026/2722) studies a defense without retraining. [Distill and Conquer](https://eprint.iacr.org/2026/2723) recovers local rules rather than original parameters, while [SimBreak](https://eprint.iacr.org/2026/2778) concerns first-layer signatures in protected networks. |
+| **2026-10-28** | [Smooth FFN work](https://arxiv.org/abs/2608.28843) studies approximate recovery of isolated modules. [Vector-output signatures](https://arxiv.org/abs/2609.35487) and [extraction with distillation](https://arxiv.org/abs/2610.33671) concern signature estimation and assisted reconstruction, respectively. The [earlier polynomial-time hard-label work](https://doi.org/10.1007/s00145-026-09586-5) gained a journal publication, not another entry. |
+| **2026-09-30** | [Unknown-architecture CNN work](https://arxiv.org/abs/2609.27427) extends architecture recovery to specified convolution/pooling networks. [End-to-end hard-label work](https://arxiv.org/abs/2609.21941) addresses a distinct recovery target. The [limited-architecture-knowledge preprint](https://eprint.iacr.org/2026/2127) was later withdrawn and is retained for the record. |
+| **2026-09-18** | [Normal Alignment](https://arxiv.org/abs/2609.18751) advances hard-label sign recovery, a stage result. The [privacy-preserving ML preprint](https://eprint.iacr.org/2026/848) was updated under the same identity. |
+| **2025–early 2026** | [Cross-layer work](https://eprint.iacr.org/2025/1868) examines dead and persistent neurons and conditions behind polynomial guarantees. [Algebraic signatures](https://eprint.iacr.org/2026/1164) add hard-label signature experiments on max-pooling CNNs, not whole-model weight recovery. |
+| **2024** | [Hard-label cryptanalytic extraction](https://eprint.iacr.org/2024/1403) studies class-only outputs rather than numerical scores; the [polynomial-time work](https://eprint.iacr.org/2024/1580) gives results for specified network classes and assumptions. |
+| **2020** | [CRYPTO 2020](https://arxiv.org/abs/2003.04884) established a cryptanalytic view of parameter leakage from numerical ReLU outputs, a comparison point for later hard-label results. |
 
-- **December 11 monitoring:** added [Pythia-14M backbone recovery under native FP32](https://arxiv.org/abs/2612.13092v1). The experiment uses a privileged continuous-vector interface and reports approximate backbone recovery, not full-model extraction through a text API. [Scope and source audit](docs/search-audit-2026-12-11.md).
+**Archive notes:** [ePrint 2026/3243](https://eprint.iacr.org/2026/3243), checked December 12, is the GPT-2 small paper above, not a separate result. ePrint 2026/1025 and 2026/2127 were withdrawn on September 19 and October 1, respectively. See the [source audit](docs/search-audit-2026-12-14.md) and monthly records.
 
-- **December 10 monitoring:** added [GPT-2 small canonical parameter recovery](https://arxiv.org/abs/2612.10948v1) under a privileged oracle, and promoted the already-listed [piecewise-linear hard-label study](https://eprint.iacr.org/2026/3206) after checking its full manuscript. [Scope and source audit](docs/search-audit-2026-12-10.md).
+## Open Questions After These Results
 
-- **December 8 monitoring:** moved two previously linked preprints into the reviewed catalog: [GELU hard-label end-to-end extraction](https://eprint.iacr.org/2026/3167) and [conditional ReLU signature recovery](https://eprint.iacr.org/2026/3171). The latter uses raw outputs and assumes exact prefixes. [Source audit](docs/search-audit-2026-12-08.md).
-
-- **December 7 monitoring:** added work on [quantized FC ReLU](https://arxiv.org/abs/2612.07540v1), [Gemma-style partial readout recovery](https://arxiv.org/abs/2612.04026v1) and [SPEAR](https://eprint.iacr.org/2026/3110); reconciled a revised title without counting the same Transformer-block paper twice. [Coverage and evidence](docs/search-audit-2026-12-07.md).
-
-- **December 2 update:** added two Transformer preprints. [Multilayer Transformers](https://eprint.iacr.org/2026/3082) studies equivalent recovery of small synthetic decoders from high-precision final residual vectors. [Single Full Transformer Block](https://eprint.iacr.org/2026/3107) studies one complete synthetic block across four native precisions. [arXiv:2611.39341](https://arxiv.org/abs/2611.39341) is an alias of the single-block paper. [Results, assumptions and PDF snapshots](docs/comparisons/architecture.zh.md#14-eprint-2026-3082).
-
-- **November 11 monitoring:** added [Normal-Jet Masking](https://eprint.iacr.org/2026/2722), a retraining-free defense targeting shared evidence acquisition; [Distill and Conquer](https://eprint.iacr.org/2026/2723), which extracts validated local hard-label rules rather than victim parameters; and [SimBreak](https://eprint.iacr.org/2026/2778), an adaptive TraintoDefend evaluation that restores first-layer signature recovery on six protected MNIST FCNs. None is an unrestricted full-network extraction result. Raw PDF fingerprints for the three records remain explicitly pending because the binary files were not obtainable in this run. [Search audit](docs/search-audit-2026-11-11.md).
-
-- **October 28 monitoring follow-up:** added the missed August/September [Curvature Cryptanalysis](https://arxiv.org/abs/2608.28843) preprint: approximate GELU/SiLU FFN directions from a direct branch oracle, followed by fitted replacement with the rest of the victim classifier retained. This is not full Transformer extraction. Existing [ePrint 2024/1580](https://eprint.iacr.org/2024/1580) gained its [Journal of Cryptology publication](https://doi.org/10.1007/s00145-026-09586-5), not another paper. Corrected the existing RNN title to *Beyond Feedforward Networks: Cryptanalytic Extraction of RNNs*. [Search coverage, identity decisions and limitations](docs/search-audit-2026-10-28-followup.md).
-
-- **October 28 reconciliation:** added [Beyond Scalar Probes](https://arxiv.org/abs/2609.35487) for vector-output signature estimation and [Extraction meets Distillation](https://arxiv.org/abs/2610.33671) for assisted partial recovery plus reconstruction. The latter uses privileged internal information; neither establishes a new complete black-box parameter attack. Added ePrint aliases [2097](https://eprint.iacr.org/2026/2097), [2095](https://eprint.iacr.org/2026/2095), and [2061](https://eprint.iacr.org/2026/2061) to existing records, and clarified the unknown-architecture MLP v2. [Primary-source audit](docs/search-audit-2026-10-28.md).
-
-- **September 30 update:** added three preprints on [limited architecture knowledge (withdrawn October 1)](https://eprint.iacr.org/2026/2127), [end-to-end hard-label extraction](https://arxiv.org/abs/2609.21941), and [unknown-architecture CNNs](https://arxiv.org/abs/2609.27427). Existing arXiv:2609.14379 is retained once; ePrint 2026/2161 is an alias, not another work. [Source audit and limitations](docs/update-2026-09-30.md).
-
-- **September 18 update:** added [Normal Alignment](https://arxiv.org/abs/2609.18751) for hard-label sign recovery and refreshed [ePrint 2026/848](https://eprint.iacr.org/2026/848), now titled *Cryptanalytic Extraction of Neural Networks for Privacy-Preserving Machine Learning*. This is one new work plus one major revision. [Results, code status and limits](docs/update-2026-09-18.md).
-
-- **Unknown architecture:** [guess-and-determine extraction](https://arxiv.org/abs/2609.14379) and the historical [limited-knowledge proposal (withdrawn)](https://eprint.iacr.org/2026/2127) address ReLU fully connected networks under different priors. [CNN spatial geometry](https://arxiv.org/abs/2609.27427) extends architecture recovery to studied convolution/pooling networks, inheriting the parameter attack’s assumptions. These results do not establish arbitrary mixed-network or Transformer recovery.
-- **Numerical feasibility:** [Finite-Precision Error Analysis](https://eprint.iacr.org/2026/1943) studies numerical error in cryptanalytic primitives. [Output Rounding](https://65610.csail.mit.edu/2026/reports/cryptanalytic_nn_extract.pdf) evaluates an adapted attack on rounded outputs. Neither supports a universal precision threshold for all networks.
-- **Beyond ReLU MLPs:** the catalog now covers [softmax attention](https://eprint.iacr.org/2026/1678), [multi-head query learning](https://arxiv.org/abs/2608.03294), [isolated GLU blocks](https://arxiv.org/abs/2608.06631), RNNs, GNNs, CNN pooling and smooth activations. Block-level recovery is not full-LLM extraction.
-- **Hard-label progress and limits:** [algebraic signatures](https://eprint.iacr.org/2026/1164) include max-pooling CNN experiments, while [cross-layer extraction and polynomiality analysis](https://eprint.iacr.org/2025/1868) expose important persistent/dead-neuron caveats. Signature recovery, sign recovery and end-to-end executable recovery remain different outcomes.
+- **Unknown general architectures:** studied ReLU fully connected and convolution/pooling models now have architecture-recovery results. Mixed operators, residual paths, weak size priors and composition still require separate evidence.
+- **Hard-label max-pooling:** no longer an empty category. Robust full-layer/sign/bias recovery, winner switches and event observability should be evaluated beyond small signature-recovery demonstrations.
+- **Practical precision and cost:** relate numerical stability to query budgets, conditioning, rate limits, abstentions and probability truncation; do not equate real-arithmetic polynomiality with cheap extraction.
+- **Identifiability:** report dead/persistent neurons, equivalent parameterizations and canonicalization explicitly. A failure to recover one parameterization is not automatically security.
+- **Adaptive defenses:** evaluate training regularization and output modifications against adapted attacks, with utility loss and attack budget fixed. Small-model experiments do not establish universal security.
+- **Composition:** recovering attention, output projections or isolated GLU blocks does not establish recovery of their composition through an ordinary token API.
 
 ## Scope and Reading Guide
+
+<img src="assets/taxonomy.png" alt="Neural-network and block-cipher structural analogy" width="100%">
 
 The cryptanalytic analogy treats weights as hidden parameters and inputs as chosen queries. Differential, geometric or algebraic leakage can expose more than ordinary test-set imitation. It is an analogy, not an assertion that a network is a secure cipher.
 
@@ -207,20 +217,13 @@ The cryptanalytic analogy treats weights as hidden parameters and inputs as chos
 | 2025 | [A Survey on Model Extraction Attacks and Defenses for Large Language Models](https://arxiv.org/abs/2506.22521) · [PDF](https://arxiv.org/pdf/2506.22521) | Preprint survey | Multiple LLM APIs<br>LLM | Contextual survey of LLM extraction and defenses; not an exact-recovery attack. | [Reading list, not attack code](https://github.com/kzhao5/ModelExtractionPapers) |
 
 
-## Open Questions After These Results
-
-- **Unknown general architectures:** studied ReLU fully connected and convolution/pooling models now have architecture-recovery results. Mixed operators, residual paths, weak size priors and composition still require separate evidence.
-- **Hard-label max-pooling:** no longer an empty category. Robust full-layer/sign/bias recovery, winner switches and event observability should be evaluated beyond small signature-recovery demonstrations.
-- **Practical precision and cost:** relate numerical stability to query budgets, conditioning, rate limits, abstentions and probability truncation; do not equate real-arithmetic polynomiality with cheap extraction.
-- **Identifiability:** report dead/persistent neurons, equivalent parameterizations and canonicalization explicitly. A failure to recover one parameterization is not automatically security.
-- **Adaptive defenses:** evaluate training regularization and output modifications against adapted attacks, with utility loss and attack budget fixed. Small-model experiments do not establish universal security.
-- **Composition:** recovering attention, output projections or isolated GLU blocks does not establish recovery of their composition through an ordinary token API.
-
 ## Research Project Watch
 
 - [CryptExtractNN](https://ai-lab-y.github.io/CryptExtractNN/): AI-Lab-Y’s research project on neural-network model confidentiality across Transformer, FCN and CNN architectures. Tracked as a source of research announcements, not counted as a paper. Individual works are listed separately after source verification and deduplication.
 
 ## Contributing and Maintenance
+
+For substantive research changes, refresh the top summary in both languages and prepend a timeline entry stating what the evidence adds, the interface, the recovery target, and the limits. Log archive aliases, evidence upgrades, and citation corrections with their original entry or source audit, not as new research breakthroughs. Name the specific advance in the commit subject; add evidence and limits in the body when useful.
 
 Edit [data/papers.json](data/papers.json), including official title/authors, source, venue/status, oracle, scope limits, code provenance and PDF version fingerprint. Edit the [English template](docs/readme_en.template.md) or [Chinese template](docs/readme_zh.template.md) for prose, then run:
 
